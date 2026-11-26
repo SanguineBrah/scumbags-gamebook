@@ -163,7 +163,7 @@
   .banner { text-align: center; font-family: var(--display); font-size: 2rem; margin: 1.4rem 0 .4rem; }
   .banner.dead { color: var(--blood); }
 </style>
-<meta name="build" content="d5c22cdba6cd">
+<meta name="build" content="bdb043d7ffb7">
 </head>
 <body>
 <div id="app"></div>
@@ -1235,7 +1235,7 @@ const SECTIONS = {
   gallery: {
     text: (c) => c.flags.knightGone
       ? ['The gallery is quiet. The portraits of debtors look down at you, and the empty plinth at the end looks down at nothing.']
-      : c.flags.knightAngry ? ['Sir Reginald Overdraft is back on his plinth, guarding the gallery. His visor follows you down the gallery with a long, rusty squeal. “Breach of contract,” he says. “Noted.”']
+      : c.flags.knightAngry ? ['Sir Reginald Overdraft is back on his plinth, guarding the gallery. His visor follows you with a long, rusty squeal. “Breach of contract,” he says. “Noted.”']
       : [
         `Portraits of debtors line the gallery, each labelled with what they owed and what Vane took instead. At the far end, on a plinth marked COLLATERAL, stands a knight in full armour, rusted solid. ${c.flags.purse ? 'The hook on the wall behind him, where the purse hung, is empty.' : 'A fat purse hangs on the wall behind him.'}`,
         'The visor squeaks open. “Sir Reginald Overdraft,” says a hollow voice. “Pledged against a loan of twenty gold, in the year of the wet harvest. I am to guard this gallery until the debt is paid.” He has been standing there for forty-one years.',
@@ -1495,7 +1495,7 @@ const SECTIONS = {
   town: {
     end: 'victory',
     text: (c) => [
-      'Gallowsford has never looked so lovely, mostly because it’s dark. You come back with ' + (c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but your life, which is worth less') + ' and a story nobody will believe.',
+      'Gallowsford has never looked so lovely, mostly because it’s dark. You come back with ' + (c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but your life, which isn’t worth much,') + ' and a story nobody will believe.',
       'But gold in your pocket is no use to a scumbag. To become a better, more experienced scumbag, you must squander it. Every 200GP you waste on a pointless endeavour gains you a level.',
     ],
   },
@@ -1519,7 +1519,7 @@ const SECTIONS = {
   },
   hall_oil: {
     on: [{ lose: 'rations' }, { item: 'oil', msg: 'Your rations are soaked through with lamp oil. You throw them away, and keep the oil.' }],
-    text: ['Your god scorns you. The water in your rations turns to lamp oil. You’ll know at lunch.'],
+    text: ['Your god scorns you. The water in your rations turns to lamp oil, and soaks into the bread.'],
     choices: [{ text: 'Back to the great hall', to: 'hall' }],
   },
 };
@@ -2211,7 +2211,7 @@ const SECTIONS = {
   },
   cash_in: {
     on: [{ sell: { item: 'chips', gold: 100, text: 'The skeleton pays out for a gold chip' } }, { sell: { item: 'chips', gold: 100, text: 'And another' } }, { sell: { item: 'chips', gold: 100, text: 'And another' } }, { sell: { item: 'chips', gold: 100, text: 'And another' } }],
-    text: ['The skeleton bites each chip, which is a waste of time, as it has no tongue.'],
+    text: ['The skeleton tastes each chip, which is a waste of time, as it has no tongue.'],
     choices: [{ text: 'Back to the floor', to: 'floor' }],
   },
   cage_robbed: {
@@ -2593,7 +2593,7 @@ const SECTIONS = {
   },
   dresser: {
     on: [{ flag: 'thimble' }, { item: 'thimble' }],
-    text: ['On the second shelf, among the giant crockery, sits Mother’s silver thimble. It’s the size of a bucket and worth a good sixty gold. It is also very, very shiny.'],
+    text: ['On the second shelf, among the giant crockery, sits Mother’s silver thimble. It’s the size of a bucket and worth a good sixty gold. It is also very, very shiny. You take it.'],
     choices: [{ text: 'Climb down', to: 'kitchen' }],
   },
   mantel_climb: {
@@ -2856,7 +2856,7 @@ const SECTIONS = {
   },
   dog_moved: {
     on: [{ flag: 'deedCopy' }],
-    text: ['The dog is the size of a pony and the temperament of a cushion. Under it, warm and slightly damp, is the town’s copy of the deed.'],
+    text: ['The dog is the size of a pony and has the temperament of a cushion. Under it, warm and slightly damp, is the town’s copy of the deed.'],
     choices: [{ text: 'Take the copy', to: 'deed' }],
   },
   dog_bite: {
@@ -3090,7 +3090,7 @@ const SECTIONS = {
         : c.flags.kobsStay
           ? 'You tell Lord Grimsby that the square is common land, the kobolds are commoners, and he has been charging illegal rent for twelve years. He goes a colour you’ve never seen on a human face and refuses to pay you. The kobolds throw a party in the square that lasts three days.'
           : c.flags.kobsLeave
-            ? `The pyramid rolls out of Middle Whelping at dawn, heading for Gallows Hill, ${c.flags.trollJammed ? 'pulled on ropes by thirty kobolds, since the treadmill is full of your spikes,' : c.flags.trollFriend ? 'with Gnasher, now on a proper wage, at the wheel,' : 'with Gnasher at the wheel,'} and Grandmother Snik waving from the top. Lord Grimsby pays you, and never finds out where they went.`
+            ? `The pyramid rolls out of Middle Whelping at dawn, heading for Gallows Hill, ${c.flags.trollJammed ? 'pulled on ropes by thirty kobolds (the treadmill is still full of your spikes),' : c.flags.trollFriend ? 'with Gnasher, now on a proper wage, at the wheel,' : 'with Gnasher at the wheel,'} and Grandmother Snik waving from the top. Lord Grimsby pays you, and never finds out where they went.`
             : c.flags.kobsBeaten
               ? 'The kobolds are gone. Lord Grimsby pays you, eventually, after counting it twice.'
               : 'The pyramid is still in the square, and the kobolds are still in it. Lord Grimsby pays you nothing, and says so, loudly, from a safe distance.',
@@ -3707,7 +3707,7 @@ const SECTIONS = {
   fen_edge: {
     text: (c) => [
       'Muckle Fen is a grey-green nothing of reeds, mud and standing water. Somewhere out there, a cannon goes WHUMP, and a toad sails overhead, croaking, and explodes in a field. On a hummock in the middle of the fen stands a farmhouse with a cannon on the roof.',
-      c.flags.propped ? 'Sir Gristle sways in the saddle beside you, looking more alive than he did yesterday.' : 'Sir Gristle draws his sword with a noise like a kettle. “Charge!” he says, and nobody moves, including the horse.',
+      c.flags.propped ? 'Sir Gristle sways in the saddle beside you, looking, from a distance, almost alive.' : 'Sir Gristle draws his sword with a noise like a kettle. “Charge!” he says, and nobody moves, including the horse.',
       'There’s a causeway, half sunk; a flat-bottomed punt tied to a stake; and a lot of mud.',
     ],
     choices: [
@@ -4102,7 +4102,7 @@ const SECTIONS = {
         ? 'Inside the big top, a crowd of villagers stares at a ring of empty cages. With nobody to describe what they can’t see, they are starting to suspect they have been had.'
         : `Inside the big top, a crowd of villagers stares at a ring of empty cages while Professor Peculius, in a top hat and a cape covered in eyes, describes what they can’t see. ${c.flags.apeSold || c.flags.apeDown ? '“And here,” he cries, “the INVISIBLE APE!” Nothing happens. He taps the cage. Nothing happens again. The crowd applauds the best bit yet.' : '“And here,” he cries, “the INVISIBLE APE!” A cage door rattles. The crowd laughs. Something in the cage grunts, and the smell reaches the back row.'}`,
       'There’s a food stall selling flour cakes, the professor’s caravan behind a curtain, an aviary roped off at the back, and a pen of straw marked DO NOT TOUCH.',
-      c.flags.flour ? 'Your pockets are full of flour.' : '',
+      c.flags.flour ? 'You have a sack of flour under your arm.' : '',
     ].filter(Boolean),
     choices: [
       { text: 'Buy a sack of flour from the food stall (2GP)', to: 'flour', if: { gold: 2 }, show: { notFlag: 'flour' } },
@@ -4120,7 +4120,7 @@ const SECTIONS = {
     choices: [{ text: 'Back to the ring', to: 'big_top' }],
   },
   porcupine: {
-    text: (c) => c.flags.porcupineSeen ? ['The porcupine is still sitting on the keys, white with flour or dripping wet, and glaring.'] : ['The pen looks empty: straw, a water trough, a sign. The straw near the trough is flattened in a shape about the size of a pig. The shape breathes.'],
+    text: (c) => c.flags.porcupineSeen ? ['The porcupine is still sitting on the keys, glaring at you.'] : ['The pen looks empty: straw, a water trough, a sign. The straw near the trough is flattened in a shape about the size of a pig. The shape breathes.'],
     choices: [
       { text: 'Deal with the porcupine', to: 'porcupine_seen', show: { flag: 'porcupineSeen' } },
       { text: 'Throw flour over it first', to: 'porcupine_seen', if: { flag: 'flour', flagText: 'flour' }, show: { notFlag: 'porcupineSeen' } },
@@ -4198,7 +4198,7 @@ const SECTIONS = {
     },
   },
   egg: {
-    on: [{ flag: 'egg' }, { msg: 'The egg weighs as much as a small dog and is perfectly invisible. You keep it under your arm, where you can feel it.' }],
+    on: [{ flag: 'egg' }, { msg: 'The egg weighs as much as a small dog and is perfectly invisible. You keep a hand on it at all times.' }],
     text: ['You tuck the egg into your coat. Your coat now has a large, egg-shaped bulge that nobody can see the cause of.'],
     choices: [{ text: 'Back to the ring', to: 'big_top' }],
   },
@@ -4853,7 +4853,7 @@ const SECTIONS = {
                 : 'The hall is legally his now, and the tenants know it. They circle it once with their torches, out of habit, and go back to the moor to wait for the next Grimsby.')
         : c.flags.betrayed ? 'Out on the moor, the torches have gone out. Somewhere in the fog, a lord is still explaining about wear and tear.'
           : 'You leave Grimsby to the mob. He has three hundred years of explaining to do.',
-      c.flags.deposits && !c.flags.betrayed ? 'You may not have mentioned the strongroom.' : '',
+      c.flags.deposits && !c.flags.betrayed ? 'You don’t mention the strongroom.' : '',
       `You leave Blackmire Moor with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ].filter(Boolean),
   },
@@ -4905,7 +4905,7 @@ __defs["src/adventure/standard-dragon.js"] = function(){
 
 const META = {
   tier: 10, id: 'standard-dragon', title: 'A Perfectly Standard Dragon', levels: '9–10', final: 'epilogue',
-  blurb: 'A dragon has moved into the mountain above Much Smallness and filed all the right paperwork. It has demanded a maiden, a sheep a week and the usual tribute. The village has offered the standard dragon bounty of one thousand gold. It is the sort of job a scumbag only gets once. It is probably the sort of job a scumbag only gets once.',
+  blurb: 'A dragon has moved into the mountain above Much Smallness and filed all the right paperwork. It has demanded a maiden, a sheep a week and the usual tribute. The village has offered the standard dragon bounty of one thousand gold. It is the sort of job a scumbag only gets once, one way or another.',
 };
 
 const UNITS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -5210,7 +5210,7 @@ const SECTIONS = {
   },
   fair: {
     text: (c) => [
-      'The Hobbling Fair is chaos. Legs are everywhere: running the egg-and-spoon race without the egg, kicking down the coconut shy, high-stepping round the maypole and tangling the ribbons. Villagers stand on tables, holding their skirts. A cattle pen stands empty at the edge of the green, next to the mill pond.',
+      'The Hobbling Fair is chaos. Legs are everywhere: running the egg-and-spoon race without the egg, kicking down the coconut shy, high-stepping round the maypole and tangling the ribbons. Villagers stand on tables, holding their skirts. A cattle pen stands empty at the edge of the green, next to the millpond.',
       c.flags.penned ? 'The legs you rounded up are standing in the cattle pen, shuffling, and the fair is calmer.' : '',
       c.flags.leaderGone ? 'The seven-league boots are safely in your pack.' : 'Every few seconds, something goes past in a blur and a gust of wind: a pair of legs in shining boots, lapping the whole village in a single stride.',
       ['You haven’t recovered any boots yet.', 'You’ve recovered one pair of boots.'][c.flags.boots || 0] || `You’ve recovered ${c.flags.boots} pairs of boots.`,
@@ -5273,7 +5273,7 @@ const SECTIONS = {
     text: (c) => [
       c.flags.chased
         ? 'The legs in the seven-league boots are still lapping the village, a shining blur. One stride takes them from the green to the mill and back. They have been doing this all day, and they seem to be enjoying it.'
-        : 'You stand at the edge of the green and watch for the seven-league boots. They come past in a blur and a gust of wind, from the church to the mill pond in one stride, then back past the green in the next. Every lap is the same: green, church, mill, green.',
+        : 'You stand at the edge of the green and watch for the seven-league boots. They come past in a blur and a gust of wind, from the church to the millpond in one stride, then back past the green in the next. Every lap is the same: green, church, mill, green.',
     ],
     choices: [
       { text: 'Stretch your rope across their path at ankle height', test: { stat: 'Str', dd: 6, skill: ['athletics'] }, pass: 'leader_tripped', fail: 'rope_burn', if: { anyItem: ['rope', 'chain'] } },
@@ -5317,7 +5317,7 @@ const SECTIONS = {
     choices: [{ text: 'Back to the chase', to: 'chase' }, { text: 'Back to the fair', to: 'fair' }],
   },
   leader_tripped: {
-    text: ['The seven-league boots go down at full stride. Legs, boots and a great deal of village green go somersaulting across the mill pond, skimming like a stone: one, two, three, and splash. The legs come up out of the water kicking, angry and wet.'],
+    text: ['The seven-league boots go down at full stride. Legs, boots and a great deal of village green go somersaulting across the millpond, skimming like a stone: one, two, three, and splash. The legs come up out of the water kicking, angry and wet.'],
     choices: [
       { text: 'Get the boots off before they find their feet', test: { stat: 'Dex', dd: 6, skill: ['skulduggery'], mods: [{ if: { flag: 'knowsLaces' }, dd: 4 }] }, pass: 'seven_league', fail: 'leader_fight' },
     ],
@@ -7161,7 +7161,7 @@ const SECTIONS = {
   },
   lookout_sent: {
     on: [{ flag: 'lookoutGone' }],
-    text: ['“Go home,” you say. The lookout’s face goes blank, and he turns round and walks off up the high street towards his mother’s shop, wand in his pocket, without a word. He doesn’t look back.'],
+    text: ['“Go home,” you say. The lookout’s face goes blank, and he turns round and walks off up the high street towards home, wand in his pocket, without a word. He doesn’t look back.'],
     choices: [{ text: 'Go in', to: 'inside' }],
   },
   danced: {
@@ -7432,7 +7432,7 @@ const SECTIONS = {
   },
   baby_humbled: {
     on: [{ flag: 'babyFollowing' }],
-    text: ['The baby shrinks to a quarter of its size, which makes it about as big as a carthorse. It looks at its hands, astonished, and then at you, now nearly its own height, and holds them up to be carried. You can’t carry it. But it toddles after you, holding your sleeve.'],
+    text: ['The baby shrinks to a quarter of its size, which makes it about as big as a carthorse. It looks at its hands, astonished, and then at you, now almost as tall as it is, and holds them up to be carried. You can’t carry it. But it toddles after you, holding your sleeve.'],
     choices: [{ text: 'Back to the square', to: 'square' }],
   },
   baby_emboldened: {
@@ -7764,7 +7764,7 @@ const SECTIONS = {
   },
   nan_out: {
     on: [{ flag: 'nanFree' }],
-    text: ['Nan comes out of the lock-up on your arm, very slowly, and you hide her under a heap of sacks in the inn stable with Tansy. “Is it morning?” she shouts. Not yet, you tell her. Not yet.'],
+    text: ['Nan comes out of the lock-up on your arm, very slowly, and you hide her in a back room at the inn, behind the barrels, where Tansy can keep an eye on her. “Is it morning?” she shouts. Not yet, you tell her. Not yet.'],
     choices: [{ text: 'Go down to the millpond', to: 'jetty' }],
   },
   jetty: {
@@ -7897,9 +7897,9 @@ const auditor = { name: 'The Auditor-General', lvl: 8, hp: 30, range: 'engaged',
 
 const HISTORY = (c) => {
   const lines = [];
-  if (pastFlag(c, 'death-and-taxes', 'bureaucratDead')) lines.push('A clerk in a cardigan, the image of the one you killed under Gallows Hill. His brother, it turns out. He has been waiting.');
+  if (pastFlag(c, 'death-and-taxes', 'bureaucratDead')) lines.push('Clipped to the front, in a neat and furious hand: “You killed my brother under Gallows Hill. I have been waiting.” It is signed by a clerk on the second floor, in a cardigan.');
   if (pastFlag(c, 'death-and-taxes', 'vaneGone') || pastFlag(c, 'death-and-taxes', 'looted')) lines.push('Under your name, a note: “Proceeds of the Vane estate. Unreported.”');
-  if (pastFlag(c, 'eviction-notice', 'burnt')) lines.push('And another: “Fee from Lord Grimsby, for arson. Taxable.”');
+  if (pastFlag(c, 'eviction-notice', 'burnt')) lines.push('Another note: “Fee from Lord Grimsby, for arson. Taxable.”');
   return lines;
 };
 
@@ -8379,11 +8379,11 @@ const SECTIONS = {
   },
   bishop_confesses: {
     on: [{ flag: 'confessed' }, { flag: 'readTomb' }],
-    text: ['His Mechanical Grace freezes, mid-chime, and relives his most recent sins, which you see too: the excommunication of the Dean, the choir, the dog, a pigeon, and the hour of three o’clock, twice. Through it all, you see what he can’t: the fourth wheel from the top, stuck, with a broken tooth jammed between its cogs. When it’s over, he stands very still. “FORGIVE ME,” he says.'],
+    text: ['His Mechanical Grace freezes, mid-chime, and relives its most recent sins, which you see too: the excommunication of the Dean, the choir, the dog, a pigeon, and the hour of three o’clock, twice. Through it all, you see what it can’t: the fourth wheel from the top, stuck, with a broken tooth jammed between its cogs. When it’s over, it stands very still. “FORGIVE ME,” it says.'],
     choices: [{ text: 'Back to the bishop', to: 'clock_room' }],
   },
   bishop_wiped: {
-    text: ['Your god scorns you, and wipes the last day from His Mechanical Grace’s memory. He looks at you as if for the first time, with all six arms. “WHO,” he says, “ARE YOU, AND WHY ARE YOU NOT IN CHURCH?”'],
+    text: ['Your god scorns you, and wipes the last day from His Mechanical Grace’s memory. It looks at you as if for the first time, with all six arms. “WHO,” it says, “ARE YOU, AND WHY ARE YOU NOT IN CHURCH?”'],
     choices: [{ text: 'Brace yourself', to: 'bishop_fight' }],
   },
   fixed_tk: {
@@ -8678,7 +8678,7 @@ const SECTIONS = {
   },
   reader: {
     on: [{ flag: 'readerTalked' }],
-    text: ['The reading head looks up from its book, which is a collection of sonnets, and sighs. “I didn’t ask for the others,” it says. “I was the original. One of five. Now I share a neck with a head that thinks it’s funny to sing sea shanties at three in the morning.” It looks at you with great sad eyes. “If you could see your way to getting rid of the rest of them, I would go quietly. I’d go to the sea. I just want to read.”'],
+    text: ['The reading head looks up from its book, which is a collection of sonnets, and sighs. “I didn’t ask for the others,” it says. “I was the original. One of five. Now I share a body with a head that thinks it’s funny to sing sea shanties at three in the morning.” It looks at you with great sad eyes. “If you could see your way to getting rid of the rest of them, I would go quietly. I’d go to the sea. I just want to read.”'],
     choices: [
       { text: 'Agree to help it', to: 'dam', effects: [{ flag: 'readerDeal' }] },
       { text: 'Give it your quill, and suggest it write its own poems', to: 'poet', if: { item: 'quill' } },
@@ -8797,7 +8797,7 @@ const SECTIONS = {
     choices: [{ text: 'Back to the dam', to: 'dam' }],
   },
   hydra_small: {
-    text: ['The hydra shrinks to a quarter of its size, which is still the size of a cart horse, with eleven heads the size of a dog’s. They look at each other in alarm. You go down to the water’s edge to meet them.'],
+    text: ['The hydra shrinks to a quarter of its size, which is still the size of a carthorse, with eleven heads the size of a dog’s. They look at each other in alarm. You go down to the water’s edge to meet them.'],
     fight: { key: 'hydra', monsters: [{ ...hydra, hp: 10, regen: 1, note: 'A shrunken hydra (10 HP); grows back 1 HP a round unless the stumps are burnt' }], win: 'hydra_dead', flee: { to: 'dam', label: 'Run back up the dam' }, outdoors: true },
   },
   hydra_big: {
@@ -9225,7 +9225,7 @@ const SECTIONS = {
     text: (c) => [
       c.flags.longshanksFree ? 'Lord Longshanks reaches the ground and kisses it, and then demands that the Spire be pulled down, immediately, all of it. It is. He spends the rest of his days in a bungalow.'
         : 'Lord Longshanks stays in the clouds, in his birdcage. The giants stop throwing his furniture, because they’ve run out, and start throwing their own, which is worse.',
-      c.flags.sold_harp ? 'The golden harp sings for the duke every night, and every night it sings about you, and none of it is complimentary.' : '',
+      c.flags.sold_harp ? 'The golden harp ends up in a duke’s music room. It sings every night, always about you, and none of it is complimentary.' : '',
       `You come down from the clouds with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ].filter(Boolean),
   },
@@ -9681,7 +9681,8 @@ const MOB = (c) => [
   didAdventure(c, 'standard-dragon') && 'Ned, who used to have cabbages',
   didAdventure(c, 'detention') && 'Headmistress Grimble, in her spire of a hat',
 ].filter(Boolean);
-const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+// The names carry their own commas, so the list is joined with semicolons.
+const list = (xs) => (!xs.length ? 'everybody he has ever cast a spell for' : xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join('; ')}; and ${xs.at(-1)}`);
 const grimble = (c) => didAdventure(c, 'detention');
 
 /** What the Grand Undoing puts right, in the places you've been. */
@@ -9892,7 +9893,7 @@ const SECTIONS = {
   },
   book_stopped: {
     on: [{ flag: 'stopped' }],
-    text: ['The Grand Undoing stops halfway through a word. The air over the green, which had begun to go the colour of a bruise, thinks better of it. Snoad looks at his empty hands, and at the book, and at you. “I was going to put it right,” he says.'],
+    text: ['The Grand Undoing stops halfway through a word. The air over the green, which had begun to go the colour of a bruise, thinks better of it. Snoad looks at the book, and at you. “I was going to put it right,” he says.'],
     choices: [{ text: 'Turn round', to: 'mob' }],
   },
   book_burnt: {
