@@ -170,7 +170,7 @@ export const SECTIONS = {
   },
   lookout_sent: {
     on: [{ flag: 'lookoutGone' }],
-    text: ['“Go home,” you say. The lookout’s face goes blank, and he turns round and walks off up the high street towards his mother’s shop, wand in his pocket, without a word. He doesn’t look back.'],
+    text: ['“Go home,” you say. The lookout’s face goes blank, and he turns round and walks off up the high street towards home, wand in his pocket, without a word. He doesn’t look back.'],
     choices: [{ text: 'Go in', to: 'inside' }],
   },
   danced: {

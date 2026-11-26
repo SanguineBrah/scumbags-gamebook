@@ -45,7 +45,7 @@ export const SECTIONS = {
   },
   fair: {
     text: (c) => [
-      'The Hobbling Fair is chaos. Legs are everywhere: running the egg-and-spoon race without the egg, kicking down the coconut shy, high-stepping round the maypole and tangling the ribbons. Villagers stand on tables, holding their skirts. A cattle pen stands empty at the edge of the green, next to the mill pond.',
+      'The Hobbling Fair is chaos. Legs are everywhere: running the egg-and-spoon race without the egg, kicking down the coconut shy, high-stepping round the maypole and tangling the ribbons. Villagers stand on tables, holding their skirts. A cattle pen stands empty at the edge of the green, next to the millpond.',
       c.flags.penned ? 'The legs you rounded up are standing in the cattle pen, shuffling, and the fair is calmer.' : '',
       c.flags.leaderGone ? 'The seven-league boots are safely in your pack.' : 'Every few seconds, something goes past in a blur and a gust of wind: a pair of legs in shining boots, lapping the whole village in a single stride.',
       ['You haven’t recovered any boots yet.', 'You’ve recovered one pair of boots.'][c.flags.boots || 0] || `You’ve recovered ${c.flags.boots} pairs of boots.`,
@@ -108,7 +108,7 @@ export const SECTIONS = {
     text: (c) => [
       c.flags.chased
         ? 'The legs in the seven-league boots are still lapping the village, a shining blur. One stride takes them from the green to the mill and back. They have been doing this all day, and they seem to be enjoying it.'
-        : 'You stand at the edge of the green and watch for the seven-league boots. They come past in a blur and a gust of wind, from the church to the mill pond in one stride, then back past the green in the next. Every lap is the same: green, church, mill, green.',
+        : 'You stand at the edge of the green and watch for the seven-league boots. They come past in a blur and a gust of wind, from the church to the millpond in one stride, then back past the green in the next. Every lap is the same: green, church, mill, green.',
     ],
     choices: [
       { text: 'Stretch your rope across their path at ankle height', test: { stat: 'Str', dd: 6, skill: ['athletics'] }, pass: 'leader_tripped', fail: 'rope_burn', if: { anyItem: ['rope', 'chain'] } },
@@ -152,7 +152,7 @@ export const SECTIONS = {
     choices: [{ text: 'Back to the chase', to: 'chase' }, { text: 'Back to the fair', to: 'fair' }],
   },
   leader_tripped: {
-    text: ['The seven-league boots go down at full stride. Legs, boots and a great deal of village green go somersaulting across the mill pond, skimming like a stone: one, two, three, and splash. The legs come up out of the water kicking, angry and wet.'],
+    text: ['The seven-league boots go down at full stride. Legs, boots and a great deal of village green go somersaulting across the millpond, skimming like a stone: one, two, three, and splash. The legs come up out of the water kicking, angry and wet.'],
     choices: [
       { text: 'Get the boots off before they find their feet', test: { stat: 'Dex', dd: 6, skill: ['skulduggery'], mods: [{ if: { flag: 'knowsLaces' }, dd: 4 }] }, pass: 'seven_league', fail: 'leader_fight' },
     ],
