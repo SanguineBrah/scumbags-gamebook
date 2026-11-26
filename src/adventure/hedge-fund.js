@@ -39,7 +39,8 @@ const MOB = (c) => [
   didAdventure(c, 'standard-dragon') && 'Ned, who used to have cabbages',
   didAdventure(c, 'detention') && 'Headmistress Grimble, in her spire of a hat',
 ].filter(Boolean);
-const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+// The names carry their own commas, so the list is joined with semicolons.
+const list = (xs) => (!xs.length ? 'everybody he has ever cast a spell for' : xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join('; ')}; and ${xs.at(-1)}`);
 const grimble = (c) => didAdventure(c, 'detention');
 
 /** What the Grand Undoing puts right, in the places you've been. */
@@ -250,7 +251,7 @@ export const SECTIONS = {
   },
   book_stopped: {
     on: [{ flag: 'stopped' }],
-    text: ['The Grand Undoing stops halfway through a word. The air over the green, which had begun to go the colour of a bruise, thinks better of it. Snoad looks at his empty hands, and at the book, and at you. “I was going to put it right,” he says.'],
+    text: ['The Grand Undoing stops halfway through a word. The air over the green, which had begun to go the colour of a bruise, thinks better of it. Snoad looks at the book, and at you. “I was going to put it right,” he says.'],
     choices: [{ text: 'Turn round', to: 'mob' }],
   },
   book_burnt: {

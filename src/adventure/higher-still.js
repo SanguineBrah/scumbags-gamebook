@@ -200,7 +200,7 @@ export const SECTIONS = {
     text: (c) => [
       c.flags.longshanksFree ? 'Lord Longshanks reaches the ground and kisses it, and then demands that the Spire be pulled down, immediately, all of it. It is. He spends the rest of his days in a bungalow.'
         : 'Lord Longshanks stays in the clouds, in his birdcage. The giants stop throwing his furniture, because they’ve run out, and start throwing their own, which is worse.',
-      c.flags.sold_harp ? 'The golden harp sings for the duke every night, and every night it sings about you, and none of it is complimentary.' : '',
+      c.flags.sold_harp ? 'The golden harp ends up in a duke’s music room. It sings every night, always about you, and none of it is complimentary.' : '',
       `You come down from the clouds with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ].filter(Boolean),
   },

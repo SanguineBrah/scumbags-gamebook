@@ -249,7 +249,7 @@ export const SECTIONS = {
                 : 'The hall is legally his now, and the tenants know it. They circle it once with their torches, out of habit, and go back to the moor to wait for the next Grimsby.')
         : c.flags.betrayed ? 'Out on the moor, the torches have gone out. Somewhere in the fog, a lord is still explaining about wear and tear.'
           : 'You leave Grimsby to the mob. He has three hundred years of explaining to do.',
-      c.flags.deposits && !c.flags.betrayed ? 'You may not have mentioned the strongroom.' : '',
+      c.flags.deposits && !c.flags.betrayed ? 'You don’t mention the strongroom.' : '',
       `You leave Blackmire Moor with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ].filter(Boolean),
   },

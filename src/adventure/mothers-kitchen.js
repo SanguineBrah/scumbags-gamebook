@@ -174,7 +174,7 @@ export const SECTIONS = {
   },
   dresser: {
     on: [{ flag: 'thimble' }, { item: 'thimble' }],
-    text: ['On the second shelf, among the giant crockery, sits Mother’s silver thimble. It’s the size of a bucket and worth a good sixty gold. It is also very, very shiny.'],
+    text: ['On the second shelf, among the giant crockery, sits Mother’s silver thimble. It’s the size of a bucket and worth a good sixty gold. It is also very, very shiny. You take it.'],
     choices: [{ text: 'Climb down', to: 'kitchen' }],
   },
   mantel_climb: {

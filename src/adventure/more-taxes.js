@@ -12,9 +12,9 @@ const auditor = { name: 'The Auditor-General', lvl: 8, hp: 30, range: 'engaged',
 
 const HISTORY = (c) => {
   const lines = [];
-  if (pastFlag(c, 'death-and-taxes', 'bureaucratDead')) lines.push('A clerk in a cardigan, the image of the one you killed under Gallows Hill. His brother, it turns out. He has been waiting.');
+  if (pastFlag(c, 'death-and-taxes', 'bureaucratDead')) lines.push('Clipped to the front, in a neat and furious hand: “You killed my brother under Gallows Hill. I have been waiting.” It is signed by a clerk on the second floor, in a cardigan.');
   if (pastFlag(c, 'death-and-taxes', 'vaneGone') || pastFlag(c, 'death-and-taxes', 'looted')) lines.push('Under your name, a note: “Proceeds of the Vane estate. Unreported.”');
-  if (pastFlag(c, 'eviction-notice', 'burnt')) lines.push('And another: “Fee from Lord Grimsby, for arson. Taxable.”');
+  if (pastFlag(c, 'eviction-notice', 'burnt')) lines.push('Another note: “Fee from Lord Grimsby, for arson. Taxable.”');
   return lines;
 };
 

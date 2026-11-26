@@ -234,7 +234,7 @@ export const SECTIONS = {
   },
   baby_humbled: {
     on: [{ flag: 'babyFollowing' }],
-    text: ['The baby shrinks to a quarter of its size, which makes it about as big as a carthorse. It looks at its hands, astonished, and then at you, now nearly its own height, and holds them up to be carried. You can’t carry it. But it toddles after you, holding your sleeve.'],
+    text: ['The baby shrinks to a quarter of its size, which makes it about as big as a carthorse. It looks at its hands, astonished, and then at you, now almost as tall as it is, and holds them up to be carried. You can’t carry it. But it toddles after you, holding your sleeve.'],
     choices: [{ text: 'Back to the square', to: 'square' }],
   },
   baby_emboldened: {

@@ -108,7 +108,7 @@ export const SECTIONS = {
         ? 'Inside the big top, a crowd of villagers stares at a ring of empty cages. With nobody to describe what they can’t see, they are starting to suspect they have been had.'
         : `Inside the big top, a crowd of villagers stares at a ring of empty cages while Professor Peculius, in a top hat and a cape covered in eyes, describes what they can’t see. ${c.flags.apeSold || c.flags.apeDown ? '“And here,” he cries, “the INVISIBLE APE!” Nothing happens. He taps the cage. Nothing happens again. The crowd applauds the best bit yet.' : '“And here,” he cries, “the INVISIBLE APE!” A cage door rattles. The crowd laughs. Something in the cage grunts, and the smell reaches the back row.'}`,
       'There’s a food stall selling flour cakes, the professor’s caravan behind a curtain, an aviary roped off at the back, and a pen of straw marked DO NOT TOUCH.',
-      c.flags.flour ? 'Your pockets are full of flour.' : '',
+      c.flags.flour ? 'You have a sack of flour under your arm.' : '',
     ].filter(Boolean),
     choices: [
       { text: 'Buy a sack of flour from the food stall (2GP)', to: 'flour', if: { gold: 2 }, show: { notFlag: 'flour' } },
@@ -126,7 +126,7 @@ export const SECTIONS = {
     choices: [{ text: 'Back to the ring', to: 'big_top' }],
   },
   porcupine: {
-    text: (c) => c.flags.porcupineSeen ? ['The porcupine is still sitting on the keys, white with flour or dripping wet, and glaring.'] : ['The pen looks empty: straw, a water trough, a sign. The straw near the trough is flattened in a shape about the size of a pig. The shape breathes.'],
+    text: (c) => c.flags.porcupineSeen ? ['The porcupine is still sitting on the keys, glaring at you.'] : ['The pen looks empty: straw, a water trough, a sign. The straw near the trough is flattened in a shape about the size of a pig. The shape breathes.'],
     choices: [
       { text: 'Deal with the porcupine', to: 'porcupine_seen', show: { flag: 'porcupineSeen' } },
       { text: 'Throw flour over it first', to: 'porcupine_seen', if: { flag: 'flour', flagText: 'flour' }, show: { notFlag: 'porcupineSeen' } },
@@ -204,7 +204,7 @@ export const SECTIONS = {
     },
   },
   egg: {
-    on: [{ flag: 'egg' }, { msg: 'The egg weighs as much as a small dog and is perfectly invisible. You keep it under your arm, where you can feel it.' }],
+    on: [{ flag: 'egg' }, { msg: 'The egg weighs as much as a small dog and is perfectly invisible. You keep a hand on it at all times.' }],
     text: ['You tuck the egg into your coat. Your coat now has a large, egg-shaped bulge that nobody can see the cause of.'],
     choices: [{ text: 'Back to the ring', to: 'big_top' }],
   },

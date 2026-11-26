@@ -46,7 +46,7 @@ export const SECTIONS = {
   },
   reader: {
     on: [{ flag: 'readerTalked' }],
-    text: ['The reading head looks up from its book, which is a collection of sonnets, and sighs. “I didn’t ask for the others,” it says. “I was the original. One of five. Now I share a neck with a head that thinks it’s funny to sing sea shanties at three in the morning.” It looks at you with great sad eyes. “If you could see your way to getting rid of the rest of them, I would go quietly. I’d go to the sea. I just want to read.”'],
+    text: ['The reading head looks up from its book, which is a collection of sonnets, and sighs. “I didn’t ask for the others,” it says. “I was the original. One of five. Now I share a body with a head that thinks it’s funny to sing sea shanties at three in the morning.” It looks at you with great sad eyes. “If you could see your way to getting rid of the rest of them, I would go quietly. I’d go to the sea. I just want to read.”'],
     choices: [
       { text: 'Agree to help it', to: 'dam', effects: [{ flag: 'readerDeal' }] },
       { text: 'Give it your quill, and suggest it write its own poems', to: 'poet', if: { item: 'quill' } },
@@ -165,7 +165,7 @@ export const SECTIONS = {
     choices: [{ text: 'Back to the dam', to: 'dam' }],
   },
   hydra_small: {
-    text: ['The hydra shrinks to a quarter of its size, which is still the size of a cart horse, with eleven heads the size of a dog’s. They look at each other in alarm. You go down to the water’s edge to meet them.'],
+    text: ['The hydra shrinks to a quarter of its size, which is still the size of a carthorse, with eleven heads the size of a dog’s. They look at each other in alarm. You go down to the water’s edge to meet them.'],
     fight: { key: 'hydra', monsters: [{ ...hydra, hp: 10, regen: 1, note: 'A shrunken hydra (10 HP); grows back 1 HP a round unless the stumps are burnt' }], win: 'hydra_dead', flee: { to: 'dam', label: 'Run back up the dam' }, outdoors: true },
   },
   hydra_big: {

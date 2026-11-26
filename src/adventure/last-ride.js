@@ -84,7 +84,7 @@ export const SECTIONS = {
   fen_edge: {
     text: (c) => [
       'Muckle Fen is a grey-green nothing of reeds, mud and standing water. Somewhere out there, a cannon goes WHUMP, and a toad sails overhead, croaking, and explodes in a field. On a hummock in the middle of the fen stands a farmhouse with a cannon on the roof.',
-      c.flags.propped ? 'Sir Gristle sways in the saddle beside you, looking more alive than he did yesterday.' : 'Sir Gristle draws his sword with a noise like a kettle. “Charge!” he says, and nobody moves, including the horse.',
+      c.flags.propped ? 'Sir Gristle sways in the saddle beside you, looking, from a distance, almost alive.' : 'Sir Gristle draws his sword with a noise like a kettle. “Charge!” he says, and nobody moves, including the horse.',
       'There’s a causeway, half sunk; a flat-bottomed punt tied to a stake; and a lot of mud.',
     ],
     choices: [

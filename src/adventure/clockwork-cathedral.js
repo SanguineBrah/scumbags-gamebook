@@ -224,11 +224,11 @@ export const SECTIONS = {
   },
   bishop_confesses: {
     on: [{ flag: 'confessed' }, { flag: 'readTomb' }],
-    text: ['His Mechanical Grace freezes, mid-chime, and relives his most recent sins, which you see too: the excommunication of the Dean, the choir, the dog, a pigeon, and the hour of three o’clock, twice. Through it all, you see what he can’t: the fourth wheel from the top, stuck, with a broken tooth jammed between its cogs. When it’s over, he stands very still. “FORGIVE ME,” he says.'],
+    text: ['His Mechanical Grace freezes, mid-chime, and relives its most recent sins, which you see too: the excommunication of the Dean, the choir, the dog, a pigeon, and the hour of three o’clock, twice. Through it all, you see what it can’t: the fourth wheel from the top, stuck, with a broken tooth jammed between its cogs. When it’s over, it stands very still. “FORGIVE ME,” it says.'],
     choices: [{ text: 'Back to the bishop', to: 'clock_room' }],
   },
   bishop_wiped: {
-    text: ['Your god scorns you, and wipes the last day from His Mechanical Grace’s memory. He looks at you as if for the first time, with all six arms. “WHO,” he says, “ARE YOU, AND WHY ARE YOU NOT IN CHURCH?”'],
+    text: ['Your god scorns you, and wipes the last day from His Mechanical Grace’s memory. It looks at you as if for the first time, with all six arms. “WHO,” it says, “ARE YOU, AND WHY ARE YOU NOT IN CHURCH?”'],
     choices: [{ text: 'Brace yourself', to: 'bishop_fight' }],
   },
   fixed_tk: {

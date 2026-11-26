@@ -391,7 +391,7 @@ export const SECTIONS = {
   gallery: {
     text: (c) => c.flags.knightGone
       ? ['The gallery is quiet. The portraits of debtors look down at you, and the empty plinth at the end looks down at nothing.']
-      : c.flags.knightAngry ? ['Sir Reginald Overdraft is back on his plinth, guarding the gallery. His visor follows you down the gallery with a long, rusty squeal. “Breach of contract,” he says. “Noted.”']
+      : c.flags.knightAngry ? ['Sir Reginald Overdraft is back on his plinth, guarding the gallery. His visor follows you with a long, rusty squeal. “Breach of contract,” he says. “Noted.”']
       : [
         `Portraits of debtors line the gallery, each labelled with what they owed and what Vane took instead. At the far end, on a plinth marked COLLATERAL, stands a knight in full armour, rusted solid. ${c.flags.purse ? 'The hook on the wall behind him, where the purse hung, is empty.' : 'A fat purse hangs on the wall behind him.'}`,
         'The visor squeaks open. “Sir Reginald Overdraft,” says a hollow voice. “Pledged against a loan of twenty gold, in the year of the wet harvest. I am to guard this gallery until the debt is paid.” He has been standing there for forty-one years.',
@@ -651,7 +651,7 @@ export const SECTIONS = {
   town: {
     end: 'victory',
     text: (c) => [
-      'Gallowsford has never looked so lovely, mostly because it’s dark. You come back with ' + (c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but your life, which is worth less') + ' and a story nobody will believe.',
+      'Gallowsford has never looked so lovely, mostly because it’s dark. You come back with ' + (c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but your life, which isn’t worth much,') + ' and a story nobody will believe.',
       'But gold in your pocket is no use to a scumbag. To become a better, more experienced scumbag, you must squander it. Every 200GP you waste on a pointless endeavour gains you a level.',
     ],
   },
@@ -675,7 +675,7 @@ export const SECTIONS = {
   },
   hall_oil: {
     on: [{ lose: 'rations' }, { item: 'oil', msg: 'Your rations are soaked through with lamp oil. You throw them away, and keep the oil.' }],
-    text: ['Your god scorns you. The water in your rations turns to lamp oil. You’ll know at lunch.'],
+    text: ['Your god scorns you. The water in your rations turns to lamp oil, and soaks into the bread.'],
     choices: [{ text: 'Back to the great hall', to: 'hall' }],
   },
 };

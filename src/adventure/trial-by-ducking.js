@@ -113,7 +113,7 @@ export const SECTIONS = {
   },
   nan_out: {
     on: [{ flag: 'nanFree' }],
-    text: ['Nan comes out of the lock-up on your arm, very slowly, and you hide her under a heap of sacks in the inn stable with Tansy. “Is it morning?” she shouts. Not yet, you tell her. Not yet.'],
+    text: ['Nan comes out of the lock-up on your arm, very slowly, and you hide her in a back room at the inn, behind the barrels, where Tansy can keep an eye on her. “Is it morning?” she shouts. Not yet, you tell her. Not yet.'],
     choices: [{ text: 'Go down to the millpond', to: 'jetty' }],
   },
   jetty: {

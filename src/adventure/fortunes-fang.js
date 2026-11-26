@@ -202,7 +202,7 @@ export const SECTIONS = {
   },
   cash_in: {
     on: [{ sell: { item: 'chips', gold: 100, text: 'The skeleton pays out for a gold chip' } }, { sell: { item: 'chips', gold: 100, text: 'And another' } }, { sell: { item: 'chips', gold: 100, text: 'And another' } }, { sell: { item: 'chips', gold: 100, text: 'And another' } }],
-    text: ['The skeleton bites each chip, which is a waste of time, as it has no tongue.'],
+    text: ['The skeleton tastes each chip, which is a waste of time, as it has no tongue.'],
     choices: [{ text: 'Back to the floor', to: 'floor' }],
   },
   cage_robbed: {
