@@ -289,7 +289,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Ask him for more time', to: 'more_time', show: { past: ['death-takes-a-holiday', 'returned'] } },
       { text: 'Bargain with him', test: { stat: 'Cha', dd: 12, skill: ['social', 'lying'], mods: [{ if: { item: 'rations' }, dd: 10, text: 'You offer him a sandwich. Nobody has done that in four thousand years.' }, { if: { item: 'mirror' }, dd: 8 }] },
-        crit: { text: 'Death laughs, a sound like a gate in the wind, and writes something in the margin of his clipboard. It says GOOD ONE.' },
+        crit: { text: 'You bargain beautifully. Death laughs, a sound like a gate in the wind, and writes something in the margin of his clipboard. It says GOOD ONE.' },
         critFail: { text: 'You open the bargaining by offering Death your soul. He points out, gently, that that is what he came for.' },
         pass: 'bargained', fail: 'death_no', show: { notFlag: 'refused' } },
       { text: 'Offer him Usurer Vane instead', to: 'vane_goes', show: { flag: 'vaneOffer' } },

@@ -160,7 +160,7 @@ export const SECTIONS = {
       : ['The Liar’s Dice table is run by Mr Pinch, a croupier-crab the size of an armchair, in a bow tie. He deals with one claw and takes your money with the other. You each roll under a cup and bid on what’s underneath. The trick is lying, and not blinking.'],
     choices: [
       { text: 'Play a hand (stake 20GP)', test: { stat: 'Cha', dd: 8, skill: ['lying', 'social'] },
-        crit: { text: 'Your poker face so rattles Mr Pinch that he knocks his own stake off the table. It goes down the side of your boot.', effects: [{ gold: 20 }] },
+        crit: { text: 'Your face gives away so little that Mr Pinch, rattled, knocks his own stake off the table. It goes down the side of your boot.', effects: [{ gold: 20 }] },
         critFail: { text: 'You bid five sixes with a face like a closed door. The door opens, all on its own, and you laugh.' },
         pass: 'crab_win', fail: 'crab_lose', if: { gold: 20 }, effects: [GAME], show: { none: [{ flag: 'pinchDown' }, { flag: 'pinchAngry' }] } },
       { text: 'Play a hand with your hand mirror propped against the candlestick, angled under his cup (20GP)', test: { stat: 'Dex', dd: 4, skill: ['skulduggery'] },

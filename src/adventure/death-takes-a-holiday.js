@@ -117,7 +117,7 @@ export const SECTIONS = {
         critFail: { text: 'You tell him Death is a nice chap, really, and sunburnt. Mortimer asks how you would know. You don’t have a good answer.' },
         pass: 'mortimer_talks', fail: 'mortimer_fight', show: { flag: 'hutClue' } },
       { text: 'Wave your smelling salts under his nose, and grab the scythe while he sneezes', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
-        crit: { text: 'His teeth go into the next car. He lets go of the scythe, and of his purse, which he has been holding on to just as tightly, and for longer.', effects: [{ gold: 40 }] },
+        crit: { text: 'He sneezes his teeth into the next car, and lets go of the scythe, and of his purse, which he has been holding on to just as tightly, and for longer.', effects: [{ gold: 40 }] },
         critFail: { text: 'You wave the smelling salts under his nose. He doesn’t sneeze. You do, into the salts.' },
         pass: 'scythe_got', fail: 'mortimer_fight', if: { item: 'salts' } },
       { text: 'Hook the scythe out of his hands with your pole', test: { stat: 'Dex', dd: 10, skill: ['skulduggery', 'athletics'] },
