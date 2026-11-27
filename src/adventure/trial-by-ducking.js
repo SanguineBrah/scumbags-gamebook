@@ -62,7 +62,7 @@ export const SECTIONS = {
       { text: 'Give the hound some of Nan’s cough sweets', to: 'hound_sweets', if: { item: 'sweets' } },
       { text: 'Give the hound your rations', to: 'hound_fed', if: { item: 'rations' }, effects: [{ lose: 'rations' }] },
       { text: 'Cast Command on the hound: “Sit”', cast: 'command', pass: 'hound_sits', fail: 'hound_fight' },
-      { text: 'Step over it', test: { stat: 'Dex', dd: 10, skill: ['skulduggery'], profs: ['Hunter'], why: 'you can move quietly round animals' },
+      { text: 'Step over it', test: { as: ['stalk'], stat: 'Dex', dd: 10, skill: ['skulduggery'] },
         crit: { text: 'You step over the hound so lightly that it rolls onto its back in its sleep, and you scratch its tummy on the way past. It will remember you fondly.' },
         critFail: { text: 'You step over the hound perfectly, and then step back over it to check it’s still asleep.' },
         pass: 'room', fail: 'hound_fight' },
@@ -132,7 +132,7 @@ export const SECTIONS = {
     ],
     choices: [
       { text: 'Show the village the rennet and Gall’s ledger', to: 'exposed', if: { item: 'rennet' } },
-      { text: 'Denounce Gall in front of the crowd', test: { stat: 'Cha', dd: 10, skill: ['social'], profs: ['Cleric', 'Missionary', 'Envoy'], why: 'you know how to work a crowd', mods: [{ if: { flag: 'milkClue' }, dd: 8 }] },
+      { text: 'Denounce Gall in front of the crowd', test: { as: ['crowd'], stat: 'Cha', dd: 10, skill: ['social'], mods: [{ if: { flag: 'milkClue' }, dd: 8 }] },
         crit: { text: 'You denounce him so magnificently that a woman at the back faints, a man at the front throws a cabbage at Gall, and the vicar starts taking notes for a sermon.' },
         critFail: { text: 'You stride up the jetty to denounce him, fling out an arm and point, magnificently, at the vicar.' },
         pass: 'exposed', fail: 'crowd_turns' },

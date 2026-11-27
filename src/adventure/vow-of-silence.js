@@ -28,7 +28,7 @@ export const SECTIONS = {
         crit: { text: 'Your mime is so holy that the porter weeps silently, and gives you a habit that actually fits, and a biscuit.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You mime taking holy orders. The porter watches, and then mimes back, very clearly, that you have just mimed a goat.' },
         pass: 'gate_in', fail: 'gate_shut', show: { notFlag: 'inside' } },
-      { text: 'Climb the wall round the back', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb the wall round the back', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go over the wall like a cat, and land on the far side without a sound. A real cat, sitting on the wall, looks at you with professional respect.' },
         critFail: { text: 'At the top of the wall, you sit down on a beehive.', effects: [{ add: ['noise', 1], msg: 'Somewhere in the abbey, a door opens, and closes, very quietly.', kind: 'bad' }] },
         pass: 'cloister', fail: 'wall_fall', show: { notFlag: 'inside' } },
@@ -52,7 +52,7 @@ export const SECTIONS = {
   wall: {
     text: ['The back wall of the abbey is old stone, ten feet high, mossy and quiet.'],
     choices: [
-      { text: 'Climb it', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb it', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go over the wall like a cat, and land on the far side without a sound. A real cat, sitting on the wall, looks at you with professional respect.' },
         critFail: { text: 'At the top of the wall, you sit down on a beehive.', effects: [{ add: ['noise', 1], msg: 'Somewhere in the abbey, a door opens, and closes, very quietly.', kind: 'bad' }] },
         pass: 'cloister', fail: 'wall_fall' },
@@ -139,7 +139,7 @@ export const SECTIONS = {
     on: [{ flag: 'bellRung' }, { flag: 'monksAway' }],
     text: ['BONG. The whole abbey shakes. Down in the cloister, sixty monks rush out of every door with their hands over their ears and mouths open in silent horror, and stream towards the tower. Including, you notice, one with eight arms, coming up the stairs very fast.'],
     choices: [
-      { text: 'Slide down the bell rope and run for the cellar', test: { stat: 'Dex', dd: 6, skill: ['athletics'] },
+      { text: 'Slide down the bell rope and run for the cellar', test: { as: ['climb'], stat: 'Dex', dd: 6, skill: ['athletics'] },
         crit: { text: 'You slide down the rope so fast that you are in the cellar before the bell has finished its second BONG.' },
         critFail: { text: 'You slide down the bell rope, which rings the bell again, and again, all the way down.', effects: [{ add: ['noise', 1], msg: 'Somewhere in the abbey, a door opens, and closes, very quietly.', kind: 'bad' }] },
         pass: 'cellar', fail: 'octavius_fight' },

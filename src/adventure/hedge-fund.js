@@ -313,7 +313,7 @@ export const SECTIONS = {
         pass: 'racket', fail: 'mob_fight', show: { flag: 'partners' } },
       { text: 'Give Headmistress Grimble a detention slip, with Snoad’s name written over the old one', to: 'detention_end', if: { item: 'slip' }, show: { did: 'detention', notPast: ['detention', 'grimoireSold'] } },
       { text: 'Stamp him a royal pardon with the Master Seal of the Exchequer', to: 'pardoned', if: { item: 'seal' }, effects: [{ lose: 'seal' }] },
-      { text: 'Talk them down', test: { stat: 'Cha', dd: 12, skill: ['social'], profs: ['Missionary', 'Envoy'], why: 'you can talk a mob round' },
+      { text: 'Talk them down', test: { as: ['crowd'], stat: 'Cha', dd: 12, skill: ['social'] },
         crit: { text: 'Somebody at the back offers to resole your boots for free. Somebody else blows their nose.' },
         critFail: { text: 'You tell them the truth: that every one of them hired the cheapest wizard they could find. You say it at the very top of your voice, which turns out to be a mistake.' },
         pass: 'dispersed', fail: 'mob_fight' },

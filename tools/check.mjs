@@ -2,6 +2,7 @@
 // and every non-ending section has a way out that doesn't depend on items or luck you might not have.
 import { buildAdventure, ADVENTURES } from '../src/adventure/index.js';
 import { readFileSync } from 'node:fs';
+import { TEST_KINDS } from '../src/engine/kinds.js';
 import { MUNDANE, SIGNIFICANT, SPELLS, PROFESSIONS, QUALITIES, SKILL_NAMES } from '../src/rules/data.js';
 
 // Everything a section can name: items, spells, professions, skills, monster and character features.
@@ -43,6 +44,11 @@ for (const k of Object.keys(S)) {
   for (const t of exits(k)) if (!S[t]) errors.push(`${k}: goes to missing section "${t}"`);
   if (!s.end && !exits(k).length) errors.push(`${k}: dead end`);
   for (const ch of s.choices || []) if (ch.cast && SPELLS[ch.cast] && SPELLS[ch.cast].list === 'divine' && !ch.critFail) errors.push(`${k}: divine spell "${ch.cast}" has no critFail section for its backfire`);
+  for (const ch of s.choices || []) if (ch.test) {
+    for (const kind of [].concat(ch.test.as || [])) if (!TEST_KINDS[kind]) errors.push(`${k}: unknown test kind "${kind}"`);
+    // Climbs and lassos must say whether they count, so every one treats professions the same way.
+    for (const [kind, re] of [['climb', /\bclimb/i], ['lasso', /\blasso|\brope (it|him|her)\b/i]]) if (re.test(ch.text) && !ch.test.as) errors.push(`${k}: test "${ch.text}" needs as: ['${kind}'] (or as: [] if it isn't one)`);
+  }
   for (const ch of s.choices || []) if (ch.test) for (const w of ['crit', 'critFail']) {
     const t = ch[w];
     if (!t || typeof t !== 'object' || typeof t.text !== 'string') errors.push(`${k}: test "${ch.text}" has no ${w} outcome ({ text, effects, to })`);

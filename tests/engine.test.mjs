@@ -297,3 +297,14 @@ test('critical results on adventure tests show their own outcome, apply its effe
   }
   assert.ok(seen.good && seen.bad);
 });
+
+test('a profession that justifies a kind of test is skilled at every test of that kind', () => {
+  const tall = buildAdventure('tall-order');
+  const climbs = [];
+  for (const s of Object.values(tall.sections)) for (const ch of s.choices || []) if (ch.test && [].concat(ch.test.as || []).includes('climb')) climbs.push(ch);
+  assert.ok(climbs.length > 5);
+  const c = make(5); c.profession = 'Woodcutter';
+  const g = new Game(tall, 5); g.begin(c);
+  for (const ch of climbs) assert.equal(g.testSkilled(ch.test), true, ch.text);
+  assert.match(g.describeTest(climbs[0]), /skilled \(woodcutters climb for a living\)/);
+});

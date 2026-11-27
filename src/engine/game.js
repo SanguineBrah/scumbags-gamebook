@@ -6,6 +6,7 @@ import { DARK_DIE, SPELLS, MUNDANE, SIGNIFICANT, MUNDANE_LIMIT, SIGNIFICANT_LIMI
 import { isSkilled, hasFeature, armourPenalty, makeItem, goldRoom, resetDay, maxAp, magicType, itemSlots, knownSpells } from '../rules/character.js';
 import { check, hasItem, lightSource, fireTool, itemName, itemRef, canCast } from './conditions.js';
 import { startFight, act, actions } from './combat.js';
+import { professionReason } from './kinds.js';
 
 
 // Spells you can cast from the adventure sheet. Divine opposites (on a critical failure) are handled in sheetEffect.
@@ -209,7 +210,8 @@ export class Game {
     const auto = (t.mods || []).some((m) => m.auto && check(this.c, m.if).ok) || (t.knowledge && hasFeature(this.c, 'canny'));
     if (auto) return 'automatic success';
     const listed = [].concat(t.skill || []).some((s) => isSkilled(this.c, s)) || (t.save && isSkilled(this.c, `save:${t.stat}`));
-    const why = skilled && !listed && t.why ? ` (${t.why})` : '';
+    const reason = skilled && !listed && professionReason(t, this.c.profession);
+    const why = reason ? ` (${reason})` : '';
     return `${t.stat} ${this.c.stats[t.stat]} vs d20+d${dd}${skilled ? `, skilled${why}` : ''} — ${Math.round(100 * successChance(this.c.stats[t.stat], dd, skilled))}%`;
   }
   testDie(t) {
@@ -224,7 +226,7 @@ export class Game {
   testSkilled(t) {
     const c = this.c;
     return [].concat(t.skill || []).some((s) => isSkilled(c, s))
-      || (t.profs || []).includes(c.profession)
+      || !!professionReason(t, c.profession)
       || (!!t.save && isSkilled(c, `save:${t.stat}`));
   }
 

@@ -20,7 +20,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Knock at the front door', to: 'hall' },
       { text: 'Go round to the cellar door', to: 'cellar' },
-      { text: 'Climb the ivy to the east wing', test: { stat: 'Str', dd: 6, skill: ['athletics'], profs: ['Woodcutter'], why: 'you climb trees for a living', mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb the ivy to the east wing', test: { as: ['climb'], stat: 'Str', dd: 6, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go up the ivy like a burglar in a ballad. In a gutter on the way, you find a gold cufflink, which must have come off some young lord who once climbed down it in a hurry.', effects: [{ gold: 8 }] },
         critFail: { text: 'You climb the ivy with great confidence, and find out halfway that it is mostly a very old wasps’ nest, holding hands.' },
         pass: 'bathroom', fail: 'ivy_fall' },
@@ -162,7 +162,7 @@ export const SECTIONS = {
         crit: { text: 'You clap the manacles on him so smoothly that he thinks it’s a bracelet, and thanks you.' },
         critFail: { text: 'You clap the manacles on while he’s busy with the pig. You get the pig.' },
         pass: 'caught', fail: 'lord_fight', if: { item: 'manacles' } },
-      { text: 'Lasso him with your rope', test: { stat: 'Dex', dd: 8, skill: ['athletics'], profs: ['Hunter'], why: 'you can rope an animal' },
+      { text: 'Lasso him with your rope', test: { as: ['lasso'], stat: 'Dex', dd: 8, skill: ['athletics'] },
         crit: { text: 'You lasso him first time, like a cowboy in a story nobody has written yet, and he goes down in the mud with a happy squelch.' },
         critFail: { text: 'You lasso him first time. Then the pig runs off with the other end.' },
         pass: 'caught', fail: 'lord_fight', if: { item: 'rope' } },

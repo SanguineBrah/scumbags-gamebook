@@ -78,7 +78,7 @@ export const SECTIONS = {
       { text: 'Lead it to the Duke’s hothouse, over the hill', to: 'road', show: { flag: 'golemTrusts' } },
       { text: 'Cast Famine, and let the locusts make it look thoroughly unappetising', cast: 'famine', pass: 'famine', fail: 'golem_panics', critFail: 'custard', show: { notFlag: 'villagersGone' } },
       { text: 'Attack it', to: 'golem_fight' },
-      { text: 'Rope it and drag it back to the Guild', test: { stat: 'Str', dd: 10, skill: ['athletics'] },
+      { text: 'Rope it and drag it back to the Guild', test: { as: ['lasso'], stat: 'Str', dd: 10, skill: ['athletics'] },
         crit: { text: 'You rope it first time and drag it down the hill at a gallop. The Guild Master, at the bottom, has to jump out of the way. He pays you a bonus on the spot.', effects: [{ gold: 20 }] },
         critFail: { text: 'You throw the rope round the golem and pull. It comes apart in your hands, a bunch at a time, and reassembles behind you, cross.' },
         pass: 'dragged', fail: 'golem_fight', if: { anyItem: ['rope', 'chain'] } },

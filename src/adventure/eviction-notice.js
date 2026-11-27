@@ -69,7 +69,7 @@ export const SECTIONS = {
         pass: 'dog_moved', fail: 'dog_bite' },
       { text: 'Cast Command on the dog: “Move”', cast: 'command', pass: 'dog_moved', fail: 'dog_bite' },
       { text: 'Cast Telekinesis, and slide the copy out from under the dog', cast: 'telekinesis', pass: 'dog_moved', fail: 'dog_bite' },
-      { text: 'Forge a new copy with your quill', test: { stat: 'Int', dd: 8, skill: ['skulduggery', 'analysis'], why: 'forgery is a kind of skulduggery' },
+      { text: 'Forge a new copy with your quill', test: { as: ['forgery'], stat: 'Int', dd: 8, skill: ['skulduggery', 'analysis'], why: 'forgery is a kind of skulduggery' },
         crit: { text: 'Your copy is so good that the clerk asks whether you would do his signature for his pension forms. He pays in advance.', effects: [{ gold: 15 }] },
         critFail: { text: 'You get the seal perfect, and write so fast that you start spelling words the way they sound.' },
         pass: 'deed_forged', fail: 'forge_smudge', if: { item: 'quill' } },
@@ -125,7 +125,7 @@ export const SECTIONS = {
     ],
     choices: [
       { text: 'Knock on the door', to: 'door' },
-      { text: 'Climb the outside to the top', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Woodcutter', 'Cutpurse'], why: 'you climb for a living', mods: [{ if: { anyItem: ['climbing', 'rope', 'spikes'] }, dd: 4 }] },
+      { text: 'Climb the outside to the top', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['climbing', 'rope', 'spikes'] }, dd: 4 }] },
         crit: { text: 'The kobolds on the slits are still loading when you go past. One of them waves before it remembers whose side it’s on.' },
         critFail: { text: 'You put your foot on a cartwheel to climb, and the cartwheel is a real one, and it turns.' },
         pass: 'apex', fail: 'slingers' },

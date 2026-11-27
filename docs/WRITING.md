@@ -111,8 +111,22 @@ opening lists the clues they found. A new hint means a new line in its `CLUES` l
 ## Skills
 
 Give every test all the skills that could plausibly cover it, and list any professions that could
-justify it even without a listed skill (a woodcutter climbing, a hunter stalking, a cutpurse
-haggling over stolen goods). Ask: would a host at the table let this character roll twice?
+justify it even without a listed skill. Ask: would a host at the table let this character roll twice?
+
+Activities that come up again and again are justified the same way everywhere. Tag the test with
+its kinds in `as` instead of listing professions by hand (`src/engine/kinds.js`):
+
+- `climb`: woodcutters. Any climb up or down a wall, tree, rope, chimney, scaffold, giant furniture
+  or steps too tall to walk up. Ordinary stairs aren't a climb. Climbing gear or a rope usually
+  lowers the difficulty die as well; a skilled climber with gear gets both.
+- `lasso`: hunters. Throwing a rope round something.
+- `stalk`: hunters. Getting past or hiding from an animal, beast or giant that would notice you.
+- `forgery`: envoys. Faking a document or a signature.
+- `crowd`: clerics, missionaries and envoys. Talking round a crowd or a mob.
+
+The check insists that any choice mentioning climbing or lassoing says whether it is one (`as: []`
+if it isn't, as when you climb up to pick a lock and the lock is the test). A profession justified
+by one test alone, like a cutpurse haggling over stolen goods, still goes in that test's `profs`.
 
 ## Monsters
 

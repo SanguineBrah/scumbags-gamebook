@@ -117,7 +117,7 @@ export const SECTIONS = {
   stair: {
     text: ['The tower stair winds up and up, past ropes thrashing in the bell chamber, to a door at the top that ticks.'],
     choices: [
-      { text: 'Climb on up', test: { stat: 'Str', dd: 6, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Keep going up', test: { stat: 'Str', dd: 6, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go up the stair two steps at a time, ducking under the thrashing ropes like a dancer, and arrive at the top only a little out of breath.' },
         critFail: { text: 'You stop on the stair to get your breath, and lean on something to steady yourself. It’s a bell rope.' },
         pass: 'clock_room', fail: 'bell_rope' },

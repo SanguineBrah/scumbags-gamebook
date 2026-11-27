@@ -132,7 +132,7 @@ export const SECTIONS = {
       { text: 'Joust', to: 'joust' },
       { text: 'Strew caltrops along its side of the tilt', to: 'caltrops', if: { item: 'caltrops' } },
       { text: 'Blow the cavalry retreat on your whistle as it charges', to: 'retreat', if: { item: 'whistle' }, show: { notFlag: 'retreated' } },
-      { text: 'Lasso it from the barrier and bring it down', test: { stat: 'Str', dd: 10, skill: ['athletics'], profs: ['Hunter'], why: 'you’ve roped animals before' },
+      { text: 'Lasso it from the barrier and bring it down', test: { as: ['lasso'], stat: 'Str', dd: 10, skill: ['athletics'] },
         crit: { text: 'You lasso it first throw, and the crowd, who have never seen anything like it, give you a standing ovation, and some of their dinner.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You lasso it first throw. You forgot to let go of the other end.' },
         pass: 'roped', fail: 'trampled', if: { anyItem: ['rope', 'chain'] } },

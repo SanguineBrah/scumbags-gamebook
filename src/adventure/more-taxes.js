@@ -27,7 +27,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Join the queue', to: 'queue' },
       { text: 'Go round to the delivery entrance', to: 'delivery' },
-      { text: 'Climb in through a window', test: { stat: 'Str', dd: 10, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 6 }] },
+      { text: 'Climb in through a window', test: { as: ['climb'], stat: 'Str', dd: 10, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 6 }] },
         crit: { text: 'A pigeon on the ledge has to move for you. Through the window, on a clerk’s desk, is a tin marked TEA FUND, and the clerk is at lunch.', effects: [{ gold: 20 }] },
         critFail: { text: 'You climb the wall with great skill, to the one window in the building with a clerk sitting in it.' },
         pass: 'archive', fail: 'window_fall' },
@@ -41,7 +41,7 @@ export const SECTIONS = {
   queue: {
     text: ['The queue takes four hours. At the front, a clerk at a high desk stamps your letter without reading it and gives you a ticket: 9,412. A board above him says NOW SERVING: 12. Beyond him, a door marked STAFF ONLY.'],
     choices: [
-      { text: 'Forge yourself a staff pass with your quill', test: { stat: 'Dex', dd: 6, skill: ['skulduggery'], profs: ['Envoy'], why: 'you know your way round paperwork' },
+      { text: 'Forge yourself a staff pass with your quill', test: { as: ['forgery'], stat: 'Dex', dd: 6, skill: ['skulduggery'] },
         crit: { text: 'Your forgery is so good that the clerk salutes it, and tells you that you are owed three weeks’ back pay, and pays you.', effects: [{ gold: 25 }] },
         critFail: { text: 'You forge yourself a staff pass, and spell Exchequer three different ways, all on the front.' },
         pass: 'forms', fail: 'caught', if: { item: 'quill' } },
@@ -176,7 +176,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Go in', to: 'office', show: { flag: 'auditorOut' } },
       { text: 'Knock and wait', to: 'office', show: { notFlag: 'auditorOut' } },
-      { text: 'Slip a forged summons under the door, calling him to the King', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
+      { text: 'Slip a forged summons under the door, calling him to the King', test: { as: ['forgery'], stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'Your summons is so official that you almost believe it yourself, and so does the Auditor-General, who goes off at a run.' },
         critFail: { text: 'You slip the summons under the door. It slides back out again, stamped RETURN TO SENDER.' },
         pass: 'summoned', fail: 'office', if: { item: 'quill' }, show: { notFlag: 'auditorOut' } },

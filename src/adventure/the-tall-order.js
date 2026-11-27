@@ -58,7 +58,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Join the queue at the front door', to: 'doorman' },
       { text: 'Try the kitchen door', to: 'kitchen_door' },
-      { text: 'Climb the builders’ scaffolding to the roof', test: { stat: 'Str', dd: 12, skill: ['athletics'], profs: ['Woodcutter', 'Cutpurse'], why: 'you climb for a living', mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
+      { text: 'Climb the builders’ scaffolding to the roof', test: { as: ['climb'], stat: 'Str', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
         crit: { text: 'You go up the scaffolding like a steeplejack. At the top, a builder’s lunch tin is waiting on a plank. It has a pie in it, and the builder isn’t.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You climb with great confidence for forty feet, and then the scaffolding turns out to be held together with string and optimism, and you are out of both.' },
         pass: 'roof', fail: 'scaffold_fall' },
@@ -152,7 +152,7 @@ export const SECTIONS = {
   kitchen: {
     text: ['The kitchen is the only room in Highmore Spire with a normal ceiling. In the corner, a dumbwaiter hangs in a dark shaft that runs eighty feet straight up. A narrow servants’ stair leads to the Long Hall.'],
     choices: [
-      { text: 'Climb the dumbwaiter rope', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Woodcutter'], why: 'you climb for a living', mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb the dumbwaiter rope', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go up the rope hand over hand, and on the way you pass a shelf in the shaft where a footman has been hiding stolen spoons. They’re silver.', effects: [{ gold: 10 }] },
         critFail: { text: 'You climb the dumbwaiter rope, which, you remember too late, is attached to the dumbwaiter.' },
         pass: 'vault_shaft', fail: 'shaft_fall' },
@@ -228,7 +228,7 @@ export const SECTIONS = {
     ].filter(Boolean),
     choices: [
       { text: 'Hail a sedan chair, like the guest you are', to: 'sedan', show: { flag: 'guest' } },
-      { text: 'Climb', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: STILTS, dd: 12 }] },
+      { text: 'Climb', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: STILTS, dd: 12 }] },
         crit: { text: 'You go up the Grand Staircase like a mountain goat. On the twenty-third step, somebody has dropped a little purse out of a sedan chair.', effects: [{ gold: 10 }] },
         critFail: { text: 'You get one leg up onto a three-foot step and find you can’t get the other one up after it. You stay like that for some time, while sedan chairs go past.' },
         pass: 'gallery', fail: 'stair_fall' },
@@ -242,7 +242,7 @@ export const SECTIONS = {
   },
   staircase_quiet: {
     text: ['You haul yourself up the giant steps one at a time, like a toddler climbing into bed.'],
-    choices: [{ text: 'Keep climbing', test: { stat: 'Str', dd: 8, skill: ['athletics'] },
+    choices: [{ text: 'Keep climbing', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'] },
       crit: { text: 'You get into a rhythm, like a toddler who has worked out stairs, and reach the top before you’ve even started to sweat.' },
       critFail: { text: 'Near the top, you sit down on a step for a rest, and slide off it backwards.' },
       pass: 'gallery', fail: 'stair_fall' }],
@@ -265,7 +265,7 @@ export const SECTIONS = {
         pass: 'painter_down', fail: 'painter_stuck', show: { notFlag: 'painterDown' } },
       { text: 'Lower him on your rope', to: 'painter_down', if: { item: 'rope' }, show: { notFlag: 'painterDown' } },
       { text: 'Climb the painter’s ladder to the top of the frame', to: 'frame_top', show: { flag: 'painterDown', notFlag: 'gotKey' } },
-      { text: 'Climb to the top of the frame', test: { stat: 'Dex', dd: 12, skill: ['athletics'] },
+      { text: 'Climb to the top of the frame', test: { as: ['climb'], stat: 'Dex', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
         crit: { text: 'You go up the frame like a squirrel up a tree, using the Lord’s painted chins as handholds. There are plenty of those.' },
         critFail: { text: 'You climb up the canvas, using the Lord’s painted nose as a foothold, and put your boot straight through it.', effects: [{ gold: -5, msg: 'Signor Vertigo will need paying to touch it up. You leave him what you can.', kind: 'bad' }] },
         pass: 'frame_top', fail: 'frame_fall', show: { none: [{ flag: 'gotKey' }, { flag: 'painterDown' }] } },
@@ -372,11 +372,11 @@ export const SECTIONS = {
         crit: { text: 'You unlock it with the poise of a ballerina, and on the top of the door frame, while you’re up there, you find a little stack of gold coins somebody left on the lintel for luck. You take the luck.', effects: [{ gold: 5 }] },
         critFail: { text: 'You reach up, and up, and up, and find that the stilts don’t.' },
         pass: 'vault', fail: 'stilt_fall', if: { item: 'vaultkey' }, show: STILTS },
-      { text: 'Climb up and unlock it', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'pole', 'spikes'] }, dd: 4 }] },
+      { text: 'Climb up and unlock it', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'pole', 'spikes'] }, dd: 4 }] },
         crit: { text: 'You climb up the door, unlock it and ride it open like a gate, which is the most fun you’ve had in years.' },
         critFail: { text: 'You get to the top, put the key in, turn it, and the door swings open with you still on it. Then it swings shut.' },
         pass: 'vault', fail: 'door_fall', if: { item: 'vaultkey' } },
-      { text: 'Climb up and pick the lock', test: { stat: 'Dex', dd: 12, skill: ['skulduggery'] },
+      { text: 'Climb up and pick the lock', test: { as: [], stat: 'Dex', dd: 12, skill: ['skulduggery'] },
         crit: { text: 'You pick it one-handed, hanging by the other. It isn’t even difficult. You feel you should be paid more.' },
         critFail: { text: 'You get your picks in and the lock almost turns. Then you drop one, and reach for it, which is the sort of thing that happens twenty feet up.' },
         pass: 'vault', fail: 'door_fall', if: { item: 'tools' } },
@@ -443,7 +443,7 @@ export const SECTIONS = {
     on: [{ item: 'hat', msg: 'The Lofty Hat takes up four significant item slots, and most of your dignity.' }], onceOnly: true,
     text: ['You lift the Lofty Hat off its mannequin. It weighs almost nothing and is very, very long. Now you just have to get it out of the tallest building in the county.'],
     choices: [
-      { text: 'Climb down the dumbwaiter shaft', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb down the dumbwaiter shaft', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You come down the shaft like a spider, with the hat folded over your shoulder, and land in the kitchen so softly that the pudding doesn’t notice.' },
         critFail: { text: 'You start down the shaft with the hat in your teeth. It is nine feet long. You discover this at the first bend.' },
         pass: 'out_kitchen', fail: 'shaft_drop' },

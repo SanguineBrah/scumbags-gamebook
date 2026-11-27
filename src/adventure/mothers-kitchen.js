@@ -27,7 +27,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Crawl under the front door', to: 'kitchen' },
       { text: 'Go through the cat flap', to: 'cat_flap' },
-      { text: 'Climb the ivy to the open window', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Woodcutter', 'Hunter'], why: 'you know how to climb', mods: [{ if: { anyItem: ['climbing', 'rope'] }, dd: 4 }] },
+      { text: 'Climb the ivy to the open window', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['climbing', 'rope'] }, dd: 4 }] },
         crit: { text: 'You go up the ivy like a squirrel. In an empty magpie’s nest on the way, the size of a haycart, there is a sixpence the size of a cartwheel. You chip a corner off it.', effects: [{ gold: 15 }] },
         critFail: { text: 'Thirty feet up, you put your hand into a rose. It is the size of a cartwheel, and so are its thorns.' },
         pass: 'bedroom', fail: 'ivy_fall' },
@@ -89,14 +89,14 @@ export const SECTIONS = {
       'A doorway leads to the nursery.',
     ],
     choices: [
-      { text: 'Climb the table leg', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 4 }] },
+      { text: 'Climb the table leg', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 4 }] },
         crit: { text: 'You go up the table leg like a sailor up a mast. At the top, a crust the size of a door is waiting for you. It is the best bread you have ever eaten, and there’s a lot of it.', effects: [{ heal: 'd6' }] },
         critFail: { text: 'You get halfway up, and your belt catches on a splinter the size of a spear, and you hang there for a while, turning slowly.', effects: [{ add: ['noise', 1], msg: 'That was loud. Outside, the humming falters.', kind: 'bad' }] },
         pass: 'table', fail: 'table_fall' },
       { text: 'Cast Perambulate and walk up the table leg', cast: 'perambulate', pass: 'table', fail: 'kitchen' },
       { text: 'Cast Perambulate and walk up the chimney breast to the mantelpiece', cast: 'perambulate', pass: 'mantel', fail: 'kitchen' },
       { text: 'Raid the larder', to: 'larder' },
-      { text: 'Climb the dresser', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 4 }] },
+      { text: 'Climb the dresser', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 4 }] },
         crit: { text: 'The teacups don’t even rattle. On the top shelf, behind a gravy boat, is one of Mother’s buttons. It is mother-of-pearl, the size of a shield, and worth a bit.', effects: [{ gold: 15 }] },
         critFail: { text: 'You climb the dresser using the cup hooks as handholds. The cups are still on them.', effects: [{ add: ['noise', 1], msg: 'That was loud. Outside, the humming falters.', kind: 'bad' }] },
         pass: 'dresser', fail: 'dresser_fall', show: { notFlag: 'thimble' } },
@@ -204,11 +204,11 @@ export const SECTIONS = {
   mantel_climb: {
     text: (c) => [c.flags.fireOut ? 'The hearth is cold and wet now. The chimney breast is an easy climb, if you don’t mind soot.' : 'The fire roars below the mantelpiece. Climbing the chimney breast means going up through the heat.'],
     choices: [
-      { text: 'Climb up through the heat', test: { stat: 'Str', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
+      { text: 'Climb up through the heat', test: { as: ['climb'], stat: 'Str', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
         crit: { text: 'You go up through the heat so fast that only your hair gets singed, and it needed a trim.' },
         critFail: { text: 'Halfway up, you realise you are being slowly roasted, like a chestnut, and you smell delicious.' },
         pass: 'mantel', fail: 'mantel_burn', show: { notFlag: 'fireOut' } },
-      { text: 'Climb the cool chimney breast', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb the cool chimney breast', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You find a groove in the bricks that goes all the way up, as if somebody has climbed it before you. There are mouse footprints in the soot.' },
         critFail: { text: 'You lose your grip, and grab the nearest thing, which is the bell-pull.', effects: [{ add: ['noise', 1], msg: 'That was loud. Outside, the humming falters.', kind: 'bad' }] },
         pass: 'mantel', fail: 'mantel_slip', show: { flag: 'fireOut' } },
@@ -219,7 +219,7 @@ export const SECTIONS = {
   fire_out: {
     on: [{ flag: 'fireOut' }, NOISE()],
     text: ['It takes a lot of trips to the giant water butt with a normal-sized bucket. The fire dies with a hiss you could hear in the next county.'],
-    choices: [{ text: 'Climb the cool chimney breast', test: { stat: 'Str', dd: 8, skill: ['athletics'] },
+    choices: [{ text: 'Climb the cool chimney breast', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
       crit: { text: 'You find a groove in the bricks that goes all the way up, as if somebody has climbed it before you. There are mouse footprints in the soot.' },
       critFail: { text: 'You lose your grip, and grab the nearest thing, which is the bell-pull.', effects: [{ add: ['noise', 1], msg: 'That was loud. Outside, the humming falters.', kind: 'bad' }] },
       pass: 'mantel', fail: 'mantel_slip' }],
@@ -313,7 +313,7 @@ export const SECTIONS = {
     text: ['The front door swings open with a noise like a ship coming into harbour. Mother ducks in, puts down her bucket, and looks round her kitchen with an expression of infinite patience. She has heard something. She is going to find it.'],
     choices: [
       { text: 'Throw your voice out of the window, like a lost lamb', cast: 'voice', pass: 'mother_out', fail: 'mother_finds' },
-      { text: 'Hide under the dresser', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], profs: ['Hunter'], why: 'you know how to lie still' },
+      { text: 'Hide under the dresser', test: { as: ['stalk'], stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'In the dust under the dresser lies one of Mother’s earrings, lost forty years ago. It’s gold.', effects: [{ gold: 20 }] },
         critFail: { text: 'You dive under the dresser, which is where Mother keeps the broom.' },
         pass: 'mother_sits', fail: 'mother_finds' },

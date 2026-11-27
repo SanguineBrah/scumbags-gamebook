@@ -211,7 +211,7 @@ export const SECTIONS = {
   chimney: {
     text: ['The chimney is wide, crooked and warm. Somebody below is cooking.'],
     choices: [{
-      text: 'Climb down', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Woodcutter'], why: 'woodcutters climb for a living', mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      text: 'Climb down', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go down the chimney like a sweep’s brush, and pick up a sooty penny somebody dropped up there years ago, and then a few more.', effects: [{ gold: 5 }] },
         critFail: { text: 'You get wedged halfway down, upside down, and hang there long enough to learn what the cook is making. Then the soot gives way.' },
         pass: 'kitchen_arrive', fail: 'chimney_fall',
@@ -292,7 +292,7 @@ export const SECTIONS = {
     text: ['The tunnel opens into a cistern. Squatting at the edge of the black water, gutting a rat with her teeth, is a fishwife: gills, scales, an apron and arms like hams. She smells of the sea, which is eighty miles away.'],
     choices: [
       { text: 'Offer her some of your rations', to: 'fishwife_fed', if: { item: 'rations' } },
-      { text: 'Sneak along the wall', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], profs: ['Hunter'], why: 'a hunter knows how to stalk' },
+      { text: 'Sneak along the wall', test: { as: ['stalk'], stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'On the way past, you take the purse off her apron string. It is wet, and smells of herring, and has money in it.', effects: [{ gold: 8 }] },
         critFail: { text: 'You sneak along the wall perfectly, until you step on a fish skeleton, which goes off like a pistol.' },
         pass: 'cellar', fail: 'fishwife_fight' },
@@ -357,7 +357,7 @@ export const SECTIONS = {
       c.flags.chandelier ? 'The chandelier is somewhat less golden than it was.' : '',
     ].filter(Boolean),
     choices: [
-      { text: 'Climb up and pick coins off the chandelier', test: { stat: 'Dex', dd: 12, skill: ['athletics'], profs: ['Cutpurse', 'Woodcutter'], mods: [{ if: { anyItem: ['rope', 'climbing', 'pole'] }, dd: 8 }] },
+      { text: 'Climb up and pick coins off the chandelier', test: { as: ['climb'], stat: 'Dex', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'pole'] }, dd: 8 }] },
         crit: { text: 'At the top, someone has left a whole purse tucked among the candles, probably the last person who climbed up here. They didn’t come down for it.', effects: [{ gold: 10 }] },
         critFail: { text: 'You climb up like a monkey. Then you look down, which monkeys never do.' },
         pass: 'chandelier_win', fail: 'chandelier_fall', show: { notFlag: 'chandelier' } },

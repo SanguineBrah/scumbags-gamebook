@@ -164,7 +164,7 @@
   .banner { text-align: center; font-family: var(--display); font-size: 2rem; margin: 1.4rem 0 .4rem; }
   .banner.dead { color: var(--blood); }
 </style>
-<meta name="build" content="86f96b76afba">
+<meta name="build" content="a919769f8e4c">
 </head>
 <body>
 <div id="app"></div>
@@ -1060,7 +1060,7 @@ const SECTIONS = {
   chimney: {
     text: ['The chimney is wide, crooked and warm. Somebody below is cooking.'],
     choices: [{
-      text: 'Climb down', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Woodcutter'], why: 'woodcutters climb for a living', mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      text: 'Climb down', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go down the chimney like a sweep’s brush, and pick up a sooty penny somebody dropped up there years ago, and then a few more.', effects: [{ gold: 5 }] },
         critFail: { text: 'You get wedged halfway down, upside down, and hang there long enough to learn what the cook is making. Then the soot gives way.' },
         pass: 'kitchen_arrive', fail: 'chimney_fall',
@@ -1141,7 +1141,7 @@ const SECTIONS = {
     text: ['The tunnel opens into a cistern. Squatting at the edge of the black water, gutting a rat with her teeth, is a fishwife: gills, scales, an apron and arms like hams. She smells of the sea, which is eighty miles away.'],
     choices: [
       { text: 'Offer her some of your rations', to: 'fishwife_fed', if: { item: 'rations' } },
-      { text: 'Sneak along the wall', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], profs: ['Hunter'], why: 'a hunter knows how to stalk' },
+      { text: 'Sneak along the wall', test: { as: ['stalk'], stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'On the way past, you take the purse off her apron string. It is wet, and smells of herring, and has money in it.', effects: [{ gold: 8 }] },
         critFail: { text: 'You sneak along the wall perfectly, until you step on a fish skeleton, which goes off like a pistol.' },
         pass: 'cellar', fail: 'fishwife_fight' },
@@ -1206,7 +1206,7 @@ const SECTIONS = {
       c.flags.chandelier ? 'The chandelier is somewhat less golden than it was.' : '',
     ].filter(Boolean),
     choices: [
-      { text: 'Climb up and pick coins off the chandelier', test: { stat: 'Dex', dd: 12, skill: ['athletics'], profs: ['Cutpurse', 'Woodcutter'], mods: [{ if: { anyItem: ['rope', 'climbing', 'pole'] }, dd: 8 }] },
+      { text: 'Climb up and pick coins off the chandelier', test: { as: ['climb'], stat: 'Dex', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'pole'] }, dd: 8 }] },
         crit: { text: 'At the top, someone has left a whole purse tucked among the candles, probably the last person who climbed up here. They didn’t come down for it.', effects: [{ gold: 10 }] },
         critFail: { text: 'You climb up like a monkey. Then you look down, which monkeys never do.' },
         pass: 'chandelier_win', fail: 'chandelier_fall', show: { notFlag: 'chandelier' } },
@@ -1676,7 +1676,7 @@ const SECTIONS = {
     choices: [
       { text: 'Join the queue at the front door', to: 'doorman' },
       { text: 'Try the kitchen door', to: 'kitchen_door' },
-      { text: 'Climb the builders’ scaffolding to the roof', test: { stat: 'Str', dd: 12, skill: ['athletics'], profs: ['Woodcutter', 'Cutpurse'], why: 'you climb for a living', mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
+      { text: 'Climb the builders’ scaffolding to the roof', test: { as: ['climb'], stat: 'Str', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
         crit: { text: 'You go up the scaffolding like a steeplejack. At the top, a builder’s lunch tin is waiting on a plank. It has a pie in it, and the builder isn’t.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You climb with great confidence for forty feet, and then the scaffolding turns out to be held together with string and optimism, and you are out of both.' },
         pass: 'roof', fail: 'scaffold_fall' },
@@ -1770,7 +1770,7 @@ const SECTIONS = {
   kitchen: {
     text: ['The kitchen is the only room in Highmore Spire with a normal ceiling. In the corner, a dumbwaiter hangs in a dark shaft that runs eighty feet straight up. A narrow servants’ stair leads to the Long Hall.'],
     choices: [
-      { text: 'Climb the dumbwaiter rope', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Woodcutter'], why: 'you climb for a living', mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb the dumbwaiter rope', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go up the rope hand over hand, and on the way you pass a shelf in the shaft where a footman has been hiding stolen spoons. They’re silver.', effects: [{ gold: 10 }] },
         critFail: { text: 'You climb the dumbwaiter rope, which, you remember too late, is attached to the dumbwaiter.' },
         pass: 'vault_shaft', fail: 'shaft_fall' },
@@ -1846,7 +1846,7 @@ const SECTIONS = {
     ].filter(Boolean),
     choices: [
       { text: 'Hail a sedan chair, like the guest you are', to: 'sedan', show: { flag: 'guest' } },
-      { text: 'Climb', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: STILTS, dd: 12 }] },
+      { text: 'Climb', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: STILTS, dd: 12 }] },
         crit: { text: 'You go up the Grand Staircase like a mountain goat. On the twenty-third step, somebody has dropped a little purse out of a sedan chair.', effects: [{ gold: 10 }] },
         critFail: { text: 'You get one leg up onto a three-foot step and find you can’t get the other one up after it. You stay like that for some time, while sedan chairs go past.' },
         pass: 'gallery', fail: 'stair_fall' },
@@ -1860,7 +1860,7 @@ const SECTIONS = {
   },
   staircase_quiet: {
     text: ['You haul yourself up the giant steps one at a time, like a toddler climbing into bed.'],
-    choices: [{ text: 'Keep climbing', test: { stat: 'Str', dd: 8, skill: ['athletics'] },
+    choices: [{ text: 'Keep climbing', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'] },
       crit: { text: 'You get into a rhythm, like a toddler who has worked out stairs, and reach the top before you’ve even started to sweat.' },
       critFail: { text: 'Near the top, you sit down on a step for a rest, and slide off it backwards.' },
       pass: 'gallery', fail: 'stair_fall' }],
@@ -1883,7 +1883,7 @@ const SECTIONS = {
         pass: 'painter_down', fail: 'painter_stuck', show: { notFlag: 'painterDown' } },
       { text: 'Lower him on your rope', to: 'painter_down', if: { item: 'rope' }, show: { notFlag: 'painterDown' } },
       { text: 'Climb the painter’s ladder to the top of the frame', to: 'frame_top', show: { flag: 'painterDown', notFlag: 'gotKey' } },
-      { text: 'Climb to the top of the frame', test: { stat: 'Dex', dd: 12, skill: ['athletics'] },
+      { text: 'Climb to the top of the frame', test: { as: ['climb'], stat: 'Dex', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
         crit: { text: 'You go up the frame like a squirrel up a tree, using the Lord’s painted chins as handholds. There are plenty of those.' },
         critFail: { text: 'You climb up the canvas, using the Lord’s painted nose as a foothold, and put your boot straight through it.', effects: [{ gold: -5, msg: 'Signor Vertigo will need paying to touch it up. You leave him what you can.', kind: 'bad' }] },
         pass: 'frame_top', fail: 'frame_fall', show: { none: [{ flag: 'gotKey' }, { flag: 'painterDown' }] } },
@@ -1990,11 +1990,11 @@ const SECTIONS = {
         crit: { text: 'You unlock it with the poise of a ballerina, and on the top of the door frame, while you’re up there, you find a little stack of gold coins somebody left on the lintel for luck. You take the luck.', effects: [{ gold: 5 }] },
         critFail: { text: 'You reach up, and up, and up, and find that the stilts don’t.' },
         pass: 'vault', fail: 'stilt_fall', if: { item: 'vaultkey' }, show: STILTS },
-      { text: 'Climb up and unlock it', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'pole', 'spikes'] }, dd: 4 }] },
+      { text: 'Climb up and unlock it', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'pole', 'spikes'] }, dd: 4 }] },
         crit: { text: 'You climb up the door, unlock it and ride it open like a gate, which is the most fun you’ve had in years.' },
         critFail: { text: 'You get to the top, put the key in, turn it, and the door swings open with you still on it. Then it swings shut.' },
         pass: 'vault', fail: 'door_fall', if: { item: 'vaultkey' } },
-      { text: 'Climb up and pick the lock', test: { stat: 'Dex', dd: 12, skill: ['skulduggery'] },
+      { text: 'Climb up and pick the lock', test: { as: [], stat: 'Dex', dd: 12, skill: ['skulduggery'] },
         crit: { text: 'You pick it one-handed, hanging by the other. It isn’t even difficult. You feel you should be paid more.' },
         critFail: { text: 'You get your picks in and the lock almost turns. Then you drop one, and reach for it, which is the sort of thing that happens twenty feet up.' },
         pass: 'vault', fail: 'door_fall', if: { item: 'tools' } },
@@ -2061,7 +2061,7 @@ const SECTIONS = {
     on: [{ item: 'hat', msg: 'The Lofty Hat takes up four significant item slots, and most of your dignity.' }], onceOnly: true,
     text: ['You lift the Lofty Hat off its mannequin. It weighs almost nothing and is very, very long. Now you just have to get it out of the tallest building in the county.'],
     choices: [
-      { text: 'Climb down the dumbwaiter shaft', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb down the dumbwaiter shaft', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You come down the shaft like a spider, with the hat folded over your shoulder, and land in the kitchen so softly that the pudding doesn’t notice.' },
         critFail: { text: 'You start down the shaft with the hat in your teeth. It is nine feet long. You discover this at the first bend.' },
         pass: 'out_kitchen', fail: 'shaft_drop' },
@@ -2657,7 +2657,7 @@ const SECTIONS = {
     choices: [
       { text: 'Crawl under the front door', to: 'kitchen' },
       { text: 'Go through the cat flap', to: 'cat_flap' },
-      { text: 'Climb the ivy to the open window', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Woodcutter', 'Hunter'], why: 'you know how to climb', mods: [{ if: { anyItem: ['climbing', 'rope'] }, dd: 4 }] },
+      { text: 'Climb the ivy to the open window', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['climbing', 'rope'] }, dd: 4 }] },
         crit: { text: 'You go up the ivy like a squirrel. In an empty magpie’s nest on the way, the size of a haycart, there is a sixpence the size of a cartwheel. You chip a corner off it.', effects: [{ gold: 15 }] },
         critFail: { text: 'Thirty feet up, you put your hand into a rose. It is the size of a cartwheel, and so are its thorns.' },
         pass: 'bedroom', fail: 'ivy_fall' },
@@ -2719,14 +2719,14 @@ const SECTIONS = {
       'A doorway leads to the nursery.',
     ],
     choices: [
-      { text: 'Climb the table leg', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 4 }] },
+      { text: 'Climb the table leg', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 4 }] },
         crit: { text: 'You go up the table leg like a sailor up a mast. At the top, a crust the size of a door is waiting for you. It is the best bread you have ever eaten, and there’s a lot of it.', effects: [{ heal: 'd6' }] },
         critFail: { text: 'You get halfway up, and your belt catches on a splinter the size of a spear, and you hang there for a while, turning slowly.', effects: [{ add: ['noise', 1], msg: 'That was loud. Outside, the humming falters.', kind: 'bad' }] },
         pass: 'table', fail: 'table_fall' },
       { text: 'Cast Perambulate and walk up the table leg', cast: 'perambulate', pass: 'table', fail: 'kitchen' },
       { text: 'Cast Perambulate and walk up the chimney breast to the mantelpiece', cast: 'perambulate', pass: 'mantel', fail: 'kitchen' },
       { text: 'Raid the larder', to: 'larder' },
-      { text: 'Climb the dresser', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 4 }] },
+      { text: 'Climb the dresser', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 4 }] },
         crit: { text: 'The teacups don’t even rattle. On the top shelf, behind a gravy boat, is one of Mother’s buttons. It is mother-of-pearl, the size of a shield, and worth a bit.', effects: [{ gold: 15 }] },
         critFail: { text: 'You climb the dresser using the cup hooks as handholds. The cups are still on them.', effects: [{ add: ['noise', 1], msg: 'That was loud. Outside, the humming falters.', kind: 'bad' }] },
         pass: 'dresser', fail: 'dresser_fall', show: { notFlag: 'thimble' } },
@@ -2834,11 +2834,11 @@ const SECTIONS = {
   mantel_climb: {
     text: (c) => [c.flags.fireOut ? 'The hearth is cold and wet now. The chimney breast is an easy climb, if you don’t mind soot.' : 'The fire roars below the mantelpiece. Climbing the chimney breast means going up through the heat.'],
     choices: [
-      { text: 'Climb up through the heat', test: { stat: 'Str', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
+      { text: 'Climb up through the heat', test: { as: ['climb'], stat: 'Str', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
         crit: { text: 'You go up through the heat so fast that only your hair gets singed, and it needed a trim.' },
         critFail: { text: 'Halfway up, you realise you are being slowly roasted, like a chestnut, and you smell delicious.' },
         pass: 'mantel', fail: 'mantel_burn', show: { notFlag: 'fireOut' } },
-      { text: 'Climb the cool chimney breast', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb the cool chimney breast', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You find a groove in the bricks that goes all the way up, as if somebody has climbed it before you. There are mouse footprints in the soot.' },
         critFail: { text: 'You lose your grip, and grab the nearest thing, which is the bell-pull.', effects: [{ add: ['noise', 1], msg: 'That was loud. Outside, the humming falters.', kind: 'bad' }] },
         pass: 'mantel', fail: 'mantel_slip', show: { flag: 'fireOut' } },
@@ -2849,7 +2849,7 @@ const SECTIONS = {
   fire_out: {
     on: [{ flag: 'fireOut' }, NOISE()],
     text: ['It takes a lot of trips to the giant water butt with a normal-sized bucket. The fire dies with a hiss you could hear in the next county.'],
-    choices: [{ text: 'Climb the cool chimney breast', test: { stat: 'Str', dd: 8, skill: ['athletics'] },
+    choices: [{ text: 'Climb the cool chimney breast', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
       crit: { text: 'You find a groove in the bricks that goes all the way up, as if somebody has climbed it before you. There are mouse footprints in the soot.' },
       critFail: { text: 'You lose your grip, and grab the nearest thing, which is the bell-pull.', effects: [{ add: ['noise', 1], msg: 'That was loud. Outside, the humming falters.', kind: 'bad' }] },
       pass: 'mantel', fail: 'mantel_slip' }],
@@ -2943,7 +2943,7 @@ const SECTIONS = {
     text: ['The front door swings open with a noise like a ship coming into harbour. Mother ducks in, puts down her bucket, and looks round her kitchen with an expression of infinite patience. She has heard something. She is going to find it.'],
     choices: [
       { text: 'Throw your voice out of the window, like a lost lamb', cast: 'voice', pass: 'mother_out', fail: 'mother_finds' },
-      { text: 'Hide under the dresser', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], profs: ['Hunter'], why: 'you know how to lie still' },
+      { text: 'Hide under the dresser', test: { as: ['stalk'], stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'In the dust under the dresser lies one of Mother’s earrings, lost forty years ago. It’s gold.', effects: [{ gold: 20 }] },
         critFail: { text: 'You dive under the dresser, which is where Mother keeps the broom.' },
         pass: 'mother_sits', fail: 'mother_finds' },
@@ -3127,7 +3127,7 @@ const SECTIONS = {
         pass: 'dog_moved', fail: 'dog_bite' },
       { text: 'Cast Command on the dog: “Move”', cast: 'command', pass: 'dog_moved', fail: 'dog_bite' },
       { text: 'Cast Telekinesis, and slide the copy out from under the dog', cast: 'telekinesis', pass: 'dog_moved', fail: 'dog_bite' },
-      { text: 'Forge a new copy with your quill', test: { stat: 'Int', dd: 8, skill: ['skulduggery', 'analysis'], why: 'forgery is a kind of skulduggery' },
+      { text: 'Forge a new copy with your quill', test: { as: ['forgery'], stat: 'Int', dd: 8, skill: ['skulduggery', 'analysis'], why: 'forgery is a kind of skulduggery' },
         crit: { text: 'Your copy is so good that the clerk asks whether you would do his signature for his pension forms. He pays in advance.', effects: [{ gold: 15 }] },
         critFail: { text: 'You get the seal perfect, and write so fast that you start spelling words the way they sound.' },
         pass: 'deed_forged', fail: 'forge_smudge', if: { item: 'quill' } },
@@ -3183,7 +3183,7 @@ const SECTIONS = {
     ],
     choices: [
       { text: 'Knock on the door', to: 'door' },
-      { text: 'Climb the outside to the top', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Woodcutter', 'Cutpurse'], why: 'you climb for a living', mods: [{ if: { anyItem: ['climbing', 'rope', 'spikes'] }, dd: 4 }] },
+      { text: 'Climb the outside to the top', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['climbing', 'rope', 'spikes'] }, dd: 4 }] },
         crit: { text: 'The kobolds on the slits are still loading when you go past. One of them waves before it remembers whose side it’s on.' },
         critFail: { text: 'You put your foot on a cartwheel to climb, and the cartwheel is a real one, and it turns.' },
         pass: 'apex', fail: 'slingers' },
@@ -3959,7 +3959,7 @@ const SECTIONS = {
         crit: { text: 'You tell them he’s resting so gravely that they take their hats off, and leave a little pile of coins by the roadside, for his upkeep.', effects: [{ gold: 15 }] },
         critFail: { text: 'You tell them he’s resting. Sir Gristle, hearing this, sits up very straight to prove he isn’t.' },
         pass: 'fans_gone', fail: 'leap' },
-      { text: 'Sell them his autograph (forged)', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
+      { text: 'Sell them his autograph (forged)', test: { as: ['forgery'], stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'Your forgery is so good that one of them asks for a second, for his sister, and a third, for a man he knows who buys these things.', effects: [{ gold: 15 }] },
         critFail: { text: 'You sign Sir Gristle’s name with a flourish. The flourish is your own name.' },
         pass: 'autographs', fail: 'fans_gone', if: { item: 'quill' } },
@@ -4124,7 +4124,7 @@ const SECTIONS = {
         crit: { text: 'You ask so kindly that Croaker comes down, and puts the kettle on, and gives you a slice of fruit cake that has nothing to do with toads.', effects: [{ heal: 'd6' }] },
         critFail: { text: 'You ask him why he fires toads at the village, and a toad, fired at the village, lands on your head.' },
         pass: 'croaker_story', fail: 'cannon_fight' },
-      { text: 'Climb up and spike his cannon with an iron spike', test: { stat: 'Dex', dd: 8, skill: ['athletics', 'skulduggery'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb up and spike his cannon with an iron spike', test: { as: ['climb'], stat: 'Dex', dd: 8, skill: ['athletics', 'skulduggery'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You spike the cannon with one blow, and the second one goes through the toad crate next to it and lets all the duds out.' },
         critFail: { text: 'You climb up, set the spike in the touch-hole and swing, and hit Croaker’s pipe instead, which goes off like a firework.' },
         pass: 'spiked', fail: 'cannon_fight', if: { item: 'spikes' } },
@@ -5117,7 +5117,7 @@ const SECTIONS = {
     ].filter(Boolean),
     choices: [
       { text: 'Write out an apology and three hundred years of receipts, and make Grimsby sign it', to: 'apology', if: { item: 'quill' }, show: { flag: 'knowsDeposits' } },
-      { text: 'Talk to them', test: { stat: 'Cha', dd: 10, skill: ['social', 'languages'], profs: ['Envoy', 'Missionary'], why: 'you know how to talk to a crowd' },
+      { text: 'Talk to them', test: { as: ['crowd'], stat: 'Cha', dd: 10, skill: ['social', 'languages'] },
         crit: { text: 'You talk to them so reasonably that a ghost at the back starts taking minutes, and the skeleton in the gibbet nods so hard its jaw falls off.' },
         critFail: { text: 'You hold up your hands and say “Gentlemen, please,” and the half of the mob who are women look at you very coldly.' },
         pass: 'demands', fail: 'mob_fight' },
@@ -5206,7 +5206,7 @@ const SECTIONS = {
         crit: { text: 'The lock opens at the first touch, and so does the porter’s box beside the gate, where three hundred years of uncollected parcels are waiting, some of them full of rent.', effects: [{ gold: 20 }] },
         critFail: { text: 'You pick away at the lock for five minutes before you notice it is a carving of a lock, and the real one is round the other side.' },
         pass: 'inside', fail: 'late', if: { item: 'tools' } },
-      { text: 'Climb the wall and open it from inside', test: { stat: 'Dex', dd: 6, skill: ['athletics'] },
+      { text: 'Climb the wall and open it from inside', test: { as: ['climb'], stat: 'Dex', dd: 6, skill: ['athletics'] },
         crit: { text: 'You go over the wall and open the gate from inside so fast that Grimsby, who was still explaining which key he’d lost, doesn’t notice you’ve gone.' },
         critFail: { text: 'You climb the wall, and at the top you find that the inside is a lot further down than the outside.', effects: [{ damage: 'd6', from: 'The drop' }] },
         pass: 'inside', fail: 'late', if: { item: 'climbing' } },
@@ -5214,7 +5214,7 @@ const SECTIONS = {
       { text: 'Cast Knock on the lock', cast: 'knock', pass: 'inside', fail: 'late' },
       { text: 'Cast Sundering horn, and bring down the wall', cast: 'sundering', pass: 'walls_down', fail: 'late', critFail: 'maze_hall' },
       { text: 'Lever the gate off its hinges', to: 'inside', if: { anyItem: ['prybar', 'pick'] } },
-      { text: 'Throw your rope over the gatepost and climb', test: { stat: 'Str', dd: 8, skill: ['athletics'] },
+      { text: 'Throw your rope over the gatepost and climb', test: { as: ['climb', 'lasso'], stat: 'Str', dd: 8, skill: ['athletics'] },
         crit: { text: 'You lasso the gatepost first time, like a drover, and Grimsby says “Bravo,” which is the first nice thing he has said to anybody in forty years.' },
         critFail: { text: 'You throw the rope over the gatepost, and it comes back over, and lassos Grimsby.' },
         pass: 'inside', fail: 'late', if: { item: 'rope' } },
@@ -5377,11 +5377,11 @@ const SECTIONS = {
   path: {
     text: ['Halfway up the mountain, the path stops at a gorge. There used to be a bridge. There are now two posts and a scorch mark. The cave mouth is just on the other side, forty feet across and a long way down.'],
     choices: [
-      { text: 'Climb down and up the other side', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
+      { text: 'Climb down and up the other side', test: { as: ['climb'], stat: 'Str', dd: 6, skill: ['athletics'] },
         crit: { text: 'You climb down and up the gorge without stopping, and halfway down you find an old adventurer’s pack on a ledge. He won’t be needing it, wherever he is.', effects: [{ gold: 30 }] },
         critFail: { text: 'You climb down the gorge very carefully, holding on to a bush, which turns out to be the only thing holding up the bush.' },
         pass: 'cave', fail: 'fall', if: { item: 'climbing' } },
-      { text: 'Lasso the far post with your rope and swing across', test: { stat: 'Dex', dd: 10, skill: ['athletics'], profs: ['Hunter'], why: 'you can hit what you aim at' },
+      { text: 'Lasso the far post with your rope and swing across', test: { as: ['lasso'], stat: 'Dex', dd: 10, skill: ['athletics'] },
         crit: { text: 'You lasso the post and swing across the gorge like a hero in a ballad, and land in a perfect crouch. Nobody sees it. That is always the way.' },
         critFail: { text: 'You lasso the far post first time, and swing out over the gorge, and the far post, which the dragon scorched, comes with you.' },
         pass: 'cave', fail: 'fall', if: { item: 'rope' } },
@@ -5389,7 +5389,7 @@ const SECTIONS = {
         crit: { text: 'You shuffle over so steadily that you have time to admire the view, which is very standard, but nice.' },
         critFail: { text: 'You lay the pole across the narrowest part, and shuffle along it, and discover that the narrowest part is also the deepest.' },
         pass: 'cave', fail: 'fall', if: { item: 'pole' } },
-      { text: 'Climb down and up without any gear', test: { stat: 'Str', dd: 12, skill: ['athletics'] },
+      { text: 'Climb down and up without any gear', test: { as: ['climb'], stat: 'Str', dd: 12, skill: ['athletics'] },
         crit: { text: 'You climb the gorge with your bare hands, and you are so good at it that a goat on the far side gives up climbing altogether.' },
         critFail: { text: 'You climb down without any gear, quickly, and then quite a lot more quickly.' },
         pass: 'cave', fail: 'fall' },
@@ -5417,7 +5417,7 @@ const SECTIONS = {
         critFail: { text: 'You dig a splendid pit, and then lure the slug towards it by standing on the far side. You forget which side is far.' },
         pass: 'pit', fail: 'slug_fight', if: { anyItem: ['shovel', 'pick'] } },
       { text: 'Pour your oil down the trail and set it alight', to: 'slug_burn', if: { item: 'oil', fire: true } },
-      { text: 'Sneak past it to the upper cave', test: { stat: 'Dex', dd: 10, skill: ['skulduggery'], mods: [{ if: { light: true }, dd: 8 }] },
+      { text: 'Sneak past it to the upper cave', test: { as: ['stalk'], stat: 'Dex', dd: 10, skill: ['skulduggery'], mods: [{ if: { light: true }, dd: 8 }] },
         crit: { text: 'You sneak past it, picking chewed coins out of the slime as you go. Nobody else is going to want them.', effects: [{ gold: 30 }] },
         critFail: { text: 'You sneak past it in the dark, and step on one of its eyestalks, which is a thing nobody should ever have to hear.' },
         pass: 'lair', fail: 'slug_fight' },
@@ -5496,7 +5496,7 @@ const SECTIONS = {
     on: [{ flag: 'form' }],
     text: ['“Form D7,” says the dragon. “Notice of Occupation. Tribute, threats, the maiden.” It sighs a little smoke. “I didn’t want a maiden. I don’t know what you’re meant to do with one. Agnes brings soup. If I don’t complete the form, I lose my licence. If I lose my licence, I’m just a lizard in a hole.” It looks at its leg. “I wanted to retire, you know. Somewhere warm. But you need a form for that, too.”'],
     choices: [
-      { text: 'Forge a Form of Retirement with your quill', test: { stat: 'Dex', dd: 6, skill: ['skulduggery'], profs: ['Envoy'], why: 'you have filled in a great many forms' },
+      { text: 'Forge a Form of Retirement with your quill', test: { as: ['forgery'], stat: 'Dex', dd: 6, skill: ['skulduggery'] },
         crit: { text: 'Your forgery is so perfect that the dragon frames it, and asks whether you would also do its pension forms, and pays you for them in advance.', effects: [{ gold: 50 }] },
         critFail: { text: 'You forge the form beautifully, in your very best hand, and sign it with your own name, because it is habit.' },
         pass: 'retired', fail: 'forgery', if: { item: 'quill' } },
@@ -5905,7 +5905,7 @@ const SECTIONS = {
     choices: [
       { text: 'Knock at the front door', to: 'hall' },
       { text: 'Go round to the cellar door', to: 'cellar' },
-      { text: 'Climb the ivy to the east wing', test: { stat: 'Str', dd: 6, skill: ['athletics'], profs: ['Woodcutter'], why: 'you climb trees for a living', mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb the ivy to the east wing', test: { as: ['climb'], stat: 'Str', dd: 6, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go up the ivy like a burglar in a ballad. In a gutter on the way, you find a gold cufflink, which must have come off some young lord who once climbed down it in a hurry.', effects: [{ gold: 8 }] },
         critFail: { text: 'You climb the ivy with great confidence, and find out halfway that it is mostly a very old wasps’ nest, holding hands.' },
         pass: 'bathroom', fail: 'ivy_fall' },
@@ -6047,7 +6047,7 @@ const SECTIONS = {
         crit: { text: 'You clap the manacles on him so smoothly that he thinks it’s a bracelet, and thanks you.' },
         critFail: { text: 'You clap the manacles on while he’s busy with the pig. You get the pig.' },
         pass: 'caught', fail: 'lord_fight', if: { item: 'manacles' } },
-      { text: 'Lasso him with your rope', test: { stat: 'Dex', dd: 8, skill: ['athletics'], profs: ['Hunter'], why: 'you can rope an animal' },
+      { text: 'Lasso him with your rope', test: { as: ['lasso'], stat: 'Dex', dd: 8, skill: ['athletics'] },
         crit: { text: 'You lasso him first time, like a cowboy in a story nobody has written yet, and he goes down in the mud with a happy squelch.' },
         critFail: { text: 'You lasso him first time. Then the pig runs off with the other end.' },
         pass: 'caught', fail: 'lord_fight', if: { item: 'rope' } },
@@ -6662,7 +6662,7 @@ const SECTIONS = {
         crit: { text: 'Your mime is so holy that the porter weeps silently, and gives you a habit that actually fits, and a biscuit.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You mime taking holy orders. The porter watches, and then mimes back, very clearly, that you have just mimed a goat.' },
         pass: 'gate_in', fail: 'gate_shut', show: { notFlag: 'inside' } },
-      { text: 'Climb the wall round the back', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb the wall round the back', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go over the wall like a cat, and land on the far side without a sound. A real cat, sitting on the wall, looks at you with professional respect.' },
         critFail: { text: 'At the top of the wall, you sit down on a beehive.', effects: [{ add: ['noise', 1], msg: 'Somewhere in the abbey, a door opens, and closes, very quietly.', kind: 'bad' }] },
         pass: 'cloister', fail: 'wall_fall', show: { notFlag: 'inside' } },
@@ -6686,7 +6686,7 @@ const SECTIONS = {
   wall: {
     text: ['The back wall of the abbey is old stone, ten feet high, mossy and quiet.'],
     choices: [
-      { text: 'Climb it', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb it', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go over the wall like a cat, and land on the far side without a sound. A real cat, sitting on the wall, looks at you with professional respect.' },
         critFail: { text: 'At the top of the wall, you sit down on a beehive.', effects: [{ add: ['noise', 1], msg: 'Somewhere in the abbey, a door opens, and closes, very quietly.', kind: 'bad' }] },
         pass: 'cloister', fail: 'wall_fall' },
@@ -6773,7 +6773,7 @@ const SECTIONS = {
     on: [{ flag: 'bellRung' }, { flag: 'monksAway' }],
     text: ['BONG. The whole abbey shakes. Down in the cloister, sixty monks rush out of every door with their hands over their ears and mouths open in silent horror, and stream towards the tower. Including, you notice, one with eight arms, coming up the stairs very fast.'],
     choices: [
-      { text: 'Slide down the bell rope and run for the cellar', test: { stat: 'Dex', dd: 6, skill: ['athletics'] },
+      { text: 'Slide down the bell rope and run for the cellar', test: { as: ['climb'], stat: 'Dex', dd: 6, skill: ['athletics'] },
         crit: { text: 'You slide down the rope so fast that you are in the cellar before the bell has finished its second BONG.' },
         critFail: { text: 'You slide down the bell rope, which rings the bell again, and again, all the way down.', effects: [{ add: ['noise', 1], msg: 'Somewhere in the abbey, a door opens, and closes, very quietly.', kind: 'bad' }] },
         pass: 'cellar', fail: 'octavius_fight' },
@@ -7046,7 +7046,7 @@ const SECTIONS = {
       { text: 'Joust', to: 'joust' },
       { text: 'Strew caltrops along its side of the tilt', to: 'caltrops', if: { item: 'caltrops' } },
       { text: 'Blow the cavalry retreat on your whistle as it charges', to: 'retreat', if: { item: 'whistle' }, show: { notFlag: 'retreated' } },
-      { text: 'Lasso it from the barrier and bring it down', test: { stat: 'Str', dd: 10, skill: ['athletics'], profs: ['Hunter'], why: 'you’ve roped animals before' },
+      { text: 'Lasso it from the barrier and bring it down', test: { as: ['lasso'], stat: 'Str', dd: 10, skill: ['athletics'] },
         crit: { text: 'You lasso it first throw, and the crowd, who have never seen anything like it, give you a standing ovation, and some of their dinner.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You lasso it first throw. You forgot to let go of the other end.' },
         pass: 'roped', fail: 'trampled', if: { anyItem: ['rope', 'chain'] } },
@@ -7468,7 +7468,7 @@ const SECTIONS = {
       { text: 'Lead it to the Duke’s hothouse, over the hill', to: 'road', show: { flag: 'golemTrusts' } },
       { text: 'Cast Famine, and let the locusts make it look thoroughly unappetising', cast: 'famine', pass: 'famine', fail: 'golem_panics', critFail: 'custard', show: { notFlag: 'villagersGone' } },
       { text: 'Attack it', to: 'golem_fight' },
-      { text: 'Rope it and drag it back to the Guild', test: { stat: 'Str', dd: 10, skill: ['athletics'] },
+      { text: 'Rope it and drag it back to the Guild', test: { as: ['lasso'], stat: 'Str', dd: 10, skill: ['athletics'] },
         crit: { text: 'You rope it first time and drag it down the hill at a gallop. The Guild Master, at the bottom, has to jump out of the way. He pays you a bonus on the spot.', effects: [{ gold: 20 }] },
         critFail: { text: 'You throw the rope round the golem and pull. It comes apart in your hands, a bunch at a time, and reassembles behind you, cross.' },
         pass: 'dragged', fail: 'golem_fight', if: { anyItem: ['rope', 'chain'] } },
@@ -8395,7 +8395,7 @@ const SECTIONS = {
       { text: 'Give the hound some of Nan’s cough sweets', to: 'hound_sweets', if: { item: 'sweets' } },
       { text: 'Give the hound your rations', to: 'hound_fed', if: { item: 'rations' }, effects: [{ lose: 'rations' }] },
       { text: 'Cast Command on the hound: “Sit”', cast: 'command', pass: 'hound_sits', fail: 'hound_fight' },
-      { text: 'Step over it', test: { stat: 'Dex', dd: 10, skill: ['skulduggery'], profs: ['Hunter'], why: 'you can move quietly round animals' },
+      { text: 'Step over it', test: { as: ['stalk'], stat: 'Dex', dd: 10, skill: ['skulduggery'] },
         crit: { text: 'You step over the hound so lightly that it rolls onto its back in its sleep, and you scratch its tummy on the way past. It will remember you fondly.' },
         critFail: { text: 'You step over the hound perfectly, and then step back over it to check it’s still asleep.' },
         pass: 'room', fail: 'hound_fight' },
@@ -8465,7 +8465,7 @@ const SECTIONS = {
     ],
     choices: [
       { text: 'Show the village the rennet and Gall’s ledger', to: 'exposed', if: { item: 'rennet' } },
-      { text: 'Denounce Gall in front of the crowd', test: { stat: 'Cha', dd: 10, skill: ['social'], profs: ['Cleric', 'Missionary', 'Envoy'], why: 'you know how to work a crowd', mods: [{ if: { flag: 'milkClue' }, dd: 8 }] },
+      { text: 'Denounce Gall in front of the crowd', test: { as: ['crowd'], stat: 'Cha', dd: 10, skill: ['social'], mods: [{ if: { flag: 'milkClue' }, dd: 8 }] },
         crit: { text: 'You denounce him so magnificently that a woman at the back faints, a man at the front throws a cabbage at Gall, and the vicar starts taking notes for a sermon.' },
         critFail: { text: 'You stride up the jetty to denounce him, fling out an arm and point, magnificently, at the vicar.' },
         pass: 'exposed', fail: 'crowd_turns' },
@@ -8612,7 +8612,7 @@ const SECTIONS = {
     choices: [
       { text: 'Join the queue', to: 'queue' },
       { text: 'Go round to the delivery entrance', to: 'delivery' },
-      { text: 'Climb in through a window', test: { stat: 'Str', dd: 10, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 6 }] },
+      { text: 'Climb in through a window', test: { as: ['climb'], stat: 'Str', dd: 10, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 6 }] },
         crit: { text: 'A pigeon on the ledge has to move for you. Through the window, on a clerk’s desk, is a tin marked TEA FUND, and the clerk is at lunch.', effects: [{ gold: 20 }] },
         critFail: { text: 'You climb the wall with great skill, to the one window in the building with a clerk sitting in it.' },
         pass: 'archive', fail: 'window_fall' },
@@ -8626,7 +8626,7 @@ const SECTIONS = {
   queue: {
     text: ['The queue takes four hours. At the front, a clerk at a high desk stamps your letter without reading it and gives you a ticket: 9,412. A board above him says NOW SERVING: 12. Beyond him, a door marked STAFF ONLY.'],
     choices: [
-      { text: 'Forge yourself a staff pass with your quill', test: { stat: 'Dex', dd: 6, skill: ['skulduggery'], profs: ['Envoy'], why: 'you know your way round paperwork' },
+      { text: 'Forge yourself a staff pass with your quill', test: { as: ['forgery'], stat: 'Dex', dd: 6, skill: ['skulduggery'] },
         crit: { text: 'Your forgery is so good that the clerk salutes it, and tells you that you are owed three weeks’ back pay, and pays you.', effects: [{ gold: 25 }] },
         critFail: { text: 'You forge yourself a staff pass, and spell Exchequer three different ways, all on the front.' },
         pass: 'forms', fail: 'caught', if: { item: 'quill' } },
@@ -8761,7 +8761,7 @@ const SECTIONS = {
     choices: [
       { text: 'Go in', to: 'office', show: { flag: 'auditorOut' } },
       { text: 'Knock and wait', to: 'office', show: { notFlag: 'auditorOut' } },
-      { text: 'Slip a forged summons under the door, calling him to the King', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
+      { text: 'Slip a forged summons under the door, calling him to the King', test: { as: ['forgery'], stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'Your summons is so official that you almost believe it yourself, and so does the Auditor-General, who goes off at a run.' },
         critFail: { text: 'You slip the summons under the door. It slides back out again, stamped RETURN TO SENDER.' },
         pass: 'summoned', fail: 'office', if: { item: 'quill' }, show: { notFlag: 'auditorOut' } },
@@ -8999,7 +8999,7 @@ const SECTIONS = {
   stair: {
     text: ['The tower stair winds up and up, past ropes thrashing in the bell chamber, to a door at the top that ticks.'],
     choices: [
-      { text: 'Climb on up', test: { stat: 'Str', dd: 6, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Keep going up', test: { stat: 'Str', dd: 6, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You go up the stair two steps at a time, ducking under the thrashing ropes like a dancer, and arrive at the top only a little out of breath.' },
         critFail: { text: 'You stop on the stair to get your breath, and lean on something to steady yourself. It’s a bell rope.' },
         pass: 'clock_room', fail: 'bell_rope' },
@@ -9857,19 +9857,19 @@ const SECTIONS = {
   climb: {
     text: ['The scaffolding goes up three miles. Halfway, there’s a builders’ hoist, a platform on a rope and pulley, abandoned when the builders saw what was at the top. The rest is ladders, wind and wardrobes falling past.'],
     choices: [
-      { text: 'Climb with your climbing gear', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
+      { text: 'Climb with your climbing gear', test: { as: ['climb'], stat: 'Str', dd: 6, skill: ['athletics'] },
         crit: { text: 'You dodge a falling wardrobe without breaking step. In the cloud at the top sits the builders’ pay chest, abandoned, with their wages still in it.', effects: [{ gold: 40 }] },
         critFail: { text: 'A mile up, you clip your rope to the scaffolding, and then to yourself, and then to a passing sideboard.' },
         pass: 'clouds', fail: 'climb_fall', if: { item: 'climbing' } },
-      { text: 'Haul yourself up on the builders’ hoist', test: { stat: 'Str', dd: 10, skill: ['athletics', 'bruteforce'], mods: [{ if: { item: 'rope' }, dd: 6 }] },
+      { text: 'Haul yourself up on the builders’ hoist', test: { as: ['climb'], stat: 'Str', dd: 10, skill: ['athletics', 'bruteforce'], mods: [{ if: { item: 'rope' }, dd: 6 }] },
         crit: { text: 'You dodge a falling wardrobe without breaking step. In the cloud at the top sits the builders’ pay chest, abandoned, with their wages still in it.', effects: [{ gold: 40 }] },
         critFail: { text: 'You haul yourself up on the hoist, which works perfectly, and brings the counterweight down past you on the other rope, at speed, followed by the pulley.' },
         pass: 'clouds', fail: 'climb_fall' },
-      { text: 'Hammer in iron spikes as footholds where the ladders are missing', test: { stat: 'Str', dd: 8, skill: ['athletics'] },
+      { text: 'Hammer in iron spikes as footholds where the ladders are missing', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'] },
         crit: { text: 'You dodge a falling wardrobe without breaking step. In the cloud at the top sits the builders’ pay chest, abandoned, with their wages still in it.', effects: [{ gold: 40 }] },
         critFail: { text: 'You hammer in a spike, stand on it, and hammer in the next one. The first one is not where you left it.' },
         pass: 'clouds', fail: 'climb_fall', if: { item: 'spikes' }, effects: [{ lose: 'spikes' }] },
-      { text: 'Just climb', test: { stat: 'Str', dd: 12, skill: ['athletics'], profs: ['Woodcutter'], why: 'you climb for a living' },
+      { text: 'Just climb', test: { as: ['climb'], stat: 'Str', dd: 12, skill: ['athletics'] },
         crit: { text: 'You dodge a falling wardrobe without breaking step. In the cloud at the top sits the builders’ pay chest, abandoned, with their wages still in it.', effects: [{ gold: 40 }] },
         critFail: { text: 'You just climb. You don’t look down. You don’t look up, either, which is where the sideboard is.' },
         pass: 'clouds', fail: 'climb_fall' },
@@ -9890,7 +9890,7 @@ const SECTIONS = {
     choices: [
       { text: 'Throw it your rations', to: 'hound_fed', if: { item: 'rations' }, show: { notFlag: 'houndGone' } },
       { text: 'Blow it away with your bellows', to: 'hound_blown', if: { item: 'bellows' }, show: { notFlag: 'houndGone' } },
-      { text: 'Creep past it in the fog', test: { stat: 'Dex', dd: 10, skill: ['skulduggery'], profs: ['Hunter'], why: 'you know how to stalk past a dog' },
+      { text: 'Creep past it in the fog', test: { as: ['stalk'], stat: 'Dex', dd: 10, skill: ['skulduggery'] },
         crit: { text: 'You creep past the cloud hound so quietly that it never stirs, and you take the bone it was chewing, which turns out to be a giant’s silver spoon.', effects: [{ gold: 30 }] },
         critFail: { text: 'You creep past in the fog. The fog, which is the cloud hound’s breath, follows you.' },
         pass: 'castle', fail: 'hound_fight', show: { notFlag: 'houndGone' } },
@@ -9924,7 +9924,7 @@ const SECTIONS = {
       c.flags.longshanksFree ? 'Lord Longshanks is with you, clinging to your arm, very quiet.' : 'On the mantelpiece, in a birdcage, sits a small, furious man in an enormous coat: Lord Altimus Longshanks. Beside the cage, on a velvet cushion, a golden harp plays to itself, softly.',
     ],
     choices: [
-      { text: 'Climb the mantelpiece', test: { stat: 'Str', dd: 10, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 6 }] },
+      { text: 'Climb the mantelpiece', test: { as: ['climb'], stat: 'Str', dd: 10, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 6 }] },
         crit: { text: 'You climb the mantelpiece so neatly, up the carvings, that you have time to pocket a giant’s cufflink on the way. It is the size of a dinner plate, and solid gold.', effects: [{ gold: 40 }] },
         critFail: { text: 'You climb the mantelpiece, using a giant’s pipe as a handhold. It is still alight.' },
         pass: 'mantel', fail: 'mantel_fall', show: { notFlag: 'longshanksFree' } },
@@ -10811,7 +10811,7 @@ const SECTIONS = {
         pass: 'racket', fail: 'mob_fight', show: { flag: 'partners' } },
       { text: 'Give Headmistress Grimble a detention slip, with Snoad’s name written over the old one', to: 'detention_end', if: { item: 'slip' }, show: { did: 'detention', notPast: ['detention', 'grimoireSold'] } },
       { text: 'Stamp him a royal pardon with the Master Seal of the Exchequer', to: 'pardoned', if: { item: 'seal' }, effects: [{ lose: 'seal' }] },
-      { text: 'Talk them down', test: { stat: 'Cha', dd: 12, skill: ['social'], profs: ['Missionary', 'Envoy'], why: 'you can talk a mob round' },
+      { text: 'Talk them down', test: { as: ['crowd'], stat: 'Cha', dd: 12, skill: ['social'] },
         crit: { text: 'Somebody at the back offers to resole your boots for free. Somebody else blows their nose.' },
         critFail: { text: 'You tell them the truth: that every one of them hired the cheapest wizard they could find. You say it at the very top of your voice, which turns out to be a mistake.' },
         pass: 'dispersed', fail: 'mob_fight' },
@@ -11120,6 +11120,7 @@ const { DARK_DIE, SPELLS, MUNDANE, SIGNIFICANT, MUNDANE_LIMIT, SIGNIFICANT_LIMIT
 const { isSkilled, hasFeature, armourPenalty, makeItem, goldRoom, resetDay, maxAp, magicType, itemSlots, knownSpells } = __req("src/rules/character.js");
 const { check, hasItem, lightSource, fireTool, itemName, itemRef, canCast } = __req("src/engine/conditions.js");
 const { startFight, act, actions } = __req("src/engine/combat.js");
+const { professionReason } = __req("src/engine/kinds.js");
 // Spells you can cast from the adventure sheet. Divine opposites (on a critical failure) are handled in sheetEffect.
 const SHEET_SPELLS = ['light', 'abundance', 'heal', 'vivify', 'hysteria', 'consecrate', 'conjuration'];
 
@@ -11321,7 +11322,8 @@ class Game {
     const auto = (t.mods || []).some((m) => m.auto && check(this.c, m.if).ok) || (t.knowledge && hasFeature(this.c, 'canny'));
     if (auto) return 'automatic success';
     const listed = [].concat(t.skill || []).some((s) => isSkilled(this.c, s)) || (t.save && isSkilled(this.c, `save:${t.stat}`));
-    const why = skilled && !listed && t.why ? ` (${t.why})` : '';
+    const reason = skilled && !listed && professionReason(t, this.c.profession);
+    const why = reason ? ` (${reason})` : '';
     return `${t.stat} ${this.c.stats[t.stat]} vs d20+d${dd}${skilled ? `, skilled${why}` : ''} — ${Math.round(100 * successChance(this.c.stats[t.stat], dd, skilled))}%`;
   }
   testDie(t) {
@@ -11336,7 +11338,7 @@ class Game {
   testSkilled(t) {
     const c = this.c;
     return [].concat(t.skill || []).some((s) => isSkilled(c, s))
-      || (t.profs || []).includes(c.profession)
+      || !!professionReason(t, c.profession)
       || (!!t.save && isSkilled(c, `save:${t.stat}`));
   }
 
@@ -12089,6 +12091,28 @@ function finish(g, f) {
 
 
 return { alive, active, makeMonster, the, startFight, hurtMonster, actions, act };
+};
+__defs["src/engine/kinds.js"] = function(){
+// Kinds of test that a profession justifies even without a listed skill, per the rulebook's
+// "anything that can be justified to the host based on your profession". A test lists its kinds
+// in `as`, so every climb (say) treats a woodcutter the same way. Professions that a single test
+// justifies for its own reasons still go in that test's `profs`.
+const TEST_KINDS = {
+  climb: { profs: ['Woodcutter'], why: 'woodcutters climb for a living' },
+  lasso: { profs: ['Hunter'], why: 'you’ve roped animals before' },
+  stalk: { profs: ['Hunter'], why: 'a hunter knows how to stay out of sight' },
+  forgery: { profs: ['Envoy'], why: 'you know your way round paperwork' },
+  crowd: { profs: ['Cleric', 'Missionary', 'Envoy'], why: 'you know how to work a crowd' },
+};
+
+/** Why this profession counts as skilled for a test without a listed skill, or null. */
+function professionReason(t, profession) {
+  if ((t.profs || []).includes(profession)) return t.why || 'your profession covers it';
+  for (const k of [].concat(t.as || [])) if (TEST_KINDS[k] && TEST_KINDS[k].profs.includes(profession)) return TEST_KINDS[k].why;
+  return null;
+}
+
+return { TEST_KINDS, professionReason };
 };
 __req("src/main.js");
 })();
