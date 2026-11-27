@@ -150,7 +150,7 @@ export const SECTIONS = {
       { text: 'Throw pocket sand over it', to: 'porcupine_seen', if: { item: 'pocketsand' }, effects: [{ lose: 'pocketsand' }], show: { notFlag: 'porcupineSeen' } },
       { text: 'Splash it with a bucket of trough water', to: 'porcupine_seen', if: { item: 'bucket' }, show: { notFlag: 'porcupineSeen' } },
       { text: 'Walk across carefully', test: { stat: 'Dex', dd: 8, save: true },
-        crit: { text: 'You cross so carefully that you step over every quill the porcupine has ever shed, without seeing a single one.' },
+        crit: { text: 'You step over every quill the porcupine has ever shed, without seeing a single one.' },
         critFail: { text: 'You walk across carefully, on tiptoe, which turns out to be the best way to step on a porcupine.' },
         pass: 'porcupine_past', fail: 'porcupine_fight', show: { notFlag: 'porcupineSeen' } },
       { text: 'Back to the ring', to: 'big_top' },
