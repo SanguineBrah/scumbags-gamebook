@@ -226,7 +226,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Cash in your gold chips', to: 'cash_in', if: { item: 'chips' }, show: { notFlag: 'cashierDown' } },
       { text: 'Pick the cage lock while it counts', test: { stat: 'Dex', dd: 12, skill: ['skulduggery'] },
-        crit: { text: 'You pick the lock so quietly that you also take the pile the skeleton has already counted. It starts counting again from nothing, and doesn’t seem to mind.', effects: [{ gold: 15 }] },
+        crit: { text: 'While you’re in there, you take the pile the skeleton has already counted. It starts again from nothing, and doesn’t seem to mind.', effects: [{ gold: 15 }] },
         critFail: { text: 'You pick the lock, and the cage door swings open with a squeal, and the skeleton loses count. Nothing on earth is angrier than a cashier who has lost count.' },
         pass: 'cage_robbed', fail: 'cashier_fight', if: { item: 'tools' }, show: { none: [{ flag: 'cageRobbed' }, { flag: 'cashierDown' }] } },
       { text: 'Melt the cage lock with acid while it counts', to: 'cage_robbed', if: { item: 'acid' }, effects: [{ lose: 'acid' }], show: { none: [{ flag: 'cageRobbed' }, { flag: 'cashierDown' }] } },
@@ -295,7 +295,7 @@ export const SECTIONS = {
         pass: 'coffin_sealed', fail: 'count_wakes', if: { item: 'spikes' }, show: { atLeast: ['hour', 4], notFlag: 'countAwake' }, effects: [{ lose: 'spikes' }] },
       { text: 'Glue the coffin lid shut', to: 'coffin_sealed', if: { item: 'glue' }, effects: [{ lose: 'glue' }], show: { atLeast: ['hour', 4], notFlag: 'countAwake' } },
       { text: 'Tiptoe past the coffin to the bank', test: { stat: 'Dex', dd: 6, skill: ['skulduggery'] },
-        crit: { text: 'You tiptoe past so quietly that you have time to steal the Count’s cufflinks from the side table, where he left them before bed.', effects: [{ gold: 15 }] },
+        crit: { text: 'On the way past, you steal the Count’s cufflinks from the side table, where he left them before bed.', effects: [{ gold: 15 }] },
         critFail: { text: 'You tiptoe past the coffin, and your stomach rumbles, louder than you knew a stomach could.' },
         pass: 'bank', fail: 'count_wakes', show: { atLeast: ['hour', 4], notFlag: 'countAwake' } },
       { text: 'Cast Step, and teleport past the coffin into the bank', cast: 'step', pass: 'bank', fail: 'count_wakes', show: { atLeast: ['hour', 4], notFlag: 'countAwake' } },

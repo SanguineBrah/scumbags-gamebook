@@ -118,7 +118,7 @@ export const SECTIONS = {
     text: ['The library doors are chained and padlocked, and a notice reads CLOSED FOR EXAMS. Through the keyhole you can see the invigilator: a tall, grey woman in a gown, standing perfectly still in the middle of the reading room, watching nothing. Exams have been suspended for six weeks. She hasn’t been told.'],
     choices: [
       { text: 'Pick the padlock', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
-        crit: { text: 'You pick the padlock so quietly that the invigilator doesn’t turn round, and you fill in two of the exam papers on the desk by the door, for fun.' },
+        crit: { text: 'The invigilator doesn’t turn round. You fill in two of the exam papers on the desk by the door, for fun.' },
         critFail: { text: 'You pick the padlock, and the chain, which was only being held up by the padlock, comes down on the flagstones like the end of the world.' },
         pass: 'reading_room', fail: 'invigilator', if: { item: 'tools' } },
       { text: 'Melt the padlock with acid', to: 'reading_room', if: { item: 'acid' }, effects: [{ lose: 'acid' }] },

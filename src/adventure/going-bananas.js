@@ -79,7 +79,7 @@ export const SECTIONS = {
       { text: 'Cast Famine, and let the locusts make it look thoroughly unappetising', cast: 'famine', pass: 'famine', fail: 'golem_panics', critFail: 'custard', show: { notFlag: 'villagersGone' } },
       { text: 'Attack it', to: 'golem_fight' },
       { text: 'Rope it and drag it back to the Guild', test: { stat: 'Str', dd: 10, skill: ['athletics'] },
-        crit: { text: 'You rope it first time and drag it down the hill so fast that the Guild Master, waiting at the bottom, has to jump out of the way, and is so impressed he pays you a bonus on the spot.', effects: [{ gold: 20 }] },
+        crit: { text: 'You rope it first time and drag it down the hill at a gallop. The Guild Master, at the bottom, has to jump out of the way. He pays you a bonus on the spot.', effects: [{ gold: 20 }] },
         critFail: { text: 'You throw the rope round the golem and pull. It comes apart in your hands, a bunch at a time, and reassembles behind you, cross.' },
         pass: 'dragged', fail: 'golem_fight', if: { anyItem: ['rope', 'chain'] } },
     ],
@@ -153,7 +153,7 @@ export const SECTIONS = {
     text: ['You lead the golem over the hill, keeping to the hedges. It follows you like a big yellow dog. Halfway there, a cart full of Guild greengrocers comes round the bend. They see the golem, and reach for their marrows.'],
     choices: [
       { text: 'Hide it in the hedge', test: { stat: 'Dex', dd: 8, skill: ['skulduggery', 'survival'] },
-        crit: { text: 'You hide it in the hedge so well that a blackbird lands on its head and starts building a nest. The greengrocers drive straight past.' },
+        crit: { text: 'A blackbird lands on the golem’s head and starts building a nest. The greengrocers drive straight past.' },
         critFail: { text: 'You hide it in the hedge, and it fits perfectly, except for the bit that is bright yellow and nine feet tall.' },
         pass: 'hothouse', fail: 'grocers' },
       { text: 'Tell them it’s a different golem, made of plantains', test: { stat: 'Cha', dd: 8, skill: ['lying'] },

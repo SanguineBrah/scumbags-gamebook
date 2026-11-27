@@ -25,7 +25,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Pay him 50GP', to: 'paid', if: { gold: 50 } },
       { text: 'Haggle', test: { stat: 'Cha', dd: 8, skill: ['social'], profs: ['Cutpurse'], why: 'a cutpurse knows what stolen goods are worth' },
-        crit: { text: 'You haggle so hard that Nobby throws in his pint, his pork scratchings and a coin he found in the gutter, just to make you stop.', effects: [{ gold: 5 }] },
+        crit: { text: 'Nobby throws in his pint, his pork scratchings and a coin he found in the gutter, just to make you stop.', effects: [{ gold: 5 }] },
         critFail: { text: 'You open by offering a hundred gold, meaning to work down. You have never haggled before.' },
         pass: 'haggle_win', fail: 'haggle_lose' },
       { text: 'Pick his pocket while he’s talking', test: { stat: 'Dex', dd: 8, skill: 'skulduggery' },
@@ -293,7 +293,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Offer her some of your rations', to: 'fishwife_fed', if: { item: 'rations' } },
       { text: 'Sneak along the wall', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], profs: ['Hunter'], why: 'a hunter knows how to stalk' },
-        crit: { text: 'You slip past her so quietly that you have time to take the purse off her apron string. It is wet, and smells of herring, and has money in it.', effects: [{ gold: 8 }] },
+        crit: { text: 'On the way past, you take the purse off her apron string. It is wet, and smells of herring, and has money in it.', effects: [{ gold: 8 }] },
         critFail: { text: 'You sneak along the wall perfectly, until you step on a fish skeleton, which goes off like a pistol.' },
         pass: 'cellar', fail: 'fishwife_fight' },
       { text: 'Cast Abundance and offer her the food', cast: 'abundance', pass: 'fishwife_fed', fail: 'fishwife_fight', critFail: 'fishwife_locusts' },
@@ -447,11 +447,11 @@ export const SECTIONS = {
     choices: [
       { text: 'Pay off his debt', to: 'knight_paid', if: { gold: 20 }, effects: [{ gold: -20 }], show: { notFlag: 'knightGone' } },
       { text: 'Point out that his creditor is dead', test: { stat: 'Cha', dd: 8, skill: ['social', 'languages'], profs: ['Cleric', 'Missionary'], why: 'clerics and missionaries are good at telling people they are free' },
-        crit: { text: 'You make the point so well that the portraits on the walls start weeping too.' },
+        crit: { text: 'You make the point beautifully. The portraits on the walls start weeping too.' },
         critFail: { text: 'You point out that his creditor is dead, and so, by the look of him, is he. This is not the comfort you meant it to be.' },
         pass: 'knight_freed', fail: 'knight_fight', show: { notFlag: 'knightGone' } },
       { text: 'Creep past him to the purse', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
-        crit: { text: 'You get there and back so quietly that you also take the small coins somebody pressed into the knight’s gauntlet, like an offering.', effects: [{ gold: 5 }] },
+        crit: { text: 'On the way back, you take the small coins somebody pressed into the knight’s gauntlet, like an offering. He doesn’t stir.', effects: [{ gold: 5 }] },
         critFail: { text: 'You creep past him, holding your breath, and his visor follows you all the way. Then you sneeze.' },
         pass: 'gallery_purse', fail: 'knight_fight', show: { notFlag: 'knightGone', none: [{ flag: 'purse' }] } },
       { text: 'Fight him', to: 'knight_fight', show: { notFlag: 'knightGone' } },

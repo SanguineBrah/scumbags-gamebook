@@ -57,7 +57,7 @@ export const SECTIONS = {
       { text: 'Scatter caltrops across the green', to: 'caltrops', if: { item: 'caltrops' }, show: { notFlag: 'penned' } },
       { text: 'Pour a ring of glue round the maypole', to: 'glued', if: { item: 'glue' }, show: { notFlag: 'glued' } },
       { text: 'Herd them into the cattle pen', test: { stat: 'Wis', dd: 8, skill: ['survival'], profs: ['Hunter', 'Woodcutter'], why: 'you’ve herded worse', mods: [{ if: { anyItem: ['rope', 'pole', 'whistle'] }, dd: 4 }] },
-        crit: { text: 'You herd so well that a pair of legs goes into the pen of its own accord, sits down and takes its boots off. The farmers applaud.', effects: [{ add: ['boots', 1], msg: 'One more pair for Mr Welt.' }] },
+        crit: { text: 'One pair of legs walks into the pen of its own accord, sits down and takes its boots off. The farmers applaud.', effects: [{ add: ['boots', 1], msg: 'One more pair for Mr Welt.' }] },
         critFail: { text: 'You whistle the way shepherds do. Every pair of legs on the green turns to look at you. Then they all start running at once.' },
         pass: 'penned', fail: 'stampede', show: { notFlag: 'penned' } },
       { text: 'Tackle the nearest pair and unlace its boots', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], mods: [{ if: { flag: 'knowsLaces' }, dd: 4 }] },

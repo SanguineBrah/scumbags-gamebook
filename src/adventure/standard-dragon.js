@@ -72,7 +72,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Pour a ring of salt across the tunnel and wait for it', to: 'salt_trap', if: { flag: 'salt', flagText: 'a sack of salt' } },
       { text: 'Dig a pit in the soft floor with your shovel, and lure it in', test: { stat: 'Str', dd: 8, skill: ['bruteforce'] },
-        crit: { text: 'You dig the pit so fast that you dig up a second hoard underneath it, older than the dragon, belonging to some dwarf who had the same idea.', effects: [{ gold: 50 }] },
+        crit: { text: 'Halfway down, your shovel hits a second hoard, older than the dragon, buried by some dwarf who had the same idea.', effects: [{ gold: 50 }] },
         critFail: { text: 'You dig a splendid pit, and then lure the slug towards it by standing on the far side. You forget which side is far.' },
         pass: 'pit', fail: 'slug_fight', if: { anyItem: ['shovel', 'pick'] } },
       { text: 'Pour your oil down the trail and set it alight', to: 'slug_burn', if: { item: 'oil', fire: true } },

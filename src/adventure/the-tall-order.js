@@ -117,7 +117,7 @@ export const SECTIONS = {
       : ['The kitchen door is exactly your height. Behind it, Mrs Stump, the cook, is beating a pudding as if it owes her money. She is four foot three and has worked here for thirty years, and in all that time nobody has once looked her in the eye without kneeling.'],
     choices: [
       { text: 'Sympathise with her', test: { stat: 'Cha', dd: 6, skill: ['social'] },
-        crit: { text: 'You sympathise so well that Mrs Stump gives you the first slice of the pudding, which is still warm, and the best thing you have eaten this year.', effects: [{ heal: 'd4' }] },
+        crit: { text: 'Mrs Stump gives you the first slice of the pudding. It is still warm, and the best thing you have eaten this year.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You crouch down to her level to sympathise. She notices.' },
         pass: 'stump_friend', fail: 'stump_cross', show: { notFlag: 'stumpCross' } },
       { text: 'Offer her a cut of the takings', to: 'stump_friend', effects: [{ flag: 'stumpCut' }] },

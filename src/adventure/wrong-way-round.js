@@ -165,7 +165,7 @@ export const SECTIONS = {
       { text: 'Take what’s yours', to: 'payout', show: { notFlag: 'nevilleWon' } },
       { text: 'Collect any winnings and leave', to: 'payout', show: { flag: 'nevilleWon', notFlag: 'sidJob' } },
       { text: 'Explain that it wasn’t your fault', test: { stat: 'Cha', dd: 8, skill: ['lying', 'social'] },
-        crit: { text: 'You explain so well that Sid not only lets you off, he gives you a tip on the next race. It’s a good tip. He is Honest Sid, after all, now and again.', effects: [{ gold: 10 }] },
+        crit: { text: 'Sid lets you off, and gives you a tip on the next race. It’s a good tip. He is Honest Sid, after all, now and again.', effects: [{ gold: 10 }] },
         critFail: { text: 'You explain that it wasn’t your fault. You explain that it was the horse’s fault, and the jockey’s, and Sid’s. You stop there, but too late.' },
         pass: 'sid_shrugs', fail: 'heavies', show: { flag: 'nevilleWon', any: [{ flag: 'sidJob' }] } },
       { text: 'Run for it', to: 'heavies', show: { flag: 'nevilleWon', any: [{ flag: 'sidJob' }] } },

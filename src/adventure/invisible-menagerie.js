@@ -45,7 +45,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Pay up (5GP)', to: 'big_top', if: { gold: 5 }, effects: [{ gold: -5 }] },
       { text: 'Challenge him to arm-wrestle for free entry', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Pit fighter', 'Sellsword'], why: 'you’ve done this in taverns' },
-        crit: { text: 'You slam Bruno’s arm down so hard that the table breaks, and he is so impressed he gives you back the takings from the last idiot who tried.', effects: [{ gold: 25 }] },
+        crit: { text: 'Bruno’s arm goes down, and the table goes with it. He gives you back the takings from the last idiot who tried.', effects: [{ gold: 25 }] },
         critFail: { text: 'You grip Bruno’s hand and push with everything you have. Bruno, who hasn’t started yet, asks whether you’re ready.' },
         pass: 'bruno_beaten', fail: 'bruno_fight' },
       { text: 'Cast Command on him: “Let me in”', cast: 'command', pass: 'bruno_commanded', fail: 'bruno_fight' },
@@ -326,7 +326,7 @@ export const SECTIONS = {
   egg_seen: {
     text: ['You see the aviary as it really is: a seven-foot ostrich glaring down from the platform, and under its feet, not in the nest at all, an egg the size of a man’s head, wedged in a crack in the planks where it rolled. You can reach it from the floor with one arm.'],
     choices: [{ text: 'Take it, very carefully', test: { stat: 'Dex', dd: 6, skill: ['skulduggery'] },
-      crit: { text: 'You take the egg so carefully that the ostrich doesn’t notice, and you leave a turnip in its place, which it starts to sit on.' },
+      crit: { text: 'You take the egg so carefully that the ostrich doesn’t notice, and you leave your hat in its place. It starts to sit on that instead.' },
       critFail: { text: 'You reach for the egg, and the ostrich, which can now see that you can see it, takes it personally.' },
       pass: 'egg', fail: 'ostrich_fight' }],
   },

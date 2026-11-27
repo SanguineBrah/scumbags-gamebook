@@ -207,7 +207,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Show him what the Crown owes Vane’s estate', to: 'crown_paid', if: { flag: 'crownDebt', flagText: 'Vane’s ledger page' } },
       { text: 'Argue every penny', test: { stat: 'Int', dd: 12, skill: ['analysis', 'lying'], mods: [{ if: { item: 'quill' }, dd: 10 }, { if: { flag: 'loophole' }, dd: 6 }] },
-        crit: { text: 'You argue every penny so well that, at the end, the Auditor-General has to give you a penny back, and does, with a face like a man passing a kidney stone.', effects: [{ gold: 1 }] },
+        crit: { text: 'You argue every penny, and win every one. At the end, the Auditor-General owes you a penny. He pays it with a face like a man passing a kidney stone.', effects: [{ gold: 1 }] },
         critFail: { text: 'You argue every penny. Then you argue a penny you hadn’t been charged for, by mistake, and he adds it on, with interest.' },
         pass: 'argued', fail: 'auditor_fight' },
       { text: 'Remind him that you aren’t in the Great Ledger', to: 'nobody', show: { past: ['more-taxes', 'struckOut'] } },
@@ -289,7 +289,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Ask him for more time', to: 'more_time', show: { past: ['death-takes-a-holiday', 'returned'] } },
       { text: 'Bargain with him', test: { stat: 'Cha', dd: 12, skill: ['social', 'lying'], mods: [{ if: { item: 'rations' }, dd: 10, text: 'You offer him a sandwich. Nobody has done that in four thousand years.' }, { if: { item: 'mirror' }, dd: 8 }] },
-        crit: { text: 'You bargain so well that Death laughs, a sound like a gate in the wind, and writes something in the margin of his clipboard. It says GOOD ONE.' },
+        crit: { text: 'Death laughs, a sound like a gate in the wind, and writes something in the margin of his clipboard. It says GOOD ONE.' },
         critFail: { text: 'You open the bargaining by offering Death your soul. He points out, gently, that that is what he came for.' },
         pass: 'bargained', fail: 'death_no', show: { notFlag: 'refused' } },
       { text: 'Offer him Usurer Vane instead', to: 'vane_goes', show: { flag: 'vaneOffer' } },

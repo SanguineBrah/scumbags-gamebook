@@ -160,7 +160,7 @@ export const SECTIONS = {
       { text: 'Cast Tongues on yourself, and read the monks’ sign language like a book', cast: 'tongues', pass: 'signs_read', fail: 'wrong_sign', critFail: 'signs_silent', show: { notFlag: 'knowsSignal' } },
       { text: 'Throw your voice into the refectory, where nobody has spoken for forty years', cast: 'voice', pass: 'voice_lure', fail: 'door_noticed' },
       { text: 'Wait till he dozes, oil the hinges with your flask of oil, and slip in without a creak', test: { stat: 'Dex', dd: 6, skill: ['skulduggery'] },
-        crit: { text: 'You oil the hinges so well that you oil the monk’s sandals too, and he slides gently off his stool in his sleep and doesn’t wake.' },
+        crit: { text: 'You oil the hinges, and the monk’s sandals while you’re there. He slides gently off his stool in his sleep, and doesn’t wake.' },
         critFail: { text: 'You oil the hinges beautifully. The door doesn’t creak. The floor, which you have also oiled, makes a different noise when you land on it.', effects: [{ add: ['noise', 1], msg: 'Somewhere in the abbey, a door opens, and closes, very quietly.', kind: 'bad' }] },
         pass: 'cellar', fail: 'door_noticed', if: { item: 'oil' }, effects: [{ lose: 'oil' }], show: { notFlag: 'knowsSignal' } },
       { text: 'Back to the cloister', to: 'cloister' },

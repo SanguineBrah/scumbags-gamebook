@@ -126,7 +126,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Knock on the door', to: 'door' },
       { text: 'Climb the outside to the top', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Woodcutter', 'Cutpurse'], why: 'you climb for a living', mods: [{ if: { anyItem: ['climbing', 'rope', 'spikes'] }, dd: 4 }] },
-        crit: { text: 'You climb so fast that the kobolds on the slits are still loading when you go past, and one of them waves before it remembers whose side it’s on.' },
+        crit: { text: 'The kobolds on the slits are still loading when you go past. One of them waves before it remembers whose side it’s on.' },
         critFail: { text: 'You put your foot on a cartwheel to climb, and the cartwheel is a real one, and it turns.' },
         pass: 'apex', fail: 'slingers' },
       { text: 'Cast Chosen on yourself, then climb the outside while the sling stones swerve', cast: 'chosen', pass: 'apex', fail: 'slingers', critFail: 'pariah_climb' },
@@ -158,7 +158,7 @@ export const SECTIONS = {
       { text: 'Cast Command on it: “Open the door”', cast: 'command', pass: 'inside', fail: 'sapper_fight' },
       { text: 'Show it the deed to the square', to: 'deed_shown', if: { item: 'deed' } },
       { text: 'Kick the door in', test: { stat: 'Str', dd: 8, skill: ['bruteforce'], mods: [{ if: { anyItem: ['prybar', 'pick'] }, dd: 4 }] },
-        crit: { text: 'You kick it so hard that all six doors come off at once, in a heap, and every kobold inside starts arguing about whose door it was.' },
+        crit: { text: 'All six doors come off at once, in a heap. Every kobold inside starts arguing about whose door it was.' },
         critFail: { text: 'You kick the door, and one of the six doors it is made of opens, and you fall through it into a cupboard.' },
         pass: 'sapper_fight', fail: 'door_ouch' },
     ],

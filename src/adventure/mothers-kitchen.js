@@ -45,7 +45,7 @@ export const SECTIONS = {
     on: [NOISE()],
     choices: [
       { text: 'Freeze and hope', test: { stat: 'Dex', dd: 8, save: true },
-        crit: { text: 'You freeze so well that Tiddles decides you are a toy mouse, and a dull one, and goes back to sleep with one paw over its eyes.' },
+        crit: { text: 'Tiddles decides you are a toy mouse, and a dull one, and goes back to sleep with one paw over its eyes.' },
         critFail: { text: 'You freeze perfectly, in the one position a cat can’t resist: halfway through the flap, with your bottom waggling.' },
         pass: 'kitchen', fail: 'tiddles_fight', show: { notFlag: 'tiddlesAngry' } },
       { text: 'Let your rat go as a distraction', to: 'tiddles_rat', if: { item: 'rat' } },
@@ -97,7 +97,7 @@ export const SECTIONS = {
       { text: 'Cast Perambulate and walk up the chimney breast to the mantelpiece', cast: 'perambulate', pass: 'mantel', fail: 'kitchen' },
       { text: 'Raid the larder', to: 'larder' },
       { text: 'Climb the dresser', test: { stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 4 }] },
-        crit: { text: 'You go up the dresser so quietly that the teacups don’t rattle. On the top shelf, behind a gravy boat, is one of Mother’s buttons. It is mother-of-pearl, the size of a shield, and worth a bit.', effects: [{ gold: 15 }] },
+        crit: { text: 'The teacups don’t even rattle. On the top shelf, behind a gravy boat, is one of Mother’s buttons. It is mother-of-pearl, the size of a shield, and worth a bit.', effects: [{ gold: 15 }] },
         critFail: { text: 'You climb the dresser using the cup hooks as handholds. The cups are still on them.', effects: [{ add: ['noise', 1], msg: 'That was loud. Outside, the humming falters.', kind: 'bad' }] },
         pass: 'dresser', fail: 'dresser_fall', show: { notFlag: 'thimble' } },
       { text: 'Climb up to the mantelpiece', to: 'mantel_climb' },
@@ -314,7 +314,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Throw your voice out of the window, like a lost lamb', cast: 'voice', pass: 'mother_out', fail: 'mother_finds' },
       { text: 'Hide under the dresser', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], profs: ['Hunter'], why: 'you know how to lie still' },
-        crit: { text: 'You hide under the dresser so well that you find, in the dust under there, one of Mother’s earrings, lost forty years ago. It’s gold.', effects: [{ gold: 20 }] },
+        crit: { text: 'In the dust under the dresser lies one of Mother’s earrings, lost forty years ago. It’s gold.', effects: [{ gold: 20 }] },
         critFail: { text: 'You dive under the dresser, which is where Mother keeps the broom.' },
         pass: 'mother_sits', fail: 'mother_finds' },
       { text: 'Cast Shroud and hide in the darkness', cast: 'shroud', pass: 'mother_sits', fail: 'mother_finds', critFail: 'mother_glow' },

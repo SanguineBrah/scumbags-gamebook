@@ -101,7 +101,7 @@ export const SECTIONS = {
     ],
     choices: [
       { text: 'Swap his mug for another one off your tray', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
-        crit: { text: 'You swap the mugs so smoothly that you also swap his place card, and for the rest of the evening the Archlich is called Gerald.' },
+        crit: { text: 'You swap the mugs, and his place card while you’re at it. For the rest of the evening the Archlich is called Gerald.' },
         critFail: { text: 'You swap his mug for another one off your tray. You swap it back by mistake, and then swap it again, and the crowd watches the mugs go round like a shell game.' },
         pass: 'swapped', fail: 'caught' },
       { text: 'Knock it into your pocket as you clear the table', test: { stat: 'Dex', dd: 10, skill: ['skulduggery'] },

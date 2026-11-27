@@ -145,7 +145,7 @@ export const SECTIONS = {
         critFail: { text: 'You hammer the spike in, and it goes through the pivot, and the jetty, and your boot.' },
         pass: 'jammed', fail: 'gall_fight', if: { item: 'spikes' }, show: { notFlag: 'nanFree' }, effects: [{ lose: 'spikes' }] },
       { text: 'Glue the ducking stool’s pivot', test: { stat: 'Dex', dd: 6, skill: ['skulduggery'] },
-        crit: { text: 'You glue the pivot so well that the ducking stool will never move again, and is still there, over the millpond, two hundred years later, as a tourist attraction.' },
+        crit: { text: 'The pivot will never move again. Two hundred years later, the ducking stool is still there over the millpond, as a tourist attraction.' },
         critFail: { text: 'You glue the pivot, and lean on it to make sure it sets, and it sets.' },
         pass: 'jammed', fail: 'gall_fight', if: { item: 'glue' }, show: { notFlag: 'nanFree' }, effects: [{ lose: 'glue' }] },
       { text: 'Bless a bucket of millpond water and throw it over Nan, so the crowd sees she doesn’t burn', cast: 'bless', pass: 'holy_water', fail: 'crowd_turns', critFail: 'nan_oiled', if: { item: 'bucket' }, show: { notFlag: 'nanFree' } },
