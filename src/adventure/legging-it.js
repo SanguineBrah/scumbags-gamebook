@@ -61,7 +61,7 @@ export const SECTIONS = {
         critFail: { text: 'You whistle the way shepherds do. Every pair of legs on the green turns to look at you. Then they all start running at once.' },
         pass: 'penned', fail: 'stampede', show: { notFlag: 'penned' } },
       { text: 'Tackle the nearest pair and unlace its boots', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], mods: [{ if: { flag: 'knowsLaces' }, dd: 4 }] },
-        crit: { text: 'You tackle the pair you were aiming at, and they fall into the pair behind, which falls into the pair behind that. When you sit up, two pairs are lying quietly in the grass.', effects: [{ add: ['boots', 1], msg: 'One more pair for Mr Welt.' }] },
+        crit: { text: 'The pair you tackle falls into the pair behind it, and both go down in a heap. You get the boots off the second pair while the first is still kicking.', effects: [{ add: ['boots', 1], msg: 'One more pair for Mr Welt.' }] },
         critFail: { text: 'You dive at the nearest pair, and land on them, and on the egg-and-spoon race. Somebody gives you a rosette.' },
         pass: 'unlaced', fail: 'legs_fight', show: { below: ['tackled', 3] } },
       { text: 'Cast Trip on the nearest pair, and unlace it while it’s down', cast: 'trip', pass: 'unlaced', fail: 'legs_fight', show: { below: ['tackled', 3] } },
@@ -121,7 +121,7 @@ export const SECTIONS = {
     ],
     choices: [
       { text: 'Stretch your rope across their path at ankle height', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
-        crit: { text: 'The rope sings like a harp string. The legs go down, and so do two other pairs that were following them to see what was so exciting.', effects: [{ add: ['boots', 1], msg: 'One more pair for Mr Welt.' }] },
+        crit: { text: 'The rope sings like a harp string. The legs go down, and so does another pair that was following them to see what all the fuss was about.', effects: [{ add: ['boots', 1], msg: 'One more pair for Mr Welt.' }] },
         critFail: { text: 'You stretch the rope tight, and loop the other end round your own waist so it can’t slip. This turns out to be the important mistake.' },
         pass: 'leader_tripped', fail: 'rope_burn', if: { anyItem: ['rope', 'chain'] } },
       { text: 'Stick your pole out as they pass', test: { stat: 'Dex', dd: 8, skill: ['athletics'], profs: ['Hunter'], why: 'timing is your trade' },

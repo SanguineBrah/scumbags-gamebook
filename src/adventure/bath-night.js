@@ -111,7 +111,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Put Lord Mudlark in the bath', to: 'tub', show: { flag: 'lordWaiting' } },
       { text: 'Squeeze it out of the bath', test: { stat: 'Str', dd: 8, skill: ['bruteforce'] },
-        crit: { text: 'You squeeze the sponge so hard that thirty years of bathwater comes out of it in one go, and a gold sovereign, which must have been in the bath since the old Lord’s day.', effects: [{ gold: 10 }] },
+        crit: { text: 'You squeeze the sponge so hard that thirty years of bathwater comes out of it in one go, and two gold sovereigns, which must have been in the bath since the old Lord’s day.', effects: [{ gold: 10 }] },
         critFail: { text: 'You get both arms round the sponge and squeeze, and it squeezes back, and you are now soaked in thirty years of the Mudlarks.' },
         pass: 'sponge_out', fail: 'sponge_fight', show: { notFlag: 'spongeGone' } },
       { text: 'Pour salt from your rations on it, to dry it out', to: 'sponge_out', if: { item: 'rations' }, effects: [{ lose: 'rations' }], show: { notFlag: 'spongeGone' } },

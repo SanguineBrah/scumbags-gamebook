@@ -124,7 +124,7 @@ export const SECTIONS = {
       { text: 'Melt the padlock with acid', to: 'reading_room', if: { item: 'acid' }, effects: [{ lose: 'acid' }] },
       { text: 'Cast Knock on the padlock', cast: 'knock', pass: 'reading_room', fail: 'invigilator' },
       { text: 'Break the chain', test: { stat: 'Str', dd: 12, skill: ['bruteforce'], mods: [{ if: { anyItem: ['prybar', 'pick'] }, dd: 8 }] },
-        crit: { text: 'You snap the chain with one heave, and the links fly off across the quad like shot, and one of them goes clean through the Bursar’s window.' },
+        crit: { text: 'You snap the chain with one heave, and the links fly off across the quad like shot, and one of them goes clean through a window of the Great Hall. Inside, the hum sounds offended.' },
         critFail: { text: 'You heave on the chain, and it holds, and you heave again, and you hear a small voice through the keyhole say “Shh.”' },
         pass: 'invigilator', fail: 'chain_holds' },
       { text: 'Blow your watchman’s whistle: it sounds exactly like the end of an exam', to: 'whistle', if: { item: 'whistle' } },

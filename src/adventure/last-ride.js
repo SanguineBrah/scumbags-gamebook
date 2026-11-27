@@ -241,7 +241,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Revive him with smelling salts', to: 'peace_revived', if: { item: 'salts' }, show: { flag: 'heart' } },
       { text: 'Try to revive him', test: { stat: 'Wis', dd: 8, skill: ['medicine'] },
-        crit: { text: 'He comes round so suddenly that he shakes Croaker’s hand twice, and then yours, and gives you a gold coin for being a good egg.', effects: [{ gold: 5 }] },
+        crit: { text: 'He comes round so suddenly that he shakes Croaker’s hand twice, and then yours, and gives you a few gold coins for being a good egg.', effects: [{ gold: 5 }] },
         critFail: { text: 'You try to revive him by slapping his face. Croaker slaps it as well, to help. It doesn’t.' },
         pass: 'peace_revived', fail: 'peace_dead', show: { flag: 'heart' } },
       { text: 'Cast Heal on him', cast: 'heal', pass: 'peace_revived', fail: 'truth', critFail: 'harm_peace', show: { flag: 'heart' } },

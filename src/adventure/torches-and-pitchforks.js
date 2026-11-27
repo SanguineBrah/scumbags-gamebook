@@ -187,7 +187,7 @@ export const SECTIONS = {
     ],
     choices: [
       { text: 'Pick the lock', test: { stat: 'Dex', dd: 10, skill: ['skulduggery'] },
-        crit: { text: 'The lock opens at the first touch, and so does the porter’s box beside the gate, where three hundred years of unpaid parcels are waiting.', effects: [{ gold: 20 }] },
+        crit: { text: 'The lock opens at the first touch, and so does the porter’s box beside the gate, where three hundred years of uncollected parcels are waiting, some of them full of rent.', effects: [{ gold: 20 }] },
         critFail: { text: 'You pick away at the lock for five minutes before you notice it is a carving of a lock, and the real one is round the other side.' },
         pass: 'inside', fail: 'late', if: { item: 'tools' } },
       { text: 'Climb the wall and open it from inside', test: { stat: 'Dex', dd: 6, skill: ['athletics'] },

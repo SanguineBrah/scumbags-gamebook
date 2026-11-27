@@ -160,7 +160,7 @@ export const SECTIONS = {
         critFail: { text: 'You forge the form beautifully, in your very best hand, and sign it with your own name, because it is habit.' },
         pass: 'retired', fail: 'forgery', if: { item: 'quill' } },
       { text: 'Pretend to be from the Dragon Licensing Board, and grant it retirement', test: { stat: 'Cha', dd: 12, skill: ['lying'] },
-        crit: { text: 'You are so convincing that the dragon gives you a gold coin for your trouble, and asks you to pass on its regards to the Board. You will.', effects: [{ gold: 30 }] },
+        crit: { text: 'You are so convincing that the dragon gives you a gold coin the size of a saucer for your trouble, and asks you to pass on its regards to the Board. You will.', effects: [{ gold: 30 }] },
         critFail: { text: 'You tell the dragon you’re from the Dragon Licensing Board. It asks which department. You say “Dragons.”' },
         pass: 'retired', fail: 'forgery' },
       { text: 'Cast Wish: “I wish this dragon were retired”', cast: 'wish', pass: 'wished', fail: 'lair' },

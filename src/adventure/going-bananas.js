@@ -65,7 +65,7 @@ export const SECTIONS = {
     ].filter(Boolean),
     choices: [
       { text: 'Chase the villagers off', test: { stat: 'Cha', dd: 8, skill: ['social', 'bruteforce'], profs: ['Bodyguard', 'Pit fighter'], why: 'you know how to clear a room' },
-        crit: { text: 'You chase them off so effectively that they leave their custard behind, a whole cauldron of it, still warm. You have some. It would be rude not to.', effects: [{ heal: 'd6' }] },
+        crit: { text: 'You chase them off so effectively that they leave their picnic behind: bread, cheese and a jug of cider, for the custard afterwards. You have some. It would be rude not to.', effects: [{ heal: 'd6' }] },
         critFail: { text: 'You run at the villagers, waving your arms, and slip on a banana skin, which the golem takes very personally.' },
         pass: 'villagers_gone', fail: 'villagers_angry', show: { notFlag: 'villagersGone' } },
       { text: 'Talk to the golem', test: { stat: 'Cha', dd: 6, skill: ['social', 'languages'], profs: ['Missionary', 'Cleric'], why: 'you know how to calm the frightened' },
@@ -157,7 +157,7 @@ export const SECTIONS = {
         critFail: { text: 'You hide it in the hedge, and it fits perfectly, except for the bit that is bright yellow and nine feet tall.' },
         pass: 'hothouse', fail: 'grocers' },
       { text: 'Tell them it’s a different golem, made of plantains', test: { stat: 'Cha', dd: 8, skill: ['lying'] },
-        crit: { text: 'You tell them it’s made of plantains, and they believe you, and one of them buys a bunch off it.', effects: [{ gold: 5 }] },
+        crit: { text: 'You tell them it’s made of plantains, and they believe you. One of them buys a bunch, and pays you for it.', effects: [{ gold: 5 }] },
         critFail: { text: 'You tell them it’s a different golem, made of plantains. The Guild Master gets down from the cart and explains, at length, the difference between a banana and a plantain.' },
         pass: 'hothouse', fail: 'grocers' },
       { text: 'Throw your caltrops under the cart', to: 'hothouse', if: { item: 'caltrops' }, effects: [{ lose: 'caltrops' }] },

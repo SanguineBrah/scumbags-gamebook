@@ -25,7 +25,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Pay him 50GP', to: 'paid', if: { gold: 50 } },
       { text: 'Haggle', test: { stat: 'Cha', dd: 8, skill: ['social'], profs: ['Cutpurse'], why: 'a cutpurse knows what stolen goods are worth' },
-        crit: { text: 'Nobby throws in his pint, his pork scratchings and a coin he found in the gutter, just to make you stop.', effects: [{ gold: 5 }] },
+        crit: { text: 'Nobby throws in his pint, his pork scratchings and a few coins he found in the gutter, just to make you stop.', effects: [{ gold: 5 }] },
         critFail: { text: 'You open by offering a hundred gold, meaning to work down. You have never haggled before.' },
         pass: 'haggle_win', fail: 'haggle_lose' },
       { text: 'Pick his pocket while he’s talking', test: { stat: 'Dex', dd: 8, skill: 'skulduggery' },
@@ -151,7 +151,7 @@ export const SECTIONS = {
         pass: 'front_lie_win', fail: 'front_lie_fail', show: { notFlag: 'bureaucratDead' } },
       { text: 'Hand him the time-traveller’s business card', to: 'front_card', if: { item: 'card' }, show: { notFlag: 'bureaucratDead' } },
       { text: 'Pick the lock while he looks for a form', test: { stat: 'Dex', dd: 8, skill: 'skulduggery' },
-        crit: { text: 'The lock opens so smoothly that you have time to leave a note on the step saying CLOSED FOR AUDIT, and lock the door again behind you.' },
+        crit: { text: 'The lock opens so smoothly that you have time to lock it again behind you, and wipe your footprints off the step.' },
         critFail: { text: 'You are still picking when the hatch opens again. “That’s not Form 7B,” says the moustache, looking at your hands. “That’s burglary. That’s a different form.”' },
         pass: 'front_picked', fail: 'front_fight', if: { item: 'tools' }, show: { notFlag: 'bureaucratDead' } },
       { text: 'Cast Shroud and slip in under a cloak of darkness', cast: 'shroud', pass: 'front_shroud', fail: 'front_door', critFail: 'front_glow', show: { notFlag: 'bureaucratDead' } },
@@ -334,7 +334,7 @@ export const SECTIONS = {
     text: ['Steps climb from the cistern into a wine cellar. Every dusty bottle is labelled TAX, in Vane’s spidery hand. At the far end, a staircase leads up into the house.'],
     choices: [
       { text: 'Help yourself to the tax wine', test: { stat: 'Con', dd: 6, save: true, mods: [{ if: { feature: 'noPoison' }, auto: true, text: 'Sottish: you could drink this all day. You very nearly do.' }] },
-        crit: { text: 'You find the one good bottle in the cellar, a vintage so fine you can taste other people’s compound interest. You pocket the coin somebody hid in the rack.', effects: [{ heal: 'd4' }, { gold: 5 }] },
+        crit: { text: 'You find the one good bottle in the cellar, a vintage so fine you can taste other people’s compound interest. You pocket the coins somebody hid behind the rack.', effects: [{ heal: 'd4' }, { gold: 5 }] },
         critFail: { text: 'You drink a whole bottle before you taste it, which is a mistake you only ever make once.' },
         pass: 'wine_good', fail: 'wine_bad', show: { notFlag: 'wine' } },
       { text: 'Go upstairs', to: 'hall' },

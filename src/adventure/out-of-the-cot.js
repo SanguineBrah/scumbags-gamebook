@@ -171,7 +171,7 @@ export const SECTIONS = {
         pass: 'sabotaged', fail: 'snare_fight', if: { item: 'glue' }, effects: [{ lose: 'glue' }] },
       { text: 'Cast Invisibility on yourself, and wreck his gear while he’s looking right at it', cast: 'invisibility', pass: 'sabotaged', fail: 'snare_fight', show: { notFlag: 'snareFixed' } },
       { text: 'Tell him the council has cancelled the job', test: { stat: 'Cha', dd: 10, skill: ['lying'] },
-        crit: { text: 'You wave the laundry list with such authority that Captain Snare not only believes you, he pays you the cancellation fee he thinks the council will ask for.', effects: [{ gold: 30 }] },
+        crit: { text: 'You wave the laundry list with such authority that Captain Snare not only believes you, he pays you the cancellation fee on the spot, to pass on to the council. You won’t.', effects: [{ gold: 30 }] },
         critFail: { text: 'You wave the letter at him, and he takes it, and reads it out loud. It says: two shirts, one apron, a pair of drawers.' },
         pass: 'snare_leaves', fail: 'snare_fight' },
       { text: 'Back to the square', to: 'square' },

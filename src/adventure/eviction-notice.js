@@ -29,7 +29,7 @@ export const SECTIONS = {
     ],
     choices: [
       { text: 'Ask him why the kobolds are here', test: { stat: 'Cha', dd: 8, skill: ['social'] },
-        crit: { text: 'You ask so sympathetically that Grimsby tells you everything, and then, flattered, pays you something on account. He counts it out in coppers, which takes a while.', effects: [{ gold: 15 }] },
+        crit: { text: 'You ask so sympathetically that Grimsby tells you everything, and then, flattered, pays you something on account. He counts it out in small change, which takes a while.', effects: [{ gold: 15 }] },
         critFail: { text: 'You ask him why the kobolds are here, and get a lungful of his handkerchief, and cough for a full minute while he watches.' },
         pass: 'grimsby_talks', fail: 'grimsby_huffs' },
       { text: 'Cast Confession on Lord Grimsby, here in the square', cast: 'confession', pass: 'grimsby_confesses', fail: 'grimsby_huffs', critFail: 'grimsby_wiped' },
@@ -158,7 +158,7 @@ export const SECTIONS = {
       { text: 'Cast Command on it: “Open the door”', cast: 'command', pass: 'inside', fail: 'sapper_fight' },
       { text: 'Show it the deed to the square', to: 'deed_shown', if: { item: 'deed' } },
       { text: 'Kick the door in', test: { stat: 'Str', dd: 8, skill: ['bruteforce'], mods: [{ if: { anyItem: ['prybar', 'pick'] }, dd: 4 }] },
-        crit: { text: 'All six doors come off at once, in a heap. Every kobold inside starts arguing about whose door it was.' },
+        crit: { text: 'The door flies open so hard that all six of the doors it is made of rattle on their hinges, and every kobold inside starts arguing about whose fault it was.' },
         critFail: { text: 'You kick the door, and one of the six doors it is made of opens, and you fall through it into a cupboard.' },
         pass: 'sapper_fight', fail: 'door_ouch' },
     ],
