@@ -33,7 +33,7 @@ const S = adv.sections;
 const errors = [];
 const exits = (k) => {
   const s = S[k]; const out = [];
-  for (const ch of s.choices || []) for (const t of [ch.to, ch.pass, ch.fail, ch.chaos, ch.critFail]) if (t) out.push(t);
+  for (const ch of s.choices || []) for (const t of [ch.to, ch.pass, ch.fail, ch.chaos, ch.critFail, ch.crit]) if (t) out.push(typeof t === 'string' ? t : t.to || (t === ch.crit ? ch.pass : ch.fail));
   if (s.fight) { out.push(s.fight.win); if (s.fight.flee) out.push(s.fight.flee.to); }
   for (const r of s.redirect || []) out.push(r.to);
   return out;
@@ -43,6 +43,11 @@ for (const k of Object.keys(S)) {
   for (const t of exits(k)) if (!S[t]) errors.push(`${k}: goes to missing section "${t}"`);
   if (!s.end && !exits(k).length) errors.push(`${k}: dead end`);
   for (const ch of s.choices || []) if (ch.cast && SPELLS[ch.cast] && SPELLS[ch.cast].list === 'divine' && !ch.critFail) errors.push(`${k}: divine spell "${ch.cast}" has no critFail section for its backfire`);
+  for (const ch of s.choices || []) if (ch.test) for (const w of ['crit', 'critFail']) {
+    const t = ch[w];
+    if (!t || typeof t !== 'object' || typeof t.text !== 'string') errors.push(`${k}: test "${ch.text}" has no ${w} outcome ({ text, effects, to })`);
+    else for (const key of Object.keys(t)) if (!['text', 'effects', 'to'].includes(key)) errors.push(`${k}: ${w} of "${ch.text}" has unknown field "${key}"`);
+  }
   if (!s.end && !s.fight && !(s.choices || []).some((ch) => !ch.if && !ch.show && !ch.cast)) {
     // every exit is conditional: make sure the conditions can't all fail together (spells are hidden from those who don't know them)
     const free = (s.choices || []).filter((ch) => !ch.if && !ch.cast);

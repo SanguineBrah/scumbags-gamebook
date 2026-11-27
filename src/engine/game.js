@@ -282,8 +282,17 @@ export class Game {
       }
     }
     if (ch.turn && r.success && c.alignment === 'chaos' && ch.chaos) to = ch.chaos;
-    if (r.critFail && ch.critFail) to = ch.critFail;
-    this.result = { lines, success: r.success, to };
+    // A test's own critical outcomes: { text, effects, to }. A string critFail is a section (spell backfires).
+    let crit = null;
+    const twist = r.critSuccess ? ch.crit : r.critFail ? ch.critFail : null;
+    if (typeof twist === 'string') to = twist;
+    else if (twist) {
+      const before = this.messages.length;
+      if (twist.effects) this.apply(twist.effects);
+      crit = { text: twist.text, good: !!r.critSuccess, notes: this.messages.splice(before) };
+      if (twist.to) to = twist.to;
+    }
+    this.result = { lines, success: r.success, to, crit };
   }
 
   // ----- fights
@@ -296,9 +305,13 @@ export class Game {
     const c = this.c; if (!this.canHeal()) return null;
     c.daily.healed = true;
     const r = statTest(this.rng, { stat: c.stats.Wis, dd: 6, skilled: isSkilled(c, 'medicine'), forceRoll: true });
-    const h = r.success ? 2 * c.level + (hasFeature(c, 'favoured') ? c.level : 0) : 0;
+    // (gamebook) A critical success heals twice over; a critical failure only embarrasses you.
+    const h = r.success ? (2 * c.level + (hasFeature(c, 'favoured') ? c.level : 0)) * (r.critSuccess ? 2 : 1) : 0;
     c.hp = Math.min(c.maxHp, c.hp + h);
-    return `Healer’s kit (d6 Wis test${isSkilled(c, 'medicine') ? ', skilled' : ''}): ${r.rolls.map((x) => `${x.skill}+${x.ddRoll}=${x.total}`).join(' / ')} — ${r.success ? `+${h} HP` : 'you only make it worse-looking'}. Once per day.`;
+    const how = r.critSuccess ? `critical success. Your stitches are so neat that they hardly show: +${h} HP`
+      : r.critFail ? 'critical failure. You sew the bandage to your sleeve, and your sleeve to your other sleeve, and have to cut yourself free'
+        : r.success ? `+${h} HP` : 'you only make it worse-looking';
+    return `Healer’s kit (d6 Wis test${isSkilled(c, 'medicine') ? ', skilled' : ''}): ${r.rolls.map((x) => `${x.skill}+${x.ddRoll}=${x.total}`).join(' / ')} — ${how}. Once per day.`;
   }
   /** Spells you can cast from the adventure sheet, outside fights. */
   sheetSpells() {

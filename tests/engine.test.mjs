@@ -282,3 +282,18 @@ test('every adventure has a line in the career write-up, and the finale ends it'
   assert.match(careerWriteUp(c, 'town').title, /reverse centaur/);
   assert.doesNotMatch(careerWriteUp(c, 'died').title, /centaur/);
 });
+
+test('critical results on adventure tests show their own outcome, apply its effects and can redirect', () => {
+  const tiny = { start: 'a', numbers: { a: 1, b: 2, c: 3 }, sections: {
+    a: { text: ['A door.'], choices: [{ text: 'Kick it', test: { stat: 'Str', dd: 4 }, crit: { text: 'It falls off.', effects: [{ gold: 5 }] }, critFail: { text: 'Ow.', to: 'c' }, pass: 'b', fail: 'b' }] },
+    b: { text: ['In.'], end: 'quit' }, c: { text: ['Hospital.'], end: 'quit' } } };
+  const seen = {};
+  for (let seed = 1; seed < 2000 && !(seen.good && seen.bad); seed++) {
+    const g = new Game(tiny, seed); g.begin(make(seed)); const gold = g.c.gold;
+    g.choose(0); const r = g.result;
+    if (r.crit && r.crit.good) { seen.good = true; assert.equal(r.crit.text, 'It falls off.'); assert.equal(r.to, 'b'); assert.ok(g.c.gold > gold || r.crit.notes.length); }
+    if (r.crit && !r.crit.good) { seen.bad = true; assert.equal(r.to, 'c'); }
+    if (!r.crit) assert.equal(r.to, 'b');
+  }
+  assert.ok(seen.good && seen.bad);
+});

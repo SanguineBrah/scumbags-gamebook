@@ -39,6 +39,11 @@ The rules are the rulebook's, with these changes for a hero who adventures alone
     yourself becomes a Harm on yourself. Every divine choice in the book has its own backfire.
   - Spells with no use in a fight or from the adventure sheet are offered where the story gives
     them one. A spell you don't know isn't offered at all, rather than shown locked.
+- **Critical results outside fights.** The rulebook makes a 1 on the skill die a critical success
+  and a 20 a critical failure, and leaves what that means outside a fight to the host. Here, every
+  test in the book has its own of each: a line of story, sometimes with a small reward or setback
+  (a few gold, a few HP, a step on a noise or time counter), before the usual outcome follows.
+  A critical success with the healer's kit heals twice the usual amount.
 
 Fights with no way round them were tuned with `tools/duels.mjs` so a fresh level 1 scumbag
 wins roughly 9 in 10. The boss and the vault guards are harder, and each has peaceful

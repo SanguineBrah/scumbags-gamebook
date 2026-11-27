@@ -52,7 +52,10 @@ export const SECTIONS = {
   dairy: {
     text: ['The dairy is deserted. Milk churns stand in rows, each as tall as you. The dairyman is hiding in the butter.'],
     choices: [
-      { text: 'Roll out a churn of milk', test: { stat: 'Str', dd: 6, skill: ['athletics', 'bruteforce'] }, pass: 'milk', fail: 'churn_spilt' },
+      { text: 'Roll out a churn of milk', test: { stat: 'Str', dd: 6, skill: ['athletics', 'bruteforce'] },
+        crit: { text: 'You roll the churn out so smoothly that the dairyman, peeping out of the butter, is impressed, and gives you a cheese for the road.', effects: [{ heal: 'd6' }] },
+        critFail: { text: 'You put your shoulder to the churn, and slip in the butter the dairyman is hiding in.' },
+        pass: 'milk', fail: 'churn_spilt' },
       { text: 'Back to the square', to: 'square' },
     ],
   },
@@ -69,7 +72,10 @@ export const SECTIONS = {
   tower: {
     text: ['The church tower has lost its spire, which is in the baby’s mouth. The bell hangs open to the sky. A baby likes something that makes a noise.'],
     choices: [
-      { text: 'Cut the bell down and lower it on your rope', test: { stat: 'Str', dd: 6, skill: ['athletics'] }, pass: 'bell', fail: 'bell_fall', if: { anyItem: ['rope', 'chain'] } },
+      { text: 'Cut the bell down and lower it on your rope', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
+        crit: { text: 'You lower the bell so gently that it doesn’t even ring, and in the belfry you find the verger’s collection box, which he hid up there when the baby came.', effects: [{ gold: 25 }] },
+        critFail: { text: 'You cut the bell down, and remember, as it drops, that you tied the rope to your belt for safety.' },
+        pass: 'bell', fail: 'bell_fall', if: { anyItem: ['rope', 'chain'] } },
       { text: 'Cut it down and let it drop', to: 'bell', effects: [{ damage: 'd4', from: 'The falling bell' }] },
       { text: 'Back down to the square', to: 'square' },
     ],
@@ -102,8 +108,14 @@ export const SECTIONS = {
   grabbed: {
     text: ['The baby sees you. “TOY,” it says, and picks you up.'],
     choices: [
-      { text: 'Wriggle free', test: { stat: 'Dex', dd: 8, save: true }, pass: 'square', fail: 'baby_fight' },
-      { text: 'Tickle its hand', test: { stat: 'Cha', dd: 6, skill: ['social'] }, pass: 'tickled', fail: 'baby_fight' },
+      { text: 'Wriggle free', test: { stat: 'Dex', dd: 8, save: true },
+        crit: { text: 'You wriggle free so neatly that you take the baby’s rattle with you, and its bib, which has a silver pin in it.', effects: [{ gold: 20 }] },
+        critFail: { text: 'You wriggle so much that the baby decides you are a worm, and it knows what to do with worms.' },
+        pass: 'square', fail: 'baby_fight' },
+      { text: 'Tickle its hand', test: { stat: 'Cha', dd: 6, skill: ['social'] },
+        crit: { text: 'The baby laughs so hard that it falls over backwards, and the bonnet comes off, and the whole town comes out of hiding to see.' },
+        critFail: { text: 'You tickle its hand. It tickles you back, with its whole hand.' },
+        pass: 'tickled', fail: 'baby_fight' },
       { text: 'Point at the splinter in its thumb, and take it out with your healer’s kit', to: 'splinter', if: { item: 'healerskit' } },
     ],
   },
@@ -132,7 +144,10 @@ export const SECTIONS = {
   baby_cries: {
     text: ['The baby starts to cry. Up on the hill, Mother hears it, and stands up. You have about a minute before she comes into town after it, whatever it treads on.'],
     choices: [
-      { text: 'Soothe it, quickly', test: { stat: 'Cha', dd: 8, skill: ['social'], profs: ['Cleric', 'Missionary', 'Bodyguard'], why: 'you’ve calmed people before' }, pass: 'tickled', fail: 'mother_comes' },
+      { text: 'Soothe it, quickly', test: { stat: 'Cha', dd: 8, skill: ['social'], profs: ['Cleric', 'Missionary', 'Bodyguard'], why: 'you’ve calmed people before' },
+        crit: { text: 'You make a face so silly that the baby stops in mid-wail, and gurgles, and up on the hill Mother sits back down and picks up her knitting.' },
+        critFail: { text: 'You make the silliest face you know. The baby has never seen anything so frightening.' },
+        pass: 'tickled', fail: 'mother_comes' },
       { text: 'Run', to: 'mother_comes' },
     ],
   },
@@ -146,10 +161,19 @@ export const SECTIONS = {
     choices: [
       { text: 'Agree to lead the baby into his net', to: 'square', effects: [{ flag: 'snareDeal' }], show: { notFlag: 'snareDeal' } },
       { text: 'Pour acid on the net while his back is turned', to: 'sabotaged', if: { item: 'acid' }, effects: [{ lose: 'acid' }] },
-      { text: 'Spike the harpoon gun', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] }, pass: 'sabotaged', fail: 'snare_fight', if: { item: 'spikes' }, effects: [{ lose: 'spikes' }] },
-      { text: 'Glue the harpoon into the barrel', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] }, pass: 'sabotaged', fail: 'snare_fight', if: { item: 'glue' }, effects: [{ lose: 'glue' }] },
+      { text: 'Spike the harpoon gun', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
+        crit: { text: 'You spike the harpoon gun, and the spare, and Captain Snare’s pipe, and his hat, for good measure.' },
+        critFail: { text: 'You hammer the spike home into the harpoon gun’s barrel. The harpoon gun goes off.' },
+        pass: 'sabotaged', fail: 'snare_fight', if: { item: 'spikes' }, effects: [{ lose: 'spikes' }] },
+      { text: 'Glue the harpoon into the barrel', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
+        crit: { text: 'You glue the harpoon into the barrel, the net into a knot and Captain Snare’s boots to the ground, which he finds out later.' },
+        critFail: { text: 'You glue the harpoon into the barrel, and your hand to the harpoon.' },
+        pass: 'sabotaged', fail: 'snare_fight', if: { item: 'glue' }, effects: [{ lose: 'glue' }] },
       { text: 'Cast Invisibility on yourself, and wreck his gear while he’s looking right at it', cast: 'invisibility', pass: 'sabotaged', fail: 'snare_fight', show: { notFlag: 'snareFixed' } },
-      { text: 'Tell him the council has cancelled the job', test: { stat: 'Cha', dd: 10, skill: ['lying'] }, pass: 'snare_leaves', fail: 'snare_fight' },
+      { text: 'Tell him the council has cancelled the job', test: { stat: 'Cha', dd: 10, skill: ['lying'] },
+        crit: { text: 'You wave the laundry list with such authority that Captain Snare not only believes you, he pays you the cancellation fee he thinks the council will ask for.', effects: [{ gold: 30 }] },
+        critFail: { text: 'You wave the letter at him, and he takes it, and reads it out loud. It says: two shirts, one apron, a pair of drawers.' },
+        pass: 'snare_leaves', fail: 'snare_fight' },
       { text: 'Back to the square', to: 'square' },
     ],
   },
@@ -201,7 +225,10 @@ export const SECTIONS = {
     text: ['You lead the baby round the bend of the hill road, and there is Captain Snare’s net, spread across the way, and Captain Snare, waiting. The baby looks at the net, and then at you, trustingly.'],
     choices: [
       { text: 'Walk it into the net', to: 'netted' },
-      { text: 'Change your mind, and lead it round', test: { stat: 'Wis', dd: 8, skill: ['survival'] }, pass: 'mother_up', fail: 'snare_fight_road' },
+      { text: 'Change your mind, and lead it round', test: { stat: 'Wis', dd: 8, skill: ['survival'] },
+        crit: { text: 'You lead the baby round so smartly that Captain Snare is left standing by his net, holding the rope, with nothing in it.' },
+        critFail: { text: 'You change your mind, and lead the baby round the net. The baby changes its mind as well, and goes back to the net, which is interesting.' },
+        pass: 'mother_up', fail: 'snare_fight_road' },
     ],
   },
   netted: {

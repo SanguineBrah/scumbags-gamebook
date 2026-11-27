@@ -36,6 +36,13 @@ library: {
   `profs` (professions that justify it, per the rulebook's "anything that can be justified based on
   your profession") with an optional `why` shown to the player, `save: true` for saving throws, `knowledge: true` for things
   a Canny scumbag just knows, and `mods: [{ if, dd }]` or `[{ if, auto: true, text }]`.
+- **Critical results:** every `test` choice needs `crit` and `critFail`, each `{ text, effects, to }`.
+  `text` is one or two sentences, shown under the roll before the player carries on; `effects` are
+  applied there and then; `to` (rare) sends the player somewhere other than `pass` or `fail`. The
+  text must lead into the section that follows, so read the `pass` (or `fail`) section first and
+  don't contradict it. Keep the effects small: a few gold, a d4 or d6 of HP, a step on the
+  adventure's counter. Avoid extra damage where the `fail` section already deals some. The check
+  rejects a test without both.
 - **Spells and turning:** `{ cast: 'bless', pass, fail, critFail }`, `{ turn: { dd }, pass, chaos, fail }`.
   Every divine cast needs a `critFail` section: the god casts the opposite spell (`SPELLS[id].opp`)
   at the same target, and the section should say what that does. The check rejects divine casts
