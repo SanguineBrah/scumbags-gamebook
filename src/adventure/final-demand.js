@@ -207,7 +207,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Show him what the Crown owes Vane’s estate', to: 'crown_paid', if: { flag: 'crownDebt', flagText: 'Vane’s ledger page' } },
       { text: 'Argue every penny', test: { stat: 'Int', dd: 12, skill: ['analysis', 'lying'], mods: [{ if: { item: 'quill' }, dd: 10 }, { if: { flag: 'loophole' }, dd: 6 }] },
-        crit: { text: 'You argue every penny, and win every one. At the end, the Auditor-General owes you a penny. He pays it with a face like a man passing a kidney stone.', effects: [{ gold: 1 }] },
+        crit: { text: 'You argue every penny, and win every one. At the end, the Auditor-General owes you a penny. He hands it over as if it were one of his own teeth.', effects: [{ gold: 1 }] },
         critFail: { text: 'You argue every penny. Then you argue a penny you hadn’t been charged for, by mistake, and he adds it on, with interest.' },
         pass: 'argued', fail: 'auditor_fight' },
       { text: 'Remind him that you aren’t in the Great Ledger', to: 'nobody', show: { past: ['more-taxes', 'struckOut'] } },

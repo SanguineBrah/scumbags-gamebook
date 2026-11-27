@@ -98,7 +98,7 @@ export const SECTIONS = {
     ],
     choices: [
       { text: 'Lead the horse along the sunken causeway', test: { stat: 'Wis', dd: 8, skill: ['survival'], profs: ['Hunter', 'Woodcutter'], why: 'you can read the ground', mods: [{ if: { item: 'pole' }, dd: 4 }] },
-        crit: { text: 'You find every stone of the causeway first time, and on one of them somebody has left a pouch of coins, under a rock, which must have been a long time ago.', effects: [{ gold: 15 }] },
+        crit: { text: 'You find every stone of the causeway first time. Under one of them, somebody hid a pouch of coins a long time ago, and never came back for it.', effects: [{ gold: 15 }] },
         critFail: { text: 'You lead the horse along the causeway with great confidence. The causeway goes left. You go straight on.' },
         pass: 'causeway', fail: 'bog' },
       { text: 'Cast Waterwalk on Thunder, and ride straight across the top of the fen', cast: 'waterwalk', pass: 'fen_walk', fail: 'fen_edge', critFail: 'fen_burden' },
