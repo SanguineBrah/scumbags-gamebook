@@ -43,7 +43,7 @@ export const SECTIONS = {
       { text: 'Cast Command on him: “Wake up”', cast: 'command', pass: 'astronomer', fail: 'astro_asleep' },
       { text: 'Read the tiny writing with your jeweller’s loupe', to: 'loupe_clue', if: { item: 'loupe' } },
       { text: 'Try to read the tiny writing anyway', test: { stat: 'Int', dd: 12, skill: ['analysis', 'languages'] },
-        crit: { text: 'You read it all, and then the even tinier writing under it, which is a list of the astronomer’s debts. Two of the debtors are the university.' },
+        crit: { text: 'You read it all, and then the even tinier writing under it, which is a list of everybody who owes the astronomer money. Most of it is the university.' },
         critFail: { text: 'You squint at the tiny writing so hard that you get a headache, and the writing seems to squint back.' },
         pass: 'loupe_clue', fail: 'astro_asleep' },
       { text: 'Back down to the quad', to: 'quad' },

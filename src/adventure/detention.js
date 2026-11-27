@@ -46,7 +46,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Tell her what her son is really doing, and take her to see', test: { stat: 'Cha', dd: 6, skill: ['social'], profs: ['Cleric', 'Missionary', 'Envoy'], why: 'you know how to break bad news' },
         crit: { text: 'You tell her so plainly that she goes white, and then red, and then gives you a loaf for your trouble, still hot. It is the best bread in the county, and you can tell.', effects: [{ heal: 'd6' }] },
-        critFail: { text: 'You tell her that her son is running an extortion racket. She asks whether he is at least top of it.' },
+        critFail: { text: 'You tell her that her son is running an extortion racket. She says that’s impossible, because he’s top of his class, and racketeers never are.' },
         pass: 'mum_coming', fail: 'mum_denies' },
       { text: 'Leave her be', to: 'muttering' },
     ],

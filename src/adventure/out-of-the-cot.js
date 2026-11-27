@@ -109,7 +109,7 @@ export const SECTIONS = {
     text: ['The baby sees you. “TOY,” it says, and picks you up.'],
     choices: [
       { text: 'Wriggle free', test: { stat: 'Dex', dd: 8, save: true },
-        crit: { text: 'You wriggle free so neatly that you take the baby’s rattle with you, and its bib, which has a silver pin in it.', effects: [{ gold: 20 }] },
+        crit: { text: 'You wriggle free so neatly that you take the baby’s bib with you, and the silver pin in it.', effects: [{ gold: 20 }] },
         critFail: { text: 'You wriggle so much that the baby decides you are a worm, and it knows what to do with worms.' },
         pass: 'square', fail: 'baby_fight' },
       { text: 'Tickle its hand', test: { stat: 'Cha', dd: 6, skill: ['social'] },

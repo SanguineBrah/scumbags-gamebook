@@ -103,7 +103,7 @@ export const SECTIONS = {
       { text: 'Write out an apology and three hundred years of receipts, and make Grimsby sign it', to: 'apology', if: { item: 'quill' }, show: { flag: 'knowsDeposits' } },
       { text: 'Talk to them', test: { stat: 'Cha', dd: 10, skill: ['social', 'languages'], profs: ['Envoy', 'Missionary'], why: 'you know how to talk to a crowd' },
         crit: { text: 'You talk to them so reasonably that a ghost at the back starts taking minutes, and the skeleton in the gibbet nods so hard its jaw falls off.' },
-        critFail: { text: 'You hold up your hands and say “Gentlemen, please,” and a hundred ghostly women look at you very coldly.' },
+        critFail: { text: 'You hold up your hands and say “Gentlemen, please,” and the half of the mob who are women look at you very coldly.' },
         pass: 'demands', fail: 'mob_fight' },
       { text: 'Turn them', turn: { dd: 10 }, pass: 'mob_flees', chaos: 'mob_obeys', fail: 'mob_fight', if: { magic: 'divine' } },
       { text: 'Cast Banish, and clear the road of the dead', cast: 'banish', pass: 'mob_flees', fail: 'mob_fight', critFail: 'mob_entreated' },

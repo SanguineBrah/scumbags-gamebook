@@ -66,7 +66,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Get a closer look at the mug while you serve the top table', test: { stat: 'Wis', dd: 8, skill: ['skulduggery'], mods: [{ if: { item: 'loupe' }, dd: 4 }] },
         crit: { text: 'You see the trick of the mug at once, and also that the vampire on the Archlich’s left has left a tip under his saucer. You take that as well.', effects: [{ gold: 30 }] },
-        critFail: { text: 'You lean in to get a closer look at the mug, and pour the tea into the Archlich’s lap, which, being bones, it goes straight through.' },
+        critFail: { text: 'You lean in for a closer look at the mug, and pour the tea into the saucer, the tablecloth and a mummy’s bandages, which drink it.' },
         pass: 'mug', fail: 'mug_miss', show: { notFlag: 'knowsMug' } },
       { text: 'Cast True sight, and look at the top table as it really is', cast: 'truesight', pass: 'mug', fail: 'mug_miss', show: { notFlag: 'knowsMug' } },
       { text: 'Cast Petition, and ask your god where the Archlich keeps his soul', cast: 'petition', pass: 'mug_petition', fail: 'mug_miss', critFail: 'lich_intervention', show: { notFlag: 'knowsMug' } },

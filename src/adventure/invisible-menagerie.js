@@ -246,7 +246,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Open the cage with the keys and lead it out to the Visitor', test: { stat: 'Wis', dd: 8, skill: ['survival'], profs: ['Hunter', 'Woodcutter'], why: 'you know animals', mods: [{ if: { any: [{ flag: 'bruno' }, { item: 'rations' }, { item: 'rope' }, { item: 'chain' }] }, dd: 4 }] },
         crit: { text: 'The ape takes your hand like a child, and walks out with you, and hums. You didn’t know apes hummed. You didn’t know you could see a hum.' },
-        critFail: { text: 'You open the cage, hold up a banana and call it, in your gentlest voice. It is standing right behind you.' },
+        critFail: { text: 'You open the cage, hold up a banana and call it, in your gentlest voice. You are holding the banana upside down, which, to an ape, is a deadly insult.' },
         pass: 'ape_led', fail: 'ape_fight', if: { flag: 'keys', flagText: 'the keys' }, show: { flag: 'visitorDeal' } },
       { text: 'Rattle the bars', to: 'ape_fight' },
       { text: 'Cast Pacify on it, then lead it out to the Visitor', cast: 'pacify', pass: 'ape_calm', fail: 'ape_fight', critFail: 'ape_galvanised', if: { flag: 'keys', flagText: 'the keys' }, show: { flag: 'visitorDeal' } },

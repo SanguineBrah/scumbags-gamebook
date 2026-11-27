@@ -153,7 +153,7 @@ export const SECTIONS = {
         pass: 'wound_down', fail: 'bishop_fight', if: { item: 'windingkey' } },
       { text: 'Kneel and confess, and hope it listens', test: { stat: 'Cha', dd: 10, skill: ['social'], profs: ['Cleric', 'Missionary'], why: 'you know the words' },
         crit: { text: 'You confess so thoroughly that the bishop has to stop you halfway and write some of it down, for its records.' },
-        critFail: { text: 'You kneel and confess. You confess the wrong things, in the wrong order, starting with this cathedral’s collection plate.' },
+        critFail: { text: 'You kneel and confess. You confess the wrong things, in the wrong order, starting with some things the bishop is not licensed to hear.' },
         pass: 'confession', fail: 'bishop_fight' },
       { text: 'Jam the gears with an iron spike', to: 'spiked', if: { item: 'spikes' } },
       { text: 'Fight it', to: 'bishop_fight' },

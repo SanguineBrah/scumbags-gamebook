@@ -98,7 +98,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Look up your own file', test: { stat: 'Int', dd: 8, skill: ['analysis'] },
         crit: { text: 'You find your file at once, filed under S for Scumbag, and clipped inside it is a tax rebate the Exchequer owes you and has been hoping you’d never claim.', effects: [{ gold: 30 }] },
-        critFail: { text: 'You pull open the drawer marked with your name. It has been waiting for you.' },
+        critFail: { text: 'You find the cabinet for your year, and pull hard on the top drawer, which pulls back.' },
         pass: 'your_file', fail: 'cabinet_fight', show: { none: [{ flag: 'fileFound' }, { flag: 'cabinetDone' }] } },
       { text: 'Look up your own file', test: { stat: 'Int', dd: 8, skill: ['analysis'] },
         crit: { text: 'You find your file at once, filed under S for Scumbag, and clipped inside it is a tax rebate the Exchequer owes you and has been hoping you’d never claim.', effects: [{ gold: 30 }] },

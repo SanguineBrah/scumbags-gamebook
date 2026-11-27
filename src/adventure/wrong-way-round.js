@@ -85,7 +85,7 @@ export const SECTIONS = {
     ],
     choices: [
       { text: 'Give him a pep talk', test: { stat: 'Cha', dd: 6, skill: ['social'], profs: ['Bodyguard', 'Pit fighter'], why: 'you’ve been in a corner before' },
-        crit: { text: 'Your pep talk is so stirring that a small crowd gathers, and somebody puts a bet on Neville for the first time in his life. It’s you, with the coins the crowd throws.', effects: [{ gold: 10 }] },
+        crit: { text: 'Your pep talk is so stirring that a small crowd gathers and throws coins, and you put some of them on Neville. It is the first bet anybody has ever placed on him.', effects: [{ gold: 10 }] },
         critFail: { text: 'You give him a pep talk. Halfway through, you realise you have been giving it to the wrong end.' },
         pass: 'neville_ready', fail: 'neville_nervous', show: { notFlag: 'nevilleAngry' } },
       { text: 'Give him your rations: he’s not been fed', to: 'neville_ready', if: { item: 'rations' }, effects: [{ lose: 'rations' }], show: { notFlag: 'nevilleAngry' } },

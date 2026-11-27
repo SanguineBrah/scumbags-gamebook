@@ -52,7 +52,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Search Grimsby’s carriage for the deed', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'You find the deed at once, and, under the seat, a purse Grimsby keeps for bribing magistrates. It’s for a good cause now.', effects: [{ gold: 25 }] },
-        critFail: { text: 'You get into the carriage, and the horses, who have been waiting all day for something to happen, set off for home.' },
+        critFail: { text: 'You climb into the carriage, and sit down on Lord Grimsby’s lunch, which squelches.' },
         pass: 'deed', fail: 'bailiffs', show: { notFlag: 'deed' } },
       { text: 'Visit the town hall', to: 'town_hall', show: { notFlag: 'deed' } },
       { text: 'Buy a pie from the baker who feeds the kobolds (5GP)', to: 'baker', if: { gold: 5 }, show: { notFlag: 'pie' } },
@@ -71,7 +71,7 @@ export const SECTIONS = {
       { text: 'Cast Telekinesis, and slide the copy out from under the dog', cast: 'telekinesis', pass: 'dog_moved', fail: 'dog_bite' },
       { text: 'Forge a new copy with your quill', test: { stat: 'Int', dd: 8, skill: ['skulduggery', 'analysis'], why: 'forgery is a kind of skulduggery' },
         crit: { text: 'Your copy is so good that the clerk asks whether you would do his signature for his pension forms. He pays in advance.', effects: [{ gold: 15 }] },
-        critFail: { text: 'You get the wording perfect, the seal perfect, and the date three hundred years in the future.' },
+        critFail: { text: 'You get the seal perfect, and write so fast that you start spelling words the way they sound.' },
         pass: 'deed_forged', fail: 'forge_smudge', if: { item: 'quill' } },
       { text: 'Back to the square', to: 'square' },
     ],

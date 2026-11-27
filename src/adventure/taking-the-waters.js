@@ -30,7 +30,7 @@ export const SECTIONS = {
       { text: 'Look in the treatment rooms', to: 'treatments', show: { notFlag: 'saltsFound' } },
       { text: 'Pour the Epsom salts into the bath', to: 'salt_bath', if: { flag: 'saltsFound', flagText: 'the Epsom salts' }, show: { none: [{ flag: 'drained' }, { flag: 'dropped' }, { flag: 'salted' }, { flag: 'polluted' }, { flag: 'blobGone' }] } },
       { text: 'Fish for the jewels with your pole', test: { stat: 'Dex', dd: 10, skill: ['skulduggery'] },
-        crit: { text: 'You hook the tiara out of the blob, and on the way up the pole snags a duchess’s earring as well, which she lost in 1712 and has been complaining about since.', effects: [{ gold: 30 }] },
+        crit: { text: 'You hook the tiara out of the blob, and on the way up the pole snags a duchess’s earring as well, which she lost forty years ago and has been complaining about ever since.', effects: [{ gold: 30 }] },
         critFail: { text: 'You lower your pole into the bath, very slowly, and the blob takes hold of the other end, very slowly, and pulls.' },
         pass: 'fished', fail: 'blob_fight', if: { item: 'pole' }, show: { none: [{ flag: 'fished' }, { flag: 'drained' }, { flag: 'dropped' }, { flag: 'salted' }, { flag: 'polluted' }, { flag: 'blobGone' }] } },
       { text: 'Cast Telekinesis, and lift the tiara out of the blob from the side of the bath', cast: 'telekinesis', pass: 'fished_tk', fail: 'blob_fight', show: { none: [{ flag: 'fished' }, { flag: 'drained' }, { flag: 'dropped' }, { flag: 'salted' }, { flag: 'polluted' }, { flag: 'blobGone' }] } },

@@ -156,7 +156,7 @@ export const SECTIONS = {
         pass: 'partners', fail: 'partner_no', show: { flag: 'confronted', notFlag: 'partnerTried' } },
       { text: 'Tie him up for his clients', test: { stat: 'Dex', dd: 6, skill: ['skulduggery', 'bruteforce'] },
         crit: { text: 'You tie him up so neatly that he compliments the knots, and asks whether you could teach him, for the next time it’s him doing it.' },
-        critFail: { text: 'You tie Snoad up very quickly, very tightly, in a reef knot, round the leg of the table, with the table on the other side of you.' },
+        critFail: { text: 'You tie a beautiful knot, very quickly, round the leg of the table. Snoad watches you do it from the back door.' },
         pass: 'bagged', fail: 'bolted', if: { anyItem: ['rope', 'chain', 'manacles'] }, show: { notFlag: 'partners' } },
       { text: 'Grab him for his clients', test: { stat: 'Str', dd: 10, skill: ['bruteforce', 'athletics'] },
         crit: { text: 'You grab him so firmly that he goes limp with relief, as if he had been waiting years for somebody to do it.' },

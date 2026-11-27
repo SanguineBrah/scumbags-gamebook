@@ -29,7 +29,7 @@ export const SECTIONS = {
       : [`The Hobbling Arms is empty except for a man under a table, holding his pint above his head to keep it out of reach of his own feet. ${didAdventure(c, 'going-bananas') ? 'It’s Snoad, the banana man from Pippin-on-Wye, warts, beard and all. He sees you, and groans.' : 'This is Snoad, hedge-wizard, warts, beard and all.'} “Are they still out there?” he whispers. “I only meant one pair. I said the spell forty times. I was nervous.”`],
     choices: [
       { text: 'Ask him how to stop them', test: { stat: 'Cha', dd: 6, skill: ['social', 'arcana'], profs: ['Sorcerer', 'Alchemist'], why: 'one spellcaster to another' },
-        crit: { text: 'You are so soothing that Snoad stops shaking and buys you a pint. You drink it before he remembers to be nervous again.', effects: [{ heal: 'd4' }] },
+        crit: { text: 'You are so soothing that Snoad stops shaking and hands you his pint. You drink it before he remembers to be nervous again.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You lean in to ask, and a pair of legs under the next table kicks your stool away. Snoad screams and puts his pint over his head.', effects: [{ damage: 'd4', from: 'The floor' }] },
         pass: 'snoad_tells', fail: 'snoad_mumbles', show: { notFlag: 'snoadTalked' } },
       { text: 'Buy him a drink first (2GP)', to: 'snoad_tells', if: { gold: 2 }, effects: [{ gold: -2 }], show: { notFlag: 'snoadTalked' } },
@@ -62,7 +62,7 @@ export const SECTIONS = {
         pass: 'penned', fail: 'stampede', show: { notFlag: 'penned' } },
       { text: 'Tackle the nearest pair and unlace its boots', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], mods: [{ if: { flag: 'knowsLaces' }, dd: 4 }] },
         crit: { text: 'You tackle the pair you were aiming at, and they fall into the pair behind, which falls into the pair behind that. When you sit up, two pairs are lying quietly in the grass.', effects: [{ add: ['boots', 1], msg: 'One more pair for Mr Welt.' }] },
-        critFail: { text: 'You dive, miss, and land face down in the egg-and-spoon race. Somebody gives you a rosette.' },
+        critFail: { text: 'You dive at the nearest pair, and land on them, and on the egg-and-spoon race. Somebody gives you a rosette.' },
         pass: 'unlaced', fail: 'legs_fight', show: { below: ['tackled', 3] } },
       { text: 'Cast Trip on the nearest pair, and unlace it while it’s down', cast: 'trip', pass: 'unlaced', fail: 'legs_fight', show: { below: ['tackled', 3] } },
       { text: 'Tickle the nearest pair with your quill', to: 'tickled', if: { item: 'quill' }, show: { flag: 'knowsLaces', notFlag: 'tickled' } },

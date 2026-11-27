@@ -134,7 +134,7 @@ export const SECTIONS = {
       { text: 'Show the village the rennet and Gall’s ledger', to: 'exposed', if: { item: 'rennet' } },
       { text: 'Denounce Gall in front of the crowd', test: { stat: 'Cha', dd: 10, skill: ['social'], profs: ['Cleric', 'Missionary', 'Envoy'], why: 'you know how to work a crowd', mods: [{ if: { flag: 'milkClue' }, dd: 8 }] },
         crit: { text: 'You denounce him so magnificently that a woman at the back faints, a man at the front throws a cabbage at Gall, and the vicar starts taking notes for a sermon.' },
-        critFail: { text: 'You stride to the end of the jetty to denounce him, and stride a little too far.' },
+        critFail: { text: 'You stride up the jetty to denounce him, fling out an arm and point, magnificently, at the vicar.' },
         pass: 'exposed', fail: 'crowd_turns' },
       { text: 'Cast Divine light over Nan, for a miracle', cast: 'light', pass: 'miracle', fail: 'crowd_turns', critFail: 'nan_shrouded', show: { notFlag: 'nanFree' } },
       { text: 'Cast Confession on Righteous Gall, in front of the whole village', cast: 'confession', pass: 'gall_confesses', fail: 'crowd_turns', critFail: 'gall_wiped' },

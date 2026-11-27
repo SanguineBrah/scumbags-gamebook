@@ -26,7 +26,7 @@ export const SECTIONS = {
     ].filter(Boolean),
     choices: [
       { text: 'Look up the crest in the herald’s roll', test: { stat: 'Int', dd: 6, skill: ['analysis', 'languages'], profs: ['Envoy'], why: 'you know your heraldry' },
-        crit: { text: 'You find the crest on the first page you open, and the herald is so impressed that he lends you a pie he was saving for the joust.', effects: [{ heal: 'd4' }] },
+        crit: { text: 'You find the crest on the first page you open, and the herald is so impressed that he gives you the pie he was saving for the joust.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You open the herald’s roll, and three hundred years of dust comes out of it, and the herald, who has been looking for his spectacles since spring, finds them in it.' },
         pass: 'herald', fail: 'herald_lost', show: { notFlag: 'knowsDunstan' } },
       { text: 'Buy the grizzled knights a round and ask them (5GP)', to: 'herald', if: { gold: 5 }, effects: [{ gold: -5 }], show: { notFlag: 'knowsDunstan' } },
@@ -85,7 +85,7 @@ export const SECTIONS = {
       { text: 'Cast Heal on the sore under its armour', cast: 'heal', pass: 'healed', fail: 'stable', critFail: 'harmed', show: { notFlag: 'fed' } },
       { text: 'Unbuckle its armour while it trusts you', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], mods: [{ if: { anyItem: ['tools', 'prybar'] }, dd: 4 }] },
         crit: { text: 'The buckles come undone in your hands one after another, as if the armour has been waiting for somebody to ask. In the bottom of the stall, you find the purse a squire must have dropped three years ago.', effects: [{ gold: 15 }] },
-        critFail: { text: 'You unbuckle the first strap, and the whole chanfron drops off, onto your foot, with the horse’s head still trying to look out of it.' },
+        critFail: { text: 'You unbuckle the first strap, and the whole chanfron drops off onto your foot. The horse stands there bare-faced, mortified.' },
         pass: 'armour_off', fail: 'stable_kick', show: { flag: 'fed', notFlag: 'armourOff' } },
       { text: 'Show it its reflection in your hand mirror', to: 'mirror', if: { item: 'mirror' }, show: { notFlag: 'mirrored' } },
       { text: 'Glue its shoes to the stable floor', to: 'glued', if: { item: 'glue' }, show: { notFlag: 'glued' } },

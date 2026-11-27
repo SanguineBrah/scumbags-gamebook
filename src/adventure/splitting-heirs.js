@@ -76,7 +76,7 @@ export const SECTIONS = {
       { text: 'Read the diary', to: 'diary', show: { notFlag: 'diary' } },
       { text: 'Pick the strongbox', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'The strongbox opens, and so does the false bottom, where the Professor kept the petty cash he didn’t tell the petty cash about.', effects: [{ gold: 20 }] },
-        critFail: { text: 'You pick the lock, and the strongbox, which is the Professor’s, tries to digest your pick.' },
+        critFail: { text: 'You pick the lock, and the pick comes out coated in green slime. One of the Professors has been at it already.' },
         pass: 'strongbox', fail: 'strongbox_jam', if: { item: 'tools' }, show: { notFlag: 'strongbox' } },
       { text: 'Lever the strongbox open', test: { stat: 'Str', dd: 8, skill: ['bruteforce'] },
         crit: { text: 'The lid comes off so hard that the false bottom comes off as well, and out falls the petty cash the Professor didn’t tell the petty cash about.', effects: [{ gold: 20 }] },
