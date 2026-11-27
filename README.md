@@ -22,7 +22,8 @@ the rulebook's tables, read the numbered sections, choose what to do, and test y
 things get dicey. Fights, light, spells, loot and levelling all follow the Scumbags! rules:
 
 - Stat tests roll under your stat on a d20 plus a difficulty die. Skilled tests roll twice and
-  keep the better result, and your profession decides when you're skilled.
+  keep the better result, and your profession decides when you're skilled. A 1 on the d20 is a
+  critical success and a 20 a critical failure, and every test in the book has its own of each.
 - Melee attacks usually use a d8 difficulty die, and ranged attacks a die for the distance. You
   defend with Str or Dex against the monster's die. Armour soaks damage before your HP.
 - Dark places use up torches and oil. Every 50 gold takes up a significant item slot.
