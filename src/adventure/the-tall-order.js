@@ -8,23 +8,33 @@ export const META = {
 
 const pikeman = { name: 'Pikeman', lvl: 2, range: 'medium', feats: ['noEngaged'], note: '20ft pike; can’t attack anyone he’s engaged with' };
 const STILTS = { item: 'stilts' };
+const hasStilts = (c) => c.mundane.some((i) => i.id === 'stilts');
 
 export const SECTIONS = {
   start: {
     on: [{ gold: 30, msg: 'Mother Grubb lends you 30GP “against the hat”. You don’t ask what happens if there is no hat.' }], onceOnly: true,
-    text: [
+    text: (c) => [
       'Mother Grubb is a fence of no fixed abode. Today her abode is a barrow outside the Drowned Rat, and she is selling stolen invitations to Lord Longshanks’ birthday party. They are genuine, which is more than can be said for the guests.',
-      'Printed on the back, in very tall letters: NO GUEST UNDER SIX FEET WILL BE ADMITTED. “That’s why I sell these as well,” she says, and pats a heap of stilts. “Long coat to hide ’em in. Invitation’s twenty, stilts are five.”',
+      'Printed on the back, in very tall letters: NO GUEST UNDER SIX FEET WILL BE ADMITTED. “That’s why I sell these as well,” she says, and pats a heap of stilts. “Long coat to hide ’em in. Invitation’s twenty, stilts are five.”'
+        + (hasStilts(c) ? ' She looks at the stilts sticking out of your pack. “Or you’ve brought your own. A professional.”' : ''),
     ],
     choices: [
-      { text: 'Buy an invitation and stilts (25GP)', to: 'bought_both', if: { gold: 25 } },
-      { text: 'Buy just the stilts (5GP)', to: 'bought_stilts', if: { gold: 5 } },
+      { text: 'Buy an invitation (20GP)', to: 'bought_invitation', if: { gold: 20 } },
+      { text: 'Buy an invitation and stilts (25GP)', to: 'bought_both', if: { gold: 25 }, show: { notItem: 'stilts' } },
+      { text: 'Buy just the stilts (5GP)', to: 'bought_stilts', if: { gold: 5 }, show: { notItem: 'stilts' } },
       { text: 'Ask about another way in', to: 'grubb_tip' },
     ],
   },
   bought_both: {
     on: [{ gold: -25 }, { item: 'invitation' }, { item: 'stilts' }],
     text: ['You practise on the stilts behind the barrow until you can walk the length of the alley without screaming. Mother Grubb applauds, once.'],
+    choices: [{ text: 'Walk to Highmore Spire', to: 'spire' }],
+  },
+  bought_invitation: {
+    on: [{ gold: -20 }, { item: 'invitation' }],
+    text: (c) => [hasStilts(c)
+      ? 'You strap on your own stilts and practise behind the barrow until you remember how. Mother Grubb applauds, once.'
+      : '“Invitation but no stilts,” says Mother Grubb. “He measures every guest at the door, you know. Still, there’s always the kitchen.”'],
     choices: [{ text: 'Walk to Highmore Spire', to: 'spire' }],
   },
   bought_stilts: {
@@ -35,7 +45,8 @@ export const SECTIONS = {
   grubb_tip: {
     text: ['“There’s a kitchen door round the back,” she says. “Four foot high. Only short thing on the whole estate. Mrs Stump the cook uses it, and she’s bitter about it. Very bitter. Bring her sympathy, or money. Same thing, to most people.”'],
     choices: [
-      { text: 'Buy an invitation and stilts after all (25GP)', to: 'bought_both', if: { gold: 25 } },
+      { text: 'Buy an invitation after all (20GP)', to: 'bought_invitation', if: { gold: 20 } },
+      { text: 'Buy an invitation and stilts after all (25GP)', to: 'bought_both', if: { gold: 25 }, show: { notItem: 'stilts' } },
       { text: 'Walk to Highmore Spire', to: 'spire' },
     ],
   },
@@ -63,7 +74,7 @@ export const SECTIONS = {
       ? ['The doorman sees you coming back and raises his measuring stick like a sword. “YOU,” he says. Behind him, the pikemen start turning round again.']
       : [
         'The doorman measures every guest with a long stick marked in feet. He is tall himself, and makes sure everybody knows it.',
-        c.mundane.some((i) => i.id === 'stilts') ? 'You totter up the steps on your stilts, coat flapping round your ankles, which are somewhere near his chest.' : 'He looks down at you. A long way down.',
+        hasStilts(c) ? 'You totter up the steps on your stilts, coat flapping round your ankles, which are somewhere near his chest.' : 'He looks down at you. A long way down.',
       ],
     choices: [
       { text: 'Hand over your invitation and stand very still', test: { stat: 'Dex', dd: 4, save: true },
@@ -213,7 +224,7 @@ export const SECTIONS = {
   staircase: {
     text: (c) => [
       'Each step of the Grand Staircase is three feet high. The guests are carried up in sedan chairs. You are not a guest, or not that kind.',
-      c.mundane.some((i) => i.id === 'stilts') ? 'On stilts, it’s like climbing a ladder with your legs tied together.' : '',
+      hasStilts(c) ? 'On stilts, it’s like climbing a ladder with your legs tied together.' : '',
     ].filter(Boolean),
     choices: [
       { text: 'Hail a sedan chair, like the guest you are', to: 'sedan', show: { flag: 'guest' } },
@@ -226,7 +237,7 @@ export const SECTIONS = {
     ],
   },
   sedan: {
-    text: (c) => [`Two footmen lift you, chair${c.mundane.some((i) => i.id === 'stilts') ? ', stilts' : ''} and all, and carry you up the Grand Staircase while you wave graciously at the people below. At the top, they set you down and hold out their hands. You shake them both.`],
+    text: (c) => [`Two footmen lift you, chair${hasStilts(c) ? ', stilts' : ''} and all, and carry you up the Grand Staircase while you wave graciously at the people below. At the top, they set you down and hold out their hands. You shake them both.`],
     choices: [{ text: 'Into the gallery', to: 'gallery' }],
   },
   staircase_quiet: {
