@@ -185,7 +185,7 @@ export const SECTIONS = {
         pass: 'bought', fail: 'giant_fight' },
       { text: 'Cast Tongues on yourself, and haggle with him in Cloud Giant', cast: 'tongues', pass: 'bought', fail: 'giant_fight', critFail: 'giant_silent' },
       { text: 'Cast Command on him: “Put us down”', cast: 'command', pass: 'giant_commanded', fail: 'giant_fight' },
-      { text: 'Throw pocket sand in his eyes and run', to: 'escape', if: { item: 'pocketsand' }, effects: [{ lose: 'pocketsand' }] },
+      { text: 'Throw pocket sand in his eyes and run', to: 'escape', if: { item: 'pocketsand' }, effects: [{ lose: 'pocketsand' }, { flag: 'giantBlind' }] },
       { text: 'Fight him', to: 'giant_fight' },
       { text: 'Run', to: 'escape' },
     ],
@@ -210,19 +210,20 @@ export const SECTIONS = {
   escape: {
     text: (c) => [
       c.flags.longshanksFree ? 'You run for the door with Lord Longshanks under one arm, and dive back down through the cloud onto the scaffolding.' : 'You run for the door, and dive back down through the cloud onto the scaffolding, alone.',
-      c.flags.bought || c.flags.giantDown || c.flags.giantOut ? '' : 'Above you, a great hand comes down through the cloud, feeling for you along the scaffold.',
+      c.flags.giantBlind ? 'Above you, Lord Nimbus is still rubbing his eyes and bellowing. He couldn’t find you now if you were in his pocket.'
+        : c.flags.bought || c.flags.giantDown || c.flags.giantOut ? '' : 'Above you, a great hand comes down through the cloud, feeling for you along the scaffold.',
     ].filter(Boolean),
     choices: [
       { text: 'Hack through the top of the scaffolding behind you', test: { stat: 'Str', dd: 8, skill: ['bruteforce'], mods: [{ if: { anyItem: ['pick', 'prybar'] }, dd: 4 }] },
         crit: { text: 'You hack through the scaffolding with one blow, and the whole top of it comes away into the cloud, and the giant’s hand, feeling for you, closes on a ladder.' },
         critFail: { text: 'You hack through the scaffolding with great energy. You are standing on the side you hacked off.' },
-        pass: 'down', fail: 'hand', show: { none: [{ flag: 'bought' }, { flag: 'giantDown' }, { flag: 'giantOut' }] } },
+        pass: 'down', fail: 'hand', show: { none: [{ flag: 'bought' }, { flag: 'giantDown' }, { flag: 'giantOut' }, { flag: 'giantBlind' }] } },
       { text: 'Slide down the hoist rope', test: { stat: 'Dex', dd: 8, save: true },
         crit: { text: 'You slide down the hoist rope so fast that you arrive at the bottom before the giant’s hand has finished feeling for you at the top.' },
         critFail: { text: 'You slide down the hoist rope, and the hoist, which is attached to it, slides down after you.' },
-        pass: 'down', fail: 'hand', show: { none: [{ flag: 'bought' }, { flag: 'giantDown' }, { flag: 'giantOut' }] } },
-      { text: 'Cast Ascend, and float down out of reach', cast: 'ascend', pass: 'down', fail: 'hand', critFail: 'escape_descend', show: { none: [{ flag: 'bought' }, { flag: 'giantDown' }, { flag: 'giantOut' }] } },
-      { text: 'Climb down', to: 'down', show: { any: [{ flag: 'bought' }, { flag: 'giantDown' }, { flag: 'giantOut' }] } },
+        pass: 'down', fail: 'hand', show: { none: [{ flag: 'bought' }, { flag: 'giantDown' }, { flag: 'giantOut' }, { flag: 'giantBlind' }] } },
+      { text: 'Cast Ascend, and float down out of reach', cast: 'ascend', pass: 'down', fail: 'hand', critFail: 'escape_descend', show: { none: [{ flag: 'bought' }, { flag: 'giantDown' }, { flag: 'giantOut' }, { flag: 'giantBlind' }] } },
+      { text: 'Climb down', to: 'down', show: { any: [{ flag: 'bought' }, { flag: 'giantDown' }, { flag: 'giantOut' }, { flag: 'giantBlind' }] } },
     ],
   },
   hand: {

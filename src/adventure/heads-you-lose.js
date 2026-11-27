@@ -39,7 +39,7 @@ export const SECTIONS = {
         pass: 'quarrel', fail: 'heads_notice', show: { notFlag: 'quarrel' } },
       { text: 'Talk to the head that’s reading', to: 'reader', show: { notFlag: 'readerTalked' } },
       { text: 'Cast Pollute on the reservoir, and then set it alight', cast: 'pollute', pass: 'oil_lake', fail: 'heads_notice', critFail: 'holy_lake', if: { fire: true }, show: { notFlag: 'cauterised' } },
-      { text: 'Go down and fight it', to: 'hydra_fight' },
+      { text: 'Go down and fight it', to: 'hydra_fight', show: { none: [{ flag: 'drained' }, { flag: 'quarrel' }] } },
       { text: 'Cast Fireball at the heads from the top of the dam', cast: 'fireball', pass: 'fireballed', fail: 'heads_notice', show: { notFlag: 'cauterised' } },
       { text: 'Cast Hellfire on the water where it lies', cast: 'hellfire', pass: 'hellfired', fail: 'heads_notice', critFail: 'hydra_sanctuary', show: { notFlag: 'cauterised' } },
       { text: 'Cast Humble on the hydra, then go down and fight it', cast: 'humble', pass: 'hydra_small', fail: 'heads_notice', critFail: 'hydra_big' },
@@ -120,7 +120,9 @@ export const SECTIONS = {
     choices: [{ text: 'Swim back to the dam', to: 'dam' }],
   },
   hydra_fight: {
-    text: (c) => [c.flags.cauterised ? 'The hydra, scorched and smoking, comes up out of the water at you with every head it has left.' : 'The hydra comes up out of the water at you, eleven heads at once.'],
+    text: (c) => [c.flags.drained
+      ? `The hydra comes at you across the mud${c.flags.cauterised ? ', scorched and smoking, with every head it has left' : ', eleven heads at once'}.`
+      : c.flags.cauterised ? 'The hydra, scorched and smoking, comes up out of the water at you with every head it has left.' : 'The hydra comes up out of the water at you, eleven heads at once.'],
     fight: { key: 'hydra', outdoors: true,
       monsters: [hydra], win: 'hydra_dead', flee: { to: 'dam', label: 'Run back up the dam' },
       special: [
@@ -130,7 +132,8 @@ export const SECTIONS = {
     },
   },
   hydra_weak: {
-    text: (c) => [c.flags.drained ? 'You go down into the mud after it. The hydra, stranded, slow and furious, turns every head it has on you.' : 'You go down to the water’s edge. The hydra is so tangled up in itself that it can only spare three heads to fight you.'],
+    text: (c) => [c.flags.drained && c.flags.quarrel ? 'You go down into the mud after it. The hydra, stranded and still tied in a knot, can only spare three heads to fight you, and they keep blaming each other.'
+      : c.flags.drained ? 'You go down into the mud after it. The hydra, stranded, slow and furious, turns every head it has on you.' : 'You go down to the water’s edge. The hydra is so tangled up in itself that it can only spare three heads to fight you.'],
     fight: { key: 'hydra', outdoors: true,
       monsters: [{ ...hydra, hp: 20, regen: 2, note: 'Weakened hydra (20 HP); grows back 2 HP a round unless the stumps are burnt' }], win: 'hydra_dead', flee: { to: 'dam', label: 'Back off' },
       special: [{ label: 'Burn the stumps as you cut', if: { fire: true }, flag: 'cauterised', text: 'You press fire to a stump. It hisses, and doesn’t grow back.' }],
@@ -174,11 +177,11 @@ export const SECTIONS = {
     choices: [{ text: 'Back to the dam', to: 'dam' }],
   },
   hydra_small: {
-    text: ['The hydra shrinks to a quarter of its size, which is still the size of a carthorse, with eleven heads the size of a dog’s. They look at each other in alarm. You go down to the water’s edge to meet them.'],
+    text: ['The hydra shrinks to a quarter of its size, which is still the size of a carthorse, with eleven heads the size of a dog’s. They look at each other in alarm. You go down to meet them.'],
     fight: { key: 'hydra', monsters: [{ ...hydra, hp: 10, regen: 1, note: 'A shrunken hydra (10 HP); grows back 1 HP a round unless the stumps are burnt' }], win: 'hydra_dead', flee: { to: 'dam', label: 'Run back up the dam' }, outdoors: true },
   },
   hydra_big: {
-    text: ['Your god scorns you. Instead of shrinking, the hydra grows to twice its size. The reservoir is suddenly much too small for it. It climbs out.'],
+    text: ['Your god scorns you. Instead of shrinking, the hydra grows to twice its size. The reservoir is suddenly much too small for it.'],
     choices: [{ text: 'Brace yourself', to: 'hydra_fight' }],
   },
 };
