@@ -347,7 +347,7 @@ function sectionView() {
   if (g.result) {
     const cr = g.result.crit;
     out.push(h('div', { class: 'roll' }, g.result.lines.map((l) => h('div', { class: 'line' }, l)),
-      h('div', { class: g.result.success ? 'ok' : 'no' }, cr ? (cr.good ? 'Critical success!' : 'Critical failure!') : g.result.success ? 'Success.' : 'Failure.')));
+      h('div', { class: g.result.success ? 'ok' : 'no' }, g.result.success ? 'Success.' : 'Failure.')));
     if (cr) out.push(h('div', { class: 'twist' }, h('p', null, cr.text)), cr.notes.map((m) => h('div', { class: `msg ${m.kind}` }, m.text)));
   }
   if (g.fight) out.push(fightView());
