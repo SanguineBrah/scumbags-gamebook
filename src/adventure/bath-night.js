@@ -183,7 +183,7 @@ export const SECTIONS = {
     choices: [{ text: 'Take him up to the bathroom', to: 'tub' }],
   },
   caught: {
-    text: ['Lord Mudlark is a lord, and has never been told no, and doesn’t know what to do when he’s tied up. He comes along, complaining, but he comes.'],
+    text: ['Lord Mudlark is a lord, and has never been told no, and doesn’t know what to do when somebody won’t let go of him. He comes along, complaining, but he comes.'],
     choices: [{ text: 'Take him up to the bathroom', to: 'tub' }],
   },
   lord_fight: {
