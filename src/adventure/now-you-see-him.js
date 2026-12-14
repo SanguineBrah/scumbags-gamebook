@@ -150,7 +150,7 @@ export const SECTIONS = {
     on: [{ flag: 'biscuit' }],
     text: ['You have Sir Biscuit. He weighs almost nothing, smells of sausages and has decided, for now, to allow it.'],
     choices: [
-      { text: 'Hold him on the way with your rope as a lead, so he can’t blink off', to: 'show', if: { anyItem: ['rope', 'chain'] }, effects: [{ flag: 'leashed' }] },
+      { text: 'Put him on a lead for the walk, so he can’t blink off', to: 'show', if: { anyItem: ['rope', 'chain'] }, effects: [{ flag: 'leashed' }] },
       { text: 'Carry him back to the show', test: { stat: 'Dex', dd: 6, skill: ['athletics'] },
         crit: { text: 'You carry him back so gently that he falls asleep in your arms, and snores, and stops blinking altogether.' },
         critFail: { text: 'You carry him back across the square, and pass a cat. That’s all it takes.', effects: [{ add: ['time', 1], msg: 'That takes up an hour you didn’t have.', kind: 'bad' }] },

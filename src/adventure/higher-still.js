@@ -32,7 +32,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Climb with your climbing gear', test: { as: ['climb'], stat: 'Str', dd: 6, skill: ['athletics'] },
         crit: { text: 'You dodge a falling wardrobe without breaking step. In the cloud at the top sits the builders’ pay chest, abandoned, with their wages still in it.', effects: [{ gold: 40 }] },
-        critFail: { text: 'A mile up, you clip your rope to the scaffolding, and then to yourself, and then to a passing sideboard.' },
+        critFail: { text: 'A mile up, you clip your safety line to the scaffolding, and then to yourself, and then to a passing sideboard.' },
         pass: 'clouds', fail: 'climb_fall', if: { item: 'climbing' } },
       { text: 'Haul yourself up on the builders’ hoist', test: { as: ['climb'], stat: 'Str', dd: 10, skill: ['athletics', 'bruteforce'], mods: [{ if: { item: 'rope' }, dd: 6 }] },
         crit: { text: 'You dodge a falling wardrobe without breaking step. In the cloud at the top sits the builders’ pay chest, abandoned, with their wages still in it.', effects: [{ gold: 40 }] },
@@ -122,7 +122,7 @@ export const SECTIONS = {
     text: (c) => [
       'On the mantelpiece, Lord Longshanks stands up in his birdcage, appalled to see you.',
       pastFlag(c, 'tall-order', 'sold_hat') ? '“YOU,” he says. “The hat thief. Of all the people.” He thinks about it. “Get me out, and I’ll drop the charges.”' : '“Get me out,” he hisses. “They feed me crumbs. They call me Tiny. TINY.”',
-      'The birdcage has a little brass padlock on the door. The golden harp, on its cushion, has stopped playing, and is watching you.',
+      c.flags.harp ? 'The birdcage has a little brass padlock on the door. Beside it, the velvet cushion where the harp sat is empty.' : 'The birdcage has a little brass padlock on the door. The golden harp, on its cushion, has stopped playing, and is watching you.',
     ],
     choices: [
       { text: 'Pick the birdcage lock', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },

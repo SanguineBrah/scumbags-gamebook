@@ -137,7 +137,7 @@ export const SECTIONS = {
       { text: 'Lasso it from the barrier and bring it down', test: { as: ['lasso'], stat: 'Str', dd: 10, skill: ['athletics'] },
         crit: { text: 'You lasso it first throw, and the crowd, who have never seen anything like it, give you a standing ovation, and some of their dinner.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You lasso it first throw. You forgot to let go of the other end.' },
-        pass: 'roped', fail: 'trampled', if: { anyItem: ['rope', 'chain'] } },
+        pass: 'roped', fail: 'trampled', if: { item: 'rope' } },
       { text: 'Cast Trip as it charges past', cast: 'trip', pass: 'roped_trip', fail: 'trampled' },
       { text: 'Cast Pacify on it, and lead it off the lists', cast: 'pacify', pass: 'pacified', fail: 'lists', critFail: 'galvanised_horse' },
       { text: 'Cast Galvanise on yourself, then joust', cast: 'galvanise', pass: 'joust_galv', fail: 'joust', critFail: 'pacified_self', show: { notFlag: 'galvanised' } },

@@ -319,3 +319,14 @@ test('a pacified or stunned monster takes no parting swing when you run', () => 
     assert.equal(g.c.hp, hp); assert.equal(g.fight.fled, true);
   }
 });
+
+test('a relentless monster you ran from while it was down is back up when you return', () => {
+  const li = buildAdventure('legging-it');
+  const g = new Game(li, 1); g.begin(make(1)); g.goto('leader_fight');
+  const m = g.fight.monsters[0]; m.hp = 0; m.dormant = 2; m.prone = true;
+  g.fight.distance = 0; for (const x of g.fight.monsters) x.stunned = 3;
+  g.fightAct(g.fightActions().find((a) => a.id === 'flee'));
+  g.goto('leader_fight');
+  assert.equal(g.fight.monsters.length, 1);
+  assert.equal(g.fight.monsters[0].hp, Math.ceil(g.fight.monsters[0].maxHp / 2));
+});

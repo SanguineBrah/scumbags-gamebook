@@ -16,7 +16,8 @@ The rules are the rulebook's, with these changes for a hero who adventures alone
 - **Distance** is tracked in bands (engaged, short, medium…). Moving one band and acting in the
   same turn is allowed, so a ranged scumbag can fall back and shoot.
 - **Relentless** monsters (animated legs) get back up two rounds after being dropped unless the
-  killing blow was fire or a critical hit; attacking them while they're down pulps them.
+  killing blow was fire or a critical hit; attacking them while they're down pulps them. Run while
+  one is down, and it is back on its feet, at half HP, when you return.
 - **Clotting salve** stops you bleeding out and puts you back on 1 HP, since nobody else is
   there to revive you.
 - **Ten minutes' rest** after each fight restores AP.

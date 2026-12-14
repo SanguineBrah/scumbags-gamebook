@@ -170,7 +170,7 @@ export const SECTIONS = {
   punt: {
     text: (c) => [`The punt leaks. ${c.flags.propped ? 'Thunder refuses to get in, so you send him round by the bank with Sir Gristle tied on top, and hope he knows the way. He does: he has been to the farm before.' : 'Thunder refuses to get in, so Sir Gristle rides round by the bank, “guarding the rear”, and promises to meet you at the farm.'} Halfway across, the water around you starts to bubble, and a dozen swollen toads surface, glowing faintly and ticking.`],
     choices: [
-      { text: 'Bail with your bucket and pole on through', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
+      { text: 'Bail with your bucket, and pole on through', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
         crit: { text: 'You bail out the water, three toads, a pike and a purse that somebody dropped overboard last summer.', effects: [{ gold: 10 }] },
         critFail: { text: 'You bail like a hero, and only notice after a while that you are bailing water in at the front.' },
         pass: 'farm_yard', fail: 'toads', if: { item: 'bucket' } },

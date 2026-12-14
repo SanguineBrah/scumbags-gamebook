@@ -164,7 +164,7 @@
   .banner { text-align: center; font-family: var(--display); font-size: 2rem; margin: 1.4rem 0 .4rem; }
   .banner.dead { color: var(--blood); }
 </style>
-<meta name="build" content="a5a0cef9564c">
+<meta name="build" content="71af62940d31">
 </head>
 <body>
 <div id="app"></div>
@@ -1628,6 +1628,7 @@ const META = {
 const pikeman = { name: 'Pikeman', lvl: 2, range: 'medium', feats: ['noEngaged'], note: '20ft pike; can’t attack anyone he’s engaged with' };
 const STILTS = { item: 'stilts' };
 const hasStilts = (c) => c.mundane.some((i) => i.id === 'stilts');
+const hasHat = (c) => c.significant.some((i) => i.id === 'hat');
 
 const SECTIONS = {
   start: {
@@ -2014,7 +2015,7 @@ const SECTIONS = {
   },
   vault: {
     text: (c) => c.flags.nedGone
-      ? ['The vault is quiet. The mannequin stands bareheaded.']
+      ? [hasHat(c) ? 'The vault is quiet. The mannequin stands bareheaded.' : 'The vault is quiet. The Lofty Hat sits on its mannequin, glittering, and nobody is guarding it now.']
       : ['The Lofty Hat sits on its mannequin, glittering. Beside it stands Big Ned: the tallest man in the world, nine foot four in his socks, told to stand very still and look like furniture. He is doing very well. Only his eyes move, and they are moving towards you.'],
     choices: [
       { text: 'Take the hat while he pretends to be a wardrobe', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
@@ -2029,10 +2030,10 @@ const SECTIONS = {
         crit: { text: 'Big Ned has never been asked. He sits down on the floor to think about it, which is the first time he has sat down in eleven years, and he cries for some time.' },
         critFail: { text: 'You ask whether he’s happy here. He says he is very happy, and that he’ll be happier still when he’s pulled your arms off, because then he gets a bonus.' },
         pass: 'ned_home', fail: 'ned_fight', show: { notFlag: 'nedGone' } },
-      { text: 'Manacle him to the mannequin while he’s being furniture', to: 'ned_chained', if: { anyItem: ['manacles', 'chain'] }, show: { notFlag: 'nedGone' } },
+      { text: 'Fasten him to the mannequin while he’s being furniture', to: 'ned_chained', if: { anyItem: ['manacles', 'chain'] }, show: { notFlag: 'nedGone' } },
       { text: 'Cast Trip, and fell him like a tree', cast: 'trip', pass: 'ned_felled', fail: 'ned_fight', show: { notFlag: 'nedGone' } },
       { text: 'Fight him', to: 'ned_fight', show: { notFlag: 'nedGone' } },
-      { text: 'Take the hat', to: 'hat', show: { flag: 'nedGone' } },
+      { text: 'Take the hat', to: 'hat', show: { flag: 'nedGone', notItem: 'hat' } },
     ],
   },
   ned_chained: {
@@ -2791,14 +2792,14 @@ const SECTIONS = {
     choices: [{ text: 'Get up', to: 'kitchen' }],
   },
   larder: {
-    text: ['The larder smells of cheese and old stone. Cheeses the size of millstones, a ham like a fallen tree, and on the floor, a mousetrap the size of a cart, baited with a lump of cheese you could live in.'],
+    text: (c) => [`The larder smells of cheese and old stone. Cheeses the size of millstones, a ham like a fallen tree, and on the floor, a mousetrap the size of a cart, ${c.flags.trap ? 'with no cheese on it any more' : 'baited with a lump of cheese you could live in'}.`],
     choices: [
       { text: 'Eat some ham', to: 'ham', show: { notFlag: 'ham' } },
       { text: 'Take the cheese off the mousetrap', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], why: 'disarming traps' },
         crit: { text: 'You take the cheese, and the ring, and leave a note on the trigger plate saying BETTER LUCK NEXT TIME. The mice will find it funny.' },
         critFail: { text: 'You reach for the cheese, and a mouse the size of a pony reaches for it at the same time, from the other side. You look at each other.', effects: [{ add: ['noise', 1], msg: 'That was loud. Outside, the humming falters.', kind: 'bad' }] },
         pass: 'trap_cheese', fail: 'trap_snap', show: { notFlag: 'trap' } },
-      { text: 'Set the trap off from a safe distance with your pole, then take the cheese', to: 'trap_poked', if: { anyItem: ['pole', 'prybar'] }, show: { notFlag: 'trap' } },
+      { text: 'Set the trap off from a safe distance with your pole, then take the cheese', to: 'trap_poked', if: { item: 'pole' }, show: { notFlag: 'trap' } },
       { text: 'Jam the trap with an iron spike, then take the cheese', to: 'trap_cheese', if: { item: 'spikes' }, show: { notFlag: 'trap' } },
       { text: 'Back to the kitchen', to: 'kitchen' },
     ],
@@ -4108,7 +4109,7 @@ const SECTIONS = {
   punt: {
     text: (c) => [`The punt leaks. ${c.flags.propped ? 'Thunder refuses to get in, so you send him round by the bank with Sir Gristle tied on top, and hope he knows the way. He does: he has been to the farm before.' : 'Thunder refuses to get in, so Sir Gristle rides round by the bank, “guarding the rear”, and promises to meet you at the farm.'} Halfway across, the water around you starts to bubble, and a dozen swollen toads surface, glowing faintly and ticking.`],
     choices: [
-      { text: 'Bail with your bucket and pole on through', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
+      { text: 'Bail with your bucket, and pole on through', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
         crit: { text: 'You bail out the water, three toads, a pike and a purse that somebody dropped overboard last summer.', effects: [{ gold: 10 }] },
         critFail: { text: 'You bail like a hero, and only notice after a while that you are bailing water in at the front.' },
         pass: 'farm_yard', fail: 'toads', if: { item: 'bucket' } },
@@ -5808,7 +5809,11 @@ const SECTIONS = {
       { text: 'Stretch your rope across their path at ankle height', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
         crit: { text: 'The rope sings like a harp string. The legs go down, and so does another pair that was following them to see what all the fuss was about.', effects: [{ add: ['boots', 1], msg: 'One more pair for Mr Welt.' }] },
         critFail: { text: 'You stretch the rope tight, and loop the other end round your own waist so it can’t slip. This turns out to be the important mistake.' },
-        pass: 'leader_tripped', fail: 'rope_burn', if: { anyItem: ['rope', 'chain'] } },
+        pass: 'leader_tripped', fail: 'rope_burn', if: { item: 'rope' } },
+      { text: 'Stretch your chain across their path at ankle height', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
+        crit: { text: 'The chain goes taut with a clang like a church bell. The legs go down, and so does another pair that was following them to see what all the fuss was about.', effects: [{ add: ['boots', 1], msg: 'One more pair for Mr Welt.' }] },
+        critFail: { text: 'You stretch the chain tight, and loop the other end round your own waist so it can’t slip. This turns out to be the important mistake.' },
+        pass: 'leader_tripped', fail: 'chain_clang', if: { item: 'chain' }, show: { notItem: 'rope' } },
       { text: 'Stick your pole out as they pass', test: { stat: 'Dex', dd: 8, skill: ['athletics'], profs: ['Hunter'], why: 'timing is your trade' },
         crit: { text: 'You time it perfectly. It makes a noise like a cricket bat, and somewhere in the crowd a man shouts “Shot!”' },
         critFail: { text: 'You stick the pole out with great confidence, and the vicar, standing behind you, walks into the other end.', effects: [{ gold: -5, msg: 'The vicar wants something for the collection plate.', kind: 'bad' }] },
@@ -5832,6 +5837,11 @@ const SECTIONS = {
       { text: 'Cast Waterwalk on yourself and cut them off across the millpond', cast: 'waterwalk', pass: 'pond_walk', fail: 'chase_miss', critFail: 'pond_sink' },
       { text: 'Back to the fair', to: 'fair' },
     ],
+  },
+  chain_clang: {
+    on: [{ flag: 'chased' }, { damage: 'd4', from: 'Your chain' }],
+    text: ['The legs hit the chain at fourteen miles an hour. So, briefly, do you. They hurdle it on the next lap.'],
+    choices: [{ text: 'Try something else', to: 'chase' }],
   },
   rope_burn: {
     on: [{ flag: 'chased' }, { damage: 'd4', from: 'Your rope' }],
@@ -6405,7 +6415,9 @@ const SECTIONS = {
     text: (c) => [
       c.flags.falseStart ? 'Your whistle shrieks a second early. The Duchess, nervous as a kitten, bolts at the sound and is three lengths clear before the starter has blown his. Nobody catches her after that.' : c.flags.caltropsStart ? `The field goes off over your caltrops. The horses behind the Duchess bunch and stumble. ${c.flags.duchessCalm ? 'The Duchess, calm as a cow, doesn’t even look round.' : 'The Duchess hears the crunching behind her and bolts, which, for once, is in the right direction.'}` : c.flags.duchessNobbled ? 'The whistle goes. The field thunders off. The Duchess has had a very bad afternoon, and runs most of the race sideways.' : 'The whistle goes. The field thunders off.',
       c.flags.nevilleSick ? 'Neville sneezes at the start, sneezes at the first bend and sneezes all the way down the back straight, and finishes last, damp and miserable.' : c.flags.nevilleGreased ? 'Neville’s first stride lands on the grease. His legs go one way and his horse’s head goes the other, and he spends the race sliding gently down the course on his back, waving.' : c.flags.nevilleNobbled ? 'Neville takes one stride and falls flat on his face, to a roar of laughter from the stands. He gets up, and finishes, last, to a smaller roar.' : 'Neville runs well, for a reverse centaur, and comes in a respectable third, waving.',
-      c.flags.falseStart ? 'The Duchess wins it, by a distance, at evens. The stewards discuss the start for a long time, and decide the result stands. The crowd cheers,' : 'The Duchess wins it, by a nose, at evens. The crowd cheers, and goes to collect very small winnings.',
+      c.flags.falseStart ? 'The Duchess wins it, by a distance, at evens. The stewards discuss the start for a long time, and decide the result stands. The crowd cheers, and goes to collect very small winnings.'
+        : c.flags.duchessNobbled ? 'The Duchess wins it anyway, by a nose, at evens. Everything else in the race had a worse afternoon than she did. The crowd cheers, and goes to collect very small winnings.'
+          : 'The Duchess wins it, by a nose, at evens. The crowd cheers, and goes to collect very small winnings.',
     ],
     choices: [{ text: 'Go round the back of the grandstand', to: 'collect' }],
   },
@@ -6643,7 +6655,7 @@ const SECTIONS = {
     on: [{ flag: 'biscuit' }],
     text: ['You have Sir Biscuit. He weighs almost nothing, smells of sausages and has decided, for now, to allow it.'],
     choices: [
-      { text: 'Hold him on the way with your rope as a lead, so he can’t blink off', to: 'show', if: { anyItem: ['rope', 'chain'] }, effects: [{ flag: 'leashed' }] },
+      { text: 'Put him on a lead for the walk, so he can’t blink off', to: 'show', if: { anyItem: ['rope', 'chain'] }, effects: [{ flag: 'leashed' }] },
       { text: 'Carry him back to the show', test: { stat: 'Dex', dd: 6, skill: ['athletics'] },
         crit: { text: 'You carry him back so gently that he falls asleep in your arms, and snores, and stops blinking altogether.' },
         critFail: { text: 'You carry him back across the square, and pass a cat. That’s all it takes.', effects: [{ add: ['time', 1], msg: 'That takes up an hour you didn’t have.', kind: 'bad' }] },
@@ -7129,7 +7141,7 @@ const SECTIONS = {
       { text: 'Lasso it from the barrier and bring it down', test: { as: ['lasso'], stat: 'Str', dd: 10, skill: ['athletics'] },
         crit: { text: 'You lasso it first throw, and the crowd, who have never seen anything like it, give you a standing ovation, and some of their dinner.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You lasso it first throw. You forgot to let go of the other end.' },
-        pass: 'roped', fail: 'trampled', if: { anyItem: ['rope', 'chain'] } },
+        pass: 'roped', fail: 'trampled', if: { item: 'rope' } },
       { text: 'Cast Trip as it charges past', cast: 'trip', pass: 'roped_trip', fail: 'trampled' },
       { text: 'Cast Pacify on it, and lead it off the lists', cast: 'pacify', pass: 'pacified', fail: 'lists', critFail: 'galvanised_horse' },
       { text: 'Cast Galvanise on yourself, then joust', cast: 'galvanise', pass: 'joust_galv', fail: 'joust', critFail: 'pacified_self', show: { notFlag: 'galvanised' } },
@@ -7508,7 +7520,7 @@ const SECTIONS = {
       { text: 'Walk through the flies', to: 'flies_fight', show: { notFlag: 'fliesGone' } },
       { text: 'Smoke them out', to: 'flies_smoked', if: { fire: true }, show: { notFlag: 'fliesGone' } },
       { text: 'Blow them away with your bellows', to: 'flies_smoked', if: { item: 'bellows' }, show: { notFlag: 'fliesGone' } },
-      { text: 'Go round the long way', to: 'clearing', effects: [{ flag: 'longWay' }], show: { notFlag: 'fliesGone' } },
+      { text: 'Go round the long way', to: 'long_way', show: { notFlag: 'fliesGone' } },
       { text: 'Into the trees', to: 'clearing', show: { flag: 'fliesGone' } },
       { text: 'Give up and go back to the Guild', to: 'festival' },
     ],
@@ -7527,10 +7539,13 @@ const SECTIONS = {
     text: ['You flail until the cloud gives up and drifts off to find a bin. You will be picking fruit flies out of your ears for a week.'],
     choices: [{ text: 'Into the trees', to: 'clearing' }],
   },
+  long_way: {
+    text: ['Going the long way round takes an hour, and you arrive at the clearing scratched and late.'],
+    choices: [{ text: 'Into the clearing', to: 'clearing' }],
+  },
   clearing: {
     text: (c) => [
-      c.flags.longWay ? 'Going the long way round takes an hour, and you arrive scratched and late.' : '',
-      'In a clearing among the apple trees stands the golem: nine feet tall, man-shaped, made of bananas, still in the bunches. It is beginning to go brown at the edges. Around it, at a respectful distance, stand a dozen villagers with spoons. Every so often one of them darts in and peels a bit. The golem flinches.',
+      `In a clearing among the apple trees stands the golem: nine feet tall, man-shaped, made of bananas, still in the bunches. ${c.flags.rotten ? 'It has gone brown all over, and smells like August.' : 'It is beginning to go brown at the edges.'} ${c.flags.villagersGone ? 'The villagers have gone, and taken their spoons with them.' : 'Around it, at a respectful distance, stand a dozen villagers with spoons. Every so often one of them darts in and peels a bit. The golem flinches.'}`,
       c.flags.golemTrusts ? 'The golem watches you, and waits.' : 'It sees you, and backs into a tree.',
     ].filter(Boolean),
     choices: [
@@ -7551,7 +7566,7 @@ const SECTIONS = {
       { text: 'Rope it and drag it back to the Guild', test: { as: ['lasso'], stat: 'Str', dd: 10, skill: ['athletics'] },
         crit: { text: 'You rope it first time and drag it down the hill at a gallop. The Guild Master, at the bottom, has to jump out of the way. He pays you a bonus on the spot.', effects: [{ gold: 20 }] },
         critFail: { text: 'You throw the rope round the golem and pull. It comes apart in your hands, a bunch at a time, and reassembles behind you, cross.' },
-        pass: 'dragged', fail: 'golem_fight', if: { anyItem: ['rope', 'chain'] } },
+        pass: 'dragged', fail: 'golem_fight', if: { item: 'rope' } },
     ],
   },
   villagers_gone: {
@@ -7996,14 +8011,18 @@ const SECTIONS = {
       { text: 'Cut the bell down and lower it on your rope', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
         crit: { text: 'You lower the bell so gently that it doesn’t even ring, and in the belfry you find the verger’s collection box, which he hid up there when the baby came.', effects: [{ gold: 25 }] },
         critFail: { text: 'You cut the bell down, and remember, as it drops, that you tied the rope to your belt for safety.' },
-        pass: 'bell', fail: 'bell_fall', if: { anyItem: ['rope', 'chain'] } },
+        pass: 'bell', fail: 'bell_fall', if: { item: 'rope' } },
+      { text: 'Cut the bell down and lower it on your chain', test: { stat: 'Str', dd: 6, skill: ['athletics'] },
+        crit: { text: 'You lower the bell so gently that it doesn’t even ring, and in the belfry you find the verger’s collection box, which he hid up there when the baby came.', effects: [{ gold: 25 }] },
+        critFail: { text: 'You cut the bell down, and remember, as it drops, that you fastened the chain to your belt for safety.' },
+        pass: 'bell', fail: 'bell_fall', if: { item: 'chain' }, show: { notItem: 'rope' } },
       { text: 'Cut it down and let it drop', to: 'bell', effects: [{ damage: 'd4', from: 'The falling bell' }] },
       { text: 'Back down to the square', to: 'square' },
     ],
   },
   bell_fall: {
     on: [{ damage: 'd6', from: 'The bell' }],
-    text: ['The rope slips, and you and the bell go down together. The bell lands on the square with a BONG that the baby finds hilarious.'],
+    text: ['Your grip slips, and you and the bell go down together. The bell lands on the square with a BONG that the baby finds hilarious.'],
     choices: [{ text: 'Get up', to: 'bell' }],
   },
   bell: {
@@ -9529,10 +9548,10 @@ const SECTIONS = {
   },
   dam: {
     text: (c) => [
-      'From the top of the dam, you can see it: a great green bulk in the middle of the reservoir, and eleven long necks rising out of the water like reeds, each with a head on, each head with a different expression. Two are singing. Three are arguing. One is reading a book somebody dropped. The rest are asleep, or pretending to be.',
+      `From the top of the dam, you can see it: a great green bulk in the middle of the reservoir, and eleven long necks rising out of the ${c.flags.drained ? 'mud' : 'water like reeds'}, each with a head on${c.flags.quarrel ? '.' : ', each head with a different expression. Two are singing. Three are arguing. One is reading a book somebody dropped. The rest are asleep, or pretending to be.'}`,
       c.flags.drained ? 'The reservoir is half empty, and the hydra is stranded in the mud at the bottom, furious.' : '',
       c.flags.quarrel ? 'The heads are tangled in a furious knot, all eleven of them, and the body is going round in circles.' : '',
-      c.flags.lame ? (c.flags.drained ? 'It has three legs now, and keeps falling over in the mud.' : 'It has three legs now, and paddles round in lopsided circles.') : '',
+      c.flags.lame ? (c.flags.drained ? 'It has three legs now, and keeps falling over in the mud.' : c.flags.quarrel ? 'It has three legs now, which isn’t helping.' : 'It has three legs now, and paddles round in lopsided circles.') : '',
     ].filter(Boolean),
     choices: [
       { text: 'Go to the sluice house', to: 'sluice', show: { notFlag: 'drained' } },
@@ -9541,7 +9560,7 @@ const SECTIONS = {
         crit: { text: 'You start an argument so good that the heads are still at it a week later, and two of them have stopped speaking to the other nine.' },
         critFail: { text: 'You shout up to the heads that the one on the left thinks the others are stupid. All eleven heads agree that they are, and look at you.' },
         pass: 'quarrel', fail: 'heads_notice', show: { notFlag: 'quarrel' } },
-      { text: 'Talk to the head that’s reading', to: 'reader', show: { notFlag: 'readerTalked' } },
+      { text: 'Talk to the head that’s reading', to: 'reader', show: { none: [{ flag: 'readerTalked' }, { flag: 'quarrel' }] } },
       { text: 'Cast Pollute on the reservoir, and then set it alight', cast: 'pollute', pass: 'oil_lake', fail: 'heads_notice', critFail: 'holy_lake', if: { fire: true }, show: { notFlag: 'cauterised' } },
       { text: 'Cast Sever limb on one of its legs. Not its heads', cast: 'severlimb', pass: 'hydra_lamed', fail: 'heads_notice', critFail: 'hydra_legged', show: { none: [{ flag: 'lame' }, { flag: 'drained' }, { flag: 'quarrel' }] } },
       { text: 'Go down and fight it', to: 'hydra_fight', show: { none: [{ flag: 'drained' }, { flag: 'quarrel' }, { flag: 'lame' }] } },
@@ -9616,7 +9635,7 @@ const SECTIONS = {
     choices: [{ text: 'Back to the dam', to: 'dam' }],
   },
   boathouse: {
-    text: ['The boathouse holds a rowing boat, oars, and the town’s supply of lamp oil for the dam lights: six barrels of it.'],
+    text: (c) => [`The boathouse holds a rowing boat, oars, and the town’s supply of lamp oil for the dam lights: ${c.flags.barrel ? 'five barrels of it, and a gap where you took the sixth' : 'six barrels of it'}.`],
     choices: [
       { text: 'Load the boat with oil, row it out, and set it alight', to: 'fireship', if: { fire: true } },
       { text: 'Take a barrel of oil for later', to: 'barrel', show: { notFlag: 'barrel' } },
@@ -9979,7 +9998,7 @@ const SECTIONS = {
     choices: [
       { text: 'Climb with your climbing gear', test: { as: ['climb'], stat: 'Str', dd: 6, skill: ['athletics'] },
         crit: { text: 'You dodge a falling wardrobe without breaking step. In the cloud at the top sits the builders’ pay chest, abandoned, with their wages still in it.', effects: [{ gold: 40 }] },
-        critFail: { text: 'A mile up, you clip your rope to the scaffolding, and then to yourself, and then to a passing sideboard.' },
+        critFail: { text: 'A mile up, you clip your safety line to the scaffolding, and then to yourself, and then to a passing sideboard.' },
         pass: 'clouds', fail: 'climb_fall', if: { item: 'climbing' } },
       { text: 'Haul yourself up on the builders’ hoist', test: { as: ['climb'], stat: 'Str', dd: 10, skill: ['athletics', 'bruteforce'], mods: [{ if: { item: 'rope' }, dd: 6 }] },
         crit: { text: 'You dodge a falling wardrobe without breaking step. In the cloud at the top sits the builders’ pay chest, abandoned, with their wages still in it.', effects: [{ gold: 40 }] },
@@ -10069,7 +10088,7 @@ const SECTIONS = {
     text: (c) => [
       'On the mantelpiece, Lord Longshanks stands up in his birdcage, appalled to see you.',
       pastFlag(c, 'tall-order', 'sold_hat') ? '“YOU,” he says. “The hat thief. Of all the people.” He thinks about it. “Get me out, and I’ll drop the charges.”' : '“Get me out,” he hisses. “They feed me crumbs. They call me Tiny. TINY.”',
-      'The birdcage has a little brass padlock on the door. The golden harp, on its cushion, has stopped playing, and is watching you.',
+      c.flags.harp ? 'The birdcage has a little brass padlock on the door. Beside it, the velvet cushion where the harp sat is empty.' : 'The birdcage has a little brass padlock on the door. The golden harp, on its cushion, has stopped playing, and is watching you.',
     ],
     choices: [
       { text: 'Pick the birdcage lock', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
@@ -10405,7 +10424,7 @@ const SECTIONS = {
   },
   midnight: {
     text: (c) => [
-      'The Auditor-General opens his file. Death checks his clipboard. He has eleven more after you tonight, and a shipwreck. The Auditor-General charges by the hour.',
+      c.flags.taxDone ? 'The Auditor-General has closed your file, and waits, pen in hand, to see how Death gets on. Death checks his clipboard. He has eleven more after you tonight, and a shipwreck.' : 'The Auditor-General opens his file. Death checks his clipboard. He has eleven more after you tonight, and a shipwreck. The Auditor-General charges by the hour.',
       c.flags.party ? 'Behind them, the kobolds are bringing out the pies, and a fiddler is tuning up.' : '',
     ].filter(Boolean),
     choices: [
@@ -10785,8 +10804,8 @@ const SECTIONS = {
         critFail: { text: 'You offer him a partnership, and get as far as “you make the messes” before he bursts into tears.' },
         pass: 'partners', fail: 'partner_no', show: { flag: 'confronted', notFlag: 'partnerTried' } },
       { text: 'Tie him up for his clients', test: { stat: 'Dex', dd: 6, skill: ['skulduggery', 'bruteforce'] },
-        crit: { text: 'You tie him up so neatly that he compliments the knots, and asks whether you could teach him, for the next time it’s him doing it.' },
-        critFail: { text: 'You tie a beautiful knot, very quickly, round the leg of the table. Snoad watches you do it from the back door.' },
+        crit: { text: 'You truss him up so neatly that he compliments your work, and asks whether you could teach him, for the next time it’s him doing it.' },
+        critFail: { text: 'You truss up the leg of the table beautifully, very quickly. Snoad watches you do it from the back door.' },
         pass: 'bagged', fail: 'bolted', if: { anyItem: ['rope', 'chain', 'manacles'] }, show: { notFlag: 'partners' } },
       { text: 'Grab him for his clients', test: { stat: 'Str', dd: 10, skill: ['bruteforce', 'athletics'] },
         crit: { text: 'You grab him so firmly that he goes limp with relief, as if he had been waiting years for somebody to do it.' },
@@ -11755,6 +11774,7 @@ function startFight(g, def) {
     f.monsters = f.monsters.filter((m, i) => !wounds[i] || wounds[i].hp > 0);
     f.monsters.forEach((m) => { const w = wounds[m.slot]; if (w && w.hp < m.hp) { m.hp = w.hp; m.ap = Math.min(m.ap, w.ap); } });
   }
+  if (!f.monsters.length) { note(f, 'There is nothing left here to fight.'); f.over = true; f.won = true; finish(g, f); return f; }
   if (def.surprise) for (const m of f.monsters) m.unaware = true;
   note(f, def.intro || 'Fight!');
   if (wounds && f.monsters.some((m) => m.hp < m.maxHp)) note(f, 'Nothing has healed since you ran.');
@@ -12220,7 +12240,8 @@ function finish(g, f) {
   if (f.fled) {
     c.ap = maxAp(c);
     const w = (c.flags.wounds ||= {})[f.key] = [];
-    for (const m of f.monsters) if (m.slot !== undefined) w[m.slot] = { hp: alive(m) ? m.hp : 0, ap: m.ap };
+    // A relentless monster that was only knocked down is back on its feet (half HP) by the time you return.
+    for (const m of f.monsters) if (m.slot !== undefined) w[m.slot] = { hp: m.dormant > 0 ? Math.ceil(m.maxHp / 2) : alive(m) ? m.hp : 0, ap: m.ap };
   }
 }
 

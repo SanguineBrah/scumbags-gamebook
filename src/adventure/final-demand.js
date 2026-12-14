@@ -167,7 +167,7 @@ export const SECTIONS = {
   },
   midnight: {
     text: (c) => [
-      'The Auditor-General opens his file. Death checks his clipboard. He has eleven more after you tonight, and a shipwreck. The Auditor-General charges by the hour.',
+      c.flags.taxDone ? 'The Auditor-General has closed your file, and waits, pen in hand, to see how Death gets on. Death checks his clipboard. He has eleven more after you tonight, and a shipwreck.' : 'The Auditor-General opens his file. Death checks his clipboard. He has eleven more after you tonight, and a shipwreck. The Auditor-General charges by the hour.',
       c.flags.party ? 'Behind them, the kobolds are bringing out the pies, and a fiddler is tuning up.' : '',
     ].filter(Boolean),
     choices: [

@@ -38,7 +38,7 @@ export const SECTIONS = {
       { text: 'Walk through the flies', to: 'flies_fight', show: { notFlag: 'fliesGone' } },
       { text: 'Smoke them out', to: 'flies_smoked', if: { fire: true }, show: { notFlag: 'fliesGone' } },
       { text: 'Blow them away with your bellows', to: 'flies_smoked', if: { item: 'bellows' }, show: { notFlag: 'fliesGone' } },
-      { text: 'Go round the long way', to: 'clearing', effects: [{ flag: 'longWay' }], show: { notFlag: 'fliesGone' } },
+      { text: 'Go round the long way', to: 'long_way', show: { notFlag: 'fliesGone' } },
       { text: 'Into the trees', to: 'clearing', show: { flag: 'fliesGone' } },
       { text: 'Give up and go back to the Guild', to: 'festival' },
     ],
@@ -57,10 +57,13 @@ export const SECTIONS = {
     text: ['You flail until the cloud gives up and drifts off to find a bin. You will be picking fruit flies out of your ears for a week.'],
     choices: [{ text: 'Into the trees', to: 'clearing' }],
   },
+  long_way: {
+    text: ['Going the long way round takes an hour, and you arrive at the clearing scratched and late.'],
+    choices: [{ text: 'Into the clearing', to: 'clearing' }],
+  },
   clearing: {
     text: (c) => [
-      c.flags.longWay ? 'Going the long way round takes an hour, and you arrive scratched and late.' : '',
-      'In a clearing among the apple trees stands the golem: nine feet tall, man-shaped, made of bananas, still in the bunches. It is beginning to go brown at the edges. Around it, at a respectful distance, stand a dozen villagers with spoons. Every so often one of them darts in and peels a bit. The golem flinches.',
+      `In a clearing among the apple trees stands the golem: nine feet tall, man-shaped, made of bananas, still in the bunches. ${c.flags.rotten ? 'It has gone brown all over, and smells like August.' : 'It is beginning to go brown at the edges.'} ${c.flags.villagersGone ? 'The villagers have gone, and taken their spoons with them.' : 'Around it, at a respectful distance, stand a dozen villagers with spoons. Every so often one of them darts in and peels a bit. The golem flinches.'}`,
       c.flags.golemTrusts ? 'The golem watches you, and waits.' : 'It sees you, and backs into a tree.',
     ].filter(Boolean),
     choices: [
@@ -81,7 +84,7 @@ export const SECTIONS = {
       { text: 'Rope it and drag it back to the Guild', test: { as: ['lasso'], stat: 'Str', dd: 10, skill: ['athletics'] },
         crit: { text: 'You rope it first time and drag it down the hill at a gallop. The Guild Master, at the bottom, has to jump out of the way. He pays you a bonus on the spot.', effects: [{ gold: 20 }] },
         critFail: { text: 'You throw the rope round the golem and pull. It comes apart in your hands, a bunch at a time, and reassembles behind you, cross.' },
-        pass: 'dragged', fail: 'golem_fight', if: { anyItem: ['rope', 'chain'] } },
+        pass: 'dragged', fail: 'golem_fight', if: { item: 'rope' } },
     ],
   },
   villagers_gone: {

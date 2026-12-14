@@ -42,10 +42,10 @@ export const SECTIONS = {
   },
   dam: {
     text: (c) => [
-      'From the top of the dam, you can see it: a great green bulk in the middle of the reservoir, and eleven long necks rising out of the water like reeds, each with a head on, each head with a different expression. Two are singing. Three are arguing. One is reading a book somebody dropped. The rest are asleep, or pretending to be.',
+      `From the top of the dam, you can see it: a great green bulk in the middle of the reservoir, and eleven long necks rising out of the ${c.flags.drained ? 'mud' : 'water like reeds'}, each with a head on${c.flags.quarrel ? '.' : ', each head with a different expression. Two are singing. Three are arguing. One is reading a book somebody dropped. The rest are asleep, or pretending to be.'}`,
       c.flags.drained ? 'The reservoir is half empty, and the hydra is stranded in the mud at the bottom, furious.' : '',
       c.flags.quarrel ? 'The heads are tangled in a furious knot, all eleven of them, and the body is going round in circles.' : '',
-      c.flags.lame ? (c.flags.drained ? 'It has three legs now, and keeps falling over in the mud.' : 'It has three legs now, and paddles round in lopsided circles.') : '',
+      c.flags.lame ? (c.flags.drained ? 'It has three legs now, and keeps falling over in the mud.' : c.flags.quarrel ? 'It has three legs now, which isn’t helping.' : 'It has three legs now, and paddles round in lopsided circles.') : '',
     ].filter(Boolean),
     choices: [
       { text: 'Go to the sluice house', to: 'sluice', show: { notFlag: 'drained' } },
@@ -54,7 +54,7 @@ export const SECTIONS = {
         crit: { text: 'You start an argument so good that the heads are still at it a week later, and two of them have stopped speaking to the other nine.' },
         critFail: { text: 'You shout up to the heads that the one on the left thinks the others are stupid. All eleven heads agree that they are, and look at you.' },
         pass: 'quarrel', fail: 'heads_notice', show: { notFlag: 'quarrel' } },
-      { text: 'Talk to the head that’s reading', to: 'reader', show: { notFlag: 'readerTalked' } },
+      { text: 'Talk to the head that’s reading', to: 'reader', show: { none: [{ flag: 'readerTalked' }, { flag: 'quarrel' }] } },
       { text: 'Cast Pollute on the reservoir, and then set it alight', cast: 'pollute', pass: 'oil_lake', fail: 'heads_notice', critFail: 'holy_lake', if: { fire: true }, show: { notFlag: 'cauterised' } },
       { text: 'Cast Sever limb on one of its legs. Not its heads', cast: 'severlimb', pass: 'hydra_lamed', fail: 'heads_notice', critFail: 'hydra_legged', show: { none: [{ flag: 'lame' }, { flag: 'drained' }, { flag: 'quarrel' }] } },
       { text: 'Go down and fight it', to: 'hydra_fight', show: { none: [{ flag: 'drained' }, { flag: 'quarrel' }, { flag: 'lame' }] } },
@@ -129,7 +129,7 @@ export const SECTIONS = {
     choices: [{ text: 'Back to the dam', to: 'dam' }],
   },
   boathouse: {
-    text: ['The boathouse holds a rowing boat, oars, and the town’s supply of lamp oil for the dam lights: six barrels of it.'],
+    text: (c) => [`The boathouse holds a rowing boat, oars, and the town’s supply of lamp oil for the dam lights: ${c.flags.barrel ? 'five barrels of it, and a gap where you took the sixth' : 'six barrels of it'}.`],
     choices: [
       { text: 'Load the boat with oil, row it out, and set it alight', to: 'fireship', if: { fire: true } },
       { text: 'Take a barrel of oil for later', to: 'barrel', show: { notFlag: 'barrel' } },

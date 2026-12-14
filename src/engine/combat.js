@@ -47,6 +47,7 @@ export function startFight(g, def) {
     f.monsters = f.monsters.filter((m, i) => !wounds[i] || wounds[i].hp > 0);
     f.monsters.forEach((m) => { const w = wounds[m.slot]; if (w && w.hp < m.hp) { m.hp = w.hp; m.ap = Math.min(m.ap, w.ap); } });
   }
+  if (!f.monsters.length) { note(f, 'There is nothing left here to fight.'); f.over = true; f.won = true; finish(g, f); return f; }
   if (def.surprise) for (const m of f.monsters) m.unaware = true;
   note(f, def.intro || 'Fight!');
   if (wounds && f.monsters.some((m) => m.hp < m.maxHp)) note(f, 'Nothing has healed since you ran.');
@@ -512,7 +513,8 @@ function finish(g, f) {
   if (f.fled) {
     c.ap = maxAp(c);
     const w = (c.flags.wounds ||= {})[f.key] = [];
-    for (const m of f.monsters) if (m.slot !== undefined) w[m.slot] = { hp: alive(m) ? m.hp : 0, ap: m.ap };
+    // A relentless monster that was only knocked down is back on its feet (half HP) by the time you return.
+    for (const m of f.monsters) if (m.slot !== undefined) w[m.slot] = { hp: m.dormant > 0 ? Math.ceil(m.maxHp / 2) : alive(m) ? m.hp : 0, ap: m.ap };
   }
 }
 

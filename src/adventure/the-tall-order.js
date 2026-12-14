@@ -9,6 +9,7 @@ export const META = {
 const pikeman = { name: 'Pikeman', lvl: 2, range: 'medium', feats: ['noEngaged'], note: '20ft pike; can’t attack anyone he’s engaged with' };
 const STILTS = { item: 'stilts' };
 const hasStilts = (c) => c.mundane.some((i) => i.id === 'stilts');
+const hasHat = (c) => c.significant.some((i) => i.id === 'hat');
 
 export const SECTIONS = {
   start: {
@@ -395,7 +396,7 @@ export const SECTIONS = {
   },
   vault: {
     text: (c) => c.flags.nedGone
-      ? ['The vault is quiet. The mannequin stands bareheaded.']
+      ? [hasHat(c) ? 'The vault is quiet. The mannequin stands bareheaded.' : 'The vault is quiet. The Lofty Hat sits on its mannequin, glittering, and nobody is guarding it now.']
       : ['The Lofty Hat sits on its mannequin, glittering. Beside it stands Big Ned: the tallest man in the world, nine foot four in his socks, told to stand very still and look like furniture. He is doing very well. Only his eyes move, and they are moving towards you.'],
     choices: [
       { text: 'Take the hat while he pretends to be a wardrobe', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
@@ -410,10 +411,10 @@ export const SECTIONS = {
         crit: { text: 'Big Ned has never been asked. He sits down on the floor to think about it, which is the first time he has sat down in eleven years, and he cries for some time.' },
         critFail: { text: 'You ask whether he’s happy here. He says he is very happy, and that he’ll be happier still when he’s pulled your arms off, because then he gets a bonus.' },
         pass: 'ned_home', fail: 'ned_fight', show: { notFlag: 'nedGone' } },
-      { text: 'Manacle him to the mannequin while he’s being furniture', to: 'ned_chained', if: { anyItem: ['manacles', 'chain'] }, show: { notFlag: 'nedGone' } },
+      { text: 'Fasten him to the mannequin while he’s being furniture', to: 'ned_chained', if: { anyItem: ['manacles', 'chain'] }, show: { notFlag: 'nedGone' } },
       { text: 'Cast Trip, and fell him like a tree', cast: 'trip', pass: 'ned_felled', fail: 'ned_fight', show: { notFlag: 'nedGone' } },
       { text: 'Fight him', to: 'ned_fight', show: { notFlag: 'nedGone' } },
-      { text: 'Take the hat', to: 'hat', show: { flag: 'nedGone' } },
+      { text: 'Take the hat', to: 'hat', show: { flag: 'nedGone', notItem: 'hat' } },
     ],
   },
   ned_chained: {

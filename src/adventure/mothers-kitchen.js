@@ -154,14 +154,14 @@ export const SECTIONS = {
     choices: [{ text: 'Get up', to: 'kitchen' }],
   },
   larder: {
-    text: ['The larder smells of cheese and old stone. Cheeses the size of millstones, a ham like a fallen tree, and on the floor, a mousetrap the size of a cart, baited with a lump of cheese you could live in.'],
+    text: (c) => [`The larder smells of cheese and old stone. Cheeses the size of millstones, a ham like a fallen tree, and on the floor, a mousetrap the size of a cart, ${c.flags.trap ? 'with no cheese on it any more' : 'baited with a lump of cheese you could live in'}.`],
     choices: [
       { text: 'Eat some ham', to: 'ham', show: { notFlag: 'ham' } },
       { text: 'Take the cheese off the mousetrap', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], why: 'disarming traps' },
         crit: { text: 'You take the cheese, and the ring, and leave a note on the trigger plate saying BETTER LUCK NEXT TIME. The mice will find it funny.' },
         critFail: { text: 'You reach for the cheese, and a mouse the size of a pony reaches for it at the same time, from the other side. You look at each other.', effects: [{ add: ['noise', 1], msg: 'That was loud. Outside, the humming falters.', kind: 'bad' }] },
         pass: 'trap_cheese', fail: 'trap_snap', show: { notFlag: 'trap' } },
-      { text: 'Set the trap off from a safe distance with your pole, then take the cheese', to: 'trap_poked', if: { anyItem: ['pole', 'prybar'] }, show: { notFlag: 'trap' } },
+      { text: 'Set the trap off from a safe distance with your pole, then take the cheese', to: 'trap_poked', if: { item: 'pole' }, show: { notFlag: 'trap' } },
       { text: 'Jam the trap with an iron spike, then take the cheese', to: 'trap_cheese', if: { item: 'spikes' }, show: { notFlag: 'trap' } },
       { text: 'Back to the kitchen', to: 'kitchen' },
     ],

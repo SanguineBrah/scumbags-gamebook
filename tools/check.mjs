@@ -10,6 +10,11 @@ const ITEMS = new Set([...Object.keys(MUNDANE), ...Object.keys(SIGNIFICANT)]);
 const PROFS = new Set(PROFESSIONS.map((p) => p.name));
 const FEATURES = new Set([...PROFESSIONS, ...QUALITIES].map((x) => x.key));
 const SKILLS = new Set([...Object.keys(SKILL_NAMES), 'lying']);
+// Items a choice may only call "your …" if it requires exactly that item.
+const YOUR_ITEM = Object.entries({ rope: 'rope', chain: 'chain', pole: 'pole', prybar: 'pry ?bar', shovel: 'shovel', glue: 'glue', mirror: '(hand )?mirror',
+  quill: 'quill', bucket: 'bucket', spikes: '(iron )?spikes?', manacles: 'manacles', whistle: '(watchman’s )?whistle', salts: 'smelling salts', tent: 'tent',
+  padlock: 'padlock', rat: 'rat', holywater: '(own )?holy water', loupe: '(jeweller’s )?loupe', bellows: 'bellows', healerskit: 'healer’s kit', climbing: 'climbing gear' })
+  .map(([id, w]) => [id, new RegExp(`\\byour ${w}\\b`, 'i')]);
 const combatSrc = readFileSync(new URL('../src/engine/combat.js', import.meta.url), 'utf8');
 const FEATS = new Set([...combatSrc.matchAll(/has\(\w+, '(\w+)'\)/g)].map((m) => m[1]));
 function lint(node, where, errors) {
@@ -48,6 +53,12 @@ for (const k of Object.keys(S)) {
     for (const kind of [].concat(ch.test.as || [])) if (!TEST_KINDS[kind]) errors.push(`${k}: unknown test kind "${kind}"`);
     // Climbs and lassos must say whether they count, so every one treats professions the same way.
     for (const [kind, re] of [['climb', /\bclimb/i], ['lasso', /\blasso|\brope (it|him|her)\b/i]]) if (re.test(ch.text) && !ch.test.as) errors.push(`${k}: test "${ch.text}" needs as: ['${kind}'] (or as: [] if it isn't one)`);
+  }
+  // A choice that says "your rope" must need a rope, not "a rope or a chain".
+  for (const ch of s.choices || []) {
+    const need = (ch.if && (ch.if.item ? [ch.if.item] : ch.if.anyItem)) || [];
+    for (const t of [ch.text, ch.crit && ch.crit.text, ch.critFail && ch.critFail.text]) if (typeof t === 'string')
+      for (const [id, re] of YOUR_ITEM) if (re.test(t) && !(need.length === 1 && need[0] === id)) errors.push(`${k}: "${t.slice(0, 60)}" says your ${id}, but the choice needs ${need.length ? need.join(' or ') : 'nothing'}`);
   }
   for (const ch of s.choices || []) if (ch.test) for (const w of ['crit', 'critFail']) {
     const t = ch[w];
