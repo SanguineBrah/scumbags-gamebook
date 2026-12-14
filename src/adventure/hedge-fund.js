@@ -48,7 +48,7 @@ const UNDONE = (c) => [
   didAdventure(c, 'legging-it') && 'In Little Hobbling, every pair of legs still out on the hills sits down in the heather and goes back to being legs.',
   didAdventure(c, 'going-bananas') && 'In Pippin-on-Wye, whatever is left of a nine-foot man made of bananas lies down, quite peacefully, and becomes a bunch.',
   didAdventure(c, 'wrong-way-round') && 'At Muckmarket, Neville feels a faint tingle, and nothing else. Snoad’s cure never did anything to him in the first place, so there is nothing to undo. He is still a reverse centaur, and he is getting used to it.',
-  didAdventure(c, 'taking-the-waters') && 'In Sludgeby, whatever is left of the blob in the Great Bath goes back to being bathwater.',
+  didAdventure(c, 'taking-the-waters') && !pastFlag(c, 'taking-the-waters', 'blobGone') && `In Sludgeby, whatever is left of the blob in the Great Bath goes back to being bathwater.${['whitlow', 'drained', 'dropped', 'salted', 'polluted'].some((f) => pastFlag(c, 'taking-the-waters', f)) ? '' : ' Lord Whitlow wakes up in it, and asks how long he’s been asleep.'}`,
   didAdventure(c, 'unsolved') && 'At Lesser Wisdom, if anything is still hovering in the Great Hall, it folds itself up and goes home.',
   didAdventure(c, 'standard-dragon') && 'Up the lane at Much Smallness, Ned finds a row of cabbages where there weren’t any.',
 ].filter(Boolean);

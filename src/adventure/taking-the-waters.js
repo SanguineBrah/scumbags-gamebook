@@ -8,6 +8,8 @@ export const META = {
 const blob = { name: 'The blob', lvl: 7, hp: 22, range: 'engaged', onHit: { stat: 'Str', dd: 8, label: 'pull yourself free', text: 'It closes over you, and starts to digest.', effect: 'damage', amount: '2d4' }, note: 'A giant blob, warm and clear as soup (22 HP); on hit, d8 Str save or take 2d4 more' };
 const leeches = { name: 'Therapeutic leeches', plural: true, lvl: 4, hp: 12, range: 'engaged', feats: ['tiny'], note: 'A tank of medical leeches, very keen (+2 to tests when being attacked)' };
 
+const asleep = (c) => c.flags.whitlow ? '' : ' Lord Whitlow is still in the middle of it, fast asleep.';
+
 export const SECTIONS = {
   start: {
     text: [
@@ -18,12 +20,13 @@ export const SECTIONS = {
   },
   great_bath: {
     text: (c) => [
-      c.flags.blobGone ? 'The Great Bath is a Roman pool the size of a ballroom, with stone steps and pillars. The blob has gone down the drain, and it is just a bath again.'
-        : c.flags.dropped ? 'The Great Bath is a Roman pool the size of a ballroom, steaming, with a hole in the glass roof above it. The blob lies on the tiles beside it where it fell, a great quivering heap, shrinking.'
-        : c.flags.polluted ? 'The Great Bath is a Roman pool the size of a ballroom, full to the brim with black oil. The blob lies on the tiles beside it, coughing, a great quivering heap the size of a haycart.'
-        : c.flags.drained ? 'The Great Bath is a Roman pool the size of a ballroom, with stone steps and pillars. It is empty of water now, and the blob lies on the tiles at the bottom, a great quivering heap the size of a haycart, shrinking.'
+      c.flags.blobGone ? 'The Great Bath is a Roman pool the size of a ballroom, with stone steps and pillars. The blob is gone, and it is just a bath again.'
+        : c.flags.dropped ? `The Great Bath is a Roman pool the size of a ballroom, steaming, with a hole in the glass roof above it. The blob lies on the tiles beside it where it fell, a great quivering heap, shrinking.${asleep(c)}`
+        : c.flags.polluted ? `The Great Bath is a Roman pool the size of a ballroom, full to the brim with black oil. The blob lies on the tiles beside it, coughing, a great quivering heap the size of a haycart.${asleep(c)}`
+        : c.flags.drained ? `The Great Bath is a Roman pool the size of a ballroom, with stone steps and pillars. It is empty of water now, and the blob lies on the tiles at the bottom, a great quivering heap the size of a haycart, shrinking.${asleep(c)}`
         : c.flags.salted ? 'The Great Bath is a Roman pool the size of a ballroom, steaming. The water is cloudy with salt, and the blob is in trouble: a milky, shrinking lump at the deep end.'
-        : `The Great Bath is a Roman pool the size of a ballroom, steaming, with stone steps and pillars. The water is perfectly clear, and perfectly still. At the bottom, among the tiles, lie ${[['three wedding rings'], c.flags.tiaraTaken ? [] : ['a tiara'], ['a set of false teeth'], c.flags.whitlow ? [] : ['a pair of boots']].flat().reduce((s, x, i, xs) => (i === 0 ? x : i === xs.length - 1 ? `${s} and ${x}` : `${s}, ${x}`), '')}. They are not at the bottom. They are floating, very slowly, three feet up, inside something you can’t see.`,
+        : `The Great Bath is a Roman pool the size of a ballroom, steaming, with stone steps and pillars. The water is perfectly clear, and perfectly still. At the bottom, among the tiles, lie ${[['three wedding rings'], c.flags.tiaraTaken ? [] : ['a tiara'], ['a set of false teeth']].flat().reduce((s, x, i, xs) => (i === 0 ? x : i === xs.length - 1 ? `${s} and ${x}` : `${s}, ${x}`), '')}. They are not at the bottom. They are floating, very slowly, three feet up, inside something you can’t see.`,
+      c.flags.blobGone || c.flags.dropped || c.flags.polluted || c.flags.drained || c.flags.salted || c.flags.whitlow ? '' : 'So is Lord Whitlow. He hangs in the middle of the bath in his nightshirt, all of him, with his eyes shut and a smile on his face. Every so often, a bubble comes out of his nose.',
     ].filter(Boolean),
     choices: [
       { text: 'Go to the pump room, to see about draining it', to: 'pump_room', show: { none: [{ flag: 'drained' }, { flag: 'dropped' }, { flag: 'salted' }, { flag: 'polluted' }, { flag: 'blobGone' }] } },
@@ -43,7 +46,7 @@ export const SECTIONS = {
     ],
   },
   pump_room: {
-    text: (c) => ['The pump room is full of pipes, wheels and a great brass valve marked DRAIN, rusted solid. Beside it, a notice: IN CASE OF EMERGENCY, OPEN SLOWLY.', c.flags.knowsSalt ? 'In the corner, the elderly pump-man sits up in his deckchair, watching you work with great interest.' : 'In the corner, an elderly pump-man is asleep in a deckchair.'],
+    text: (c) => ['The pump room is full of pipes, wheels and a great brass valve marked DRAIN, rusted solid. Beside it, a notice: IN CASE OF EMERGENCY, OPEN SLOWLY.', c.flags.knowsSalt ? 'In the corner, the elderly pump-man is asleep again in his deckchair. He has said his piece.' : 'In the corner, an elderly pump-man is asleep in a deckchair.'],
     choices: [
       { text: 'Wake the pump-man with your smelling salts', to: 'pumpman', if: { item: 'salts' }, show: { notFlag: 'knowsSalt' } },
       { text: 'Wake the pump-man', test: { stat: 'Cha', dd: 6, skill: ['social'] },
@@ -78,7 +81,7 @@ export const SECTIONS = {
   },
   drain: {
     on: [{ flag: 'drained' }],
-    text: (c) => [`The valve groans open. Somewhere under your feet, two thousand years of bathwater roars away down a Roman drain. Back in the Great Bath, the water level drops, and drops, and there it is: a great clear lump of jelly, the size of a haycart, quivering on the tiles, with ${c.flags.tiaraTaken ? '' : 'a tiara in the middle of it, and '}Lord Whitlow’s teeth${c.flags.whitlow ? '' : ', and a pair of boots that might be Lord Whitlow'}.`],
+    text: (c) => [`The valve groans open. Somewhere under your feet, two thousand years of bathwater roars away down a Roman drain. Back in the Great Bath, the water level drops, and drops, and there it is: a great clear lump of jelly, the size of a haycart, quivering on the tiles, with ${c.flags.tiaraTaken ? '' : 'a tiara in it, and '}Lord Whitlow’s teeth${c.flags.whitlow ? '' : ', and, curled up in the middle, Lord Whitlow, still asleep'}.`],
     choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
   },
   treatments: {
@@ -94,7 +97,7 @@ export const SECTIONS = {
   },
   salts: {
     on: [{ flag: 'saltsFound' }],
-    text: ['You drag out four sacks of Epsom salts. You’re not sure yet what they’re for, but anything that comes out of the bath and won’t go back in seems worth keeping.'],
+    text: (c) => [c.flags.knowsSalt ? 'You drag out four sacks of Epsom salts. If the pump-man is right, the blob is going to hate them.' : 'You drag out four sacks of Epsom salts. You’re not sure yet what they’re for, but they are heavy, and expensive, and nobody is watching.'],
     choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
   },
   leech_fight: {
@@ -111,7 +114,7 @@ export const SECTIONS = {
   },
   salt_bath: {
     on: [{ flag: 'salted' }, { if: { notFlag: 'tiaraTaken' }, flag: 'saltTiara' }, { if: { notFlag: 'tiaraTaken' }, item: 'tiara', msg: 'You fish the tiara out of the salty water: 120GP of diamonds.' }, { flag: 'tiaraTaken' }],
-    text: (c) => [`You slit the sacks and pour the salt into the Great Bath. For a moment, nothing. Then the water starts to heave. The blob writhes, shrinks and turns milky. It spits out a wedding ring. Then another.${c.flags.saltTiara ? ' Then a tiara.' : ''}${c.flags.whitlow ? ' Then a set of false teeth, with feeling.' : ' Then, with a noise like a drain clearing, Lord Whitlow, who is alive, furious and very clean.'}`],
+    text: (c) => [`You slit the sacks and pour the salt into the Great Bath. For a moment, nothing. Then the water starts to heave. The blob writhes, shrinks and turns milky. It spits out a wedding ring. Then another.${c.flags.saltTiara ? ' Then a tiara.' : ''}${c.flags.whitlow ? ' Then a set of false teeth, with feeling.' : ' Then a set of false teeth. Then, with a noise like a drain clearing, Lord Whitlow, who is alive, furious and very clean.'}`],
     choices: [
       { text: 'Help Lord Whitlow out of the bath', to: 'whitlow', show: { notFlag: 'whitlow' } },
       { text: 'Back to the Great Bath', to: 'great_bath', show: { flag: 'whitlow' } },
@@ -124,7 +127,7 @@ export const SECTIONS = {
   },
   polluted: {
     on: [{ flag: 'polluted' }],
-    text: ['The Great Bath turns thick and black and smells of lamps. The blob, which lives on warm clean water, does not like oil at all. It heaves itself out of the bath onto the tiles in a hurry, coughing, and lies there, quivering, a great clear lump the size of a haycart.'],
+    text: (c) => [`The Great Bath turns thick and black and smells of lamps. The blob, which lives on warm clean water, does not like oil at all. It heaves itself out of the bath onto the tiles in a hurry, coughing, and lies there, quivering, a great clear lump the size of a haycart.${asleep(c)}`],
     choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
   },
   fished: {
@@ -149,7 +152,7 @@ export const SECTIONS = {
   blob_dead: {
     on: [{ flag: 'snoadClue' }, { flag: 'blobGone' }, { if: { notFlag: 'tiaraTaken' }, item: 'tiara', msg: 'In what’s left of the blob: a tiara worth 120GP.' }, { gold: 60, msg: 'And three wedding rings: 60GP.' }],
     text: (c) => [
-      'The blob slumps, goes cloudy and runs away down the drain, leaving behind everything it ever swallowed, including a pointed hat with the stars sewn on crooked, which nobody will admit to.',
+      'The blob slumps, goes cloudy, and comes apart into a great deal of warm water, leaving behind everything it ever swallowed, including a pointed hat with the stars sewn on crooked, which nobody will admit to.',
       c.flags.whitlow ? '' : 'That includes Lord Whitlow, who sits up, gasping, wrinkled as a walnut and clean as a whistle. “Six months,” he says. “It was very relaxing, actually.”',
     ].filter(Boolean),
     choices: [{ text: 'Report to Mr Bubbleby', to: 'season' }],
@@ -163,8 +166,8 @@ export const SECTIONS = {
     ],
     text: (c) => [
       c.flags.blobGone ? 'The season opens on Saturday. The Duchess of Fenwick takes the waters, and comes out with everything she went in with. The Royal Spa has its best year ever. Lord Whitlow takes a bath there every day, and stays in it for hours, looking wistful.'
-        : (c.flags.drained || c.flags.dropped || c.flags.salted || c.flags.polluted) ? 'The season opens on Saturday. What’s left of the blob has crept back into the Great Bath, about the size of a dog now, and very sulky. The Duchess of Fenwick sits on it by mistake, and it takes her diamond earrings. Mr Bubbleby doesn’t pay you.'
-        : 'The season opens on Saturday with the blob still in the bath. The Duchess of Fenwick goes in, and does not come out for six months. When she does, she says it was the best rest she’s ever had, and the Royal Spa becomes the most fashionable place in the land.',
+        : (c.flags.drained || c.flags.dropped || c.flags.salted || c.flags.polluted) ? `The season opens on Saturday. What’s left of the blob has crept back into the Great Bath, about the size of a dog now, and very sulky.${c.flags.whitlow ? '' : ' On the way, it let go of Lord Whitlow, who no longer fitted. He walked home in his nightshirt and thanked nobody.'} The Duchess of Fenwick sits on it by mistake, and it takes her diamond earrings. Mr Bubbleby doesn’t pay you.`
+        : `The season opens on Saturday with the blob still in the bath. The Duchess of Fenwick goes in, and does not come out for six months. When she does, she says it was the best rest she’s ever had, and the Royal Spa becomes the most fashionable place in the land.${c.flags.whitlow ? '' : ' Lord Whitlow is still in there. Nobody likes to disturb him.'}`,
       `You leave Sludgeby with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ],
   },
@@ -179,12 +182,12 @@ export const SECTIONS = {
   },
   blob_swim: {
     on: [{ flag: 'whitlow' }, { flag: 'fished' }, { if: { notFlag: 'tiaraTaken' }, item: 'tiara', msg: 'You bring out the tiara too: 120GP of diamonds.' }, { flag: 'tiaraTaken' }],
-    text: ['You take a breath you don’t need, and wade in. Inside the blob it is warm, and green, and very quiet, like being inside a gooseberry. Lord Whitlow is floating in the middle, asleep, with a smile on his face. You take him by the collar and tow him out, and the blob, which has never been entered on purpose before, lets you go out of sheer surprise.', 'Lord Whitlow sits on the steps of the bath, wrapped in a towel, wrinkled as a walnut. “Six months,” he says. “It was very relaxing, actually.”'],
+    text: ['You take a breath you don’t need, and wade in. Inside the blob it is warm, and very quiet, like being inside a gooseberry. Lord Whitlow is floating in the middle, asleep, with a smile on his face. You take him by the collar and tow him out, and the blob, which has never been entered on purpose before, lets you go out of sheer surprise.', 'Lord Whitlow sits on the steps of the bath, wrapped in a towel, wrinkled as a walnut. “Six months,” he says. “It was very relaxing, actually.”'],
     choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
   },
   blob_dropped: {
     on: [{ flag: 'dropped' }],
-    text: ['The blob is launched straight up out of the Great Bath, through the glass roof of the spa and into the sky over the town, where it hangs for a moment, glittering in the sun. Then it comes down again, onto the tiles, from a great height. It spreads. It is a great deal smaller when it pulls itself together, and it is very cross.'],
+    text: (c) => ['The blob is launched straight up out of the Great Bath, through the glass roof of the spa and into the sky over the town, where it hangs for a moment, glittering in the sun. Then it comes down again, onto the tiles, from a great height. It spreads. It is a great deal smaller when it pulls itself together, and it is very cross.', c.flags.whitlow ? '' : 'Lord Whitlow, still inside, sleeps through all of it.'],
     choices: [{ text: 'Finish it off', to: 'blob_weak' }],
   },
   blob_ascends: {
