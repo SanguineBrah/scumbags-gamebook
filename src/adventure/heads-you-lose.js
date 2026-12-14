@@ -21,7 +21,23 @@ export const SECTIONS = {
   },
   bodge: {
     on: [{ flag: 'bodgeTalked' }, { flag: 'knowsFire' }],
-    text: ['Sergeant Bodge has his arm in a sling and his pride in pieces. “Every time I cut one off, two came back,” he says. “Except the one I cut off near the brazier. That stump fell in the coals, and it never grew back at all.” He thinks. “And they don’t like each other. The heads. You should hear them. Arguing all night about who’s in charge.”'],
+    text: ['Sergeant Bodge has one sleeve pinned up and his pride in pieces. The hydra had the arm on his third go. “Every time I cut one off, two came back,” he says. “Except the one I cut off near the brazier. That stump fell in the coals, and it never grew back at all.” He thinks. “And they don’t like each other. The heads. You should hear them. Arguing all night about who’s in charge.”'],
+    choices: [
+      { text: 'Cast Grow limb on Sergeant Bodge', cast: 'growlimb', pass: 'bodge_arm', fail: 'bodge_fizzle', critFail: 'bodge_severed' },
+      { text: 'Climb up to the dam', to: 'dam' },
+    ],
+  },
+  bodge_arm: {
+    on: [{ gold: 40, msg: 'The guard’s whip-round: 40GP.' }],
+    text: ['A new arm grows out of Sergeant Bodge’s shoulder, pink and new and slightly too long. He flexes the fingers. He salutes with it, twice, to make sure. Then he presses a purse on you: the guard’s whip-round for his retirement, which he won’t now be needing.'],
+    choices: [{ text: 'Climb up to the dam', to: 'dam' }],
+  },
+  bodge_fizzle: {
+    text: ['Nothing happens. Sergeant Bodge looks at his empty sleeve, and at you, and says he didn’t really expect anything.'],
+    choices: [{ text: 'Climb up to the dam', to: 'dam' }],
+  },
+  bodge_severed: {
+    text: ['Your god scorns you. Instead of growing a new arm, Sergeant Bodge loses the other one. He looks at where it was for some time. “Well,” he says, very calmly. “That’s both, then.” The town guard walk you up to the dam without a word.'],
     choices: [{ text: 'Climb up to the dam', to: 'dam' }],
   },
   dam: {
@@ -29,6 +45,7 @@ export const SECTIONS = {
       'From the top of the dam, you can see it: a great green bulk in the middle of the reservoir, and eleven long necks rising out of the water like reeds, each with a head on, each head with a different expression. Two are singing. Three are arguing. One is reading a book somebody dropped. The rest are asleep, or pretending to be.',
       c.flags.drained ? 'The reservoir is half empty, and the hydra is stranded in the mud at the bottom, furious.' : '',
       c.flags.quarrel ? 'The heads are tangled in a furious knot, all eleven of them, and the body is going round in circles.' : '',
+      c.flags.lame ? (c.flags.drained ? 'It has three legs now, and keeps falling over in the mud.' : 'It has three legs now, and paddles round in lopsided circles.') : '',
     ].filter(Boolean),
     choices: [
       { text: 'Go to the sluice house', to: 'sluice', show: { notFlag: 'drained' } },
@@ -39,13 +56,23 @@ export const SECTIONS = {
         pass: 'quarrel', fail: 'heads_notice', show: { notFlag: 'quarrel' } },
       { text: 'Talk to the head that’s reading', to: 'reader', show: { notFlag: 'readerTalked' } },
       { text: 'Cast Pollute on the reservoir, and then set it alight', cast: 'pollute', pass: 'oil_lake', fail: 'heads_notice', critFail: 'holy_lake', if: { fire: true }, show: { notFlag: 'cauterised' } },
-      { text: 'Go down and fight it', to: 'hydra_fight', show: { none: [{ flag: 'drained' }, { flag: 'quarrel' }] } },
+      { text: 'Cast Sever limb on one of its legs. Not its heads', cast: 'severlimb', pass: 'hydra_lamed', fail: 'heads_notice', critFail: 'hydra_legged', show: { none: [{ flag: 'lame' }, { flag: 'drained' }, { flag: 'quarrel' }] } },
+      { text: 'Go down and fight it', to: 'hydra_fight', show: { none: [{ flag: 'drained' }, { flag: 'quarrel' }, { flag: 'lame' }] } },
       { text: 'Cast Fireball at the heads from the top of the dam', cast: 'fireball', pass: 'fireballed', fail: 'heads_notice', show: { notFlag: 'cauterised' } },
       { text: 'Cast Hellfire on the water where it lies', cast: 'hellfire', pass: 'hellfired', fail: 'heads_notice', critFail: 'hydra_sanctuary', show: { notFlag: 'cauterised' } },
       { text: 'Cast Humble on the hydra, then go down and fight it', cast: 'humble', pass: 'hydra_small', fail: 'heads_notice', critFail: 'hydra_big' },
-      { text: 'Go down and finish it', to: 'hydra_weak', show: { any: [{ flag: 'drained' }, { flag: 'quarrel' }] } },
+      { text: 'Go down and finish it', to: 'hydra_weak', show: { any: [{ flag: 'drained' }, { flag: 'quarrel' }, { flag: 'lame' }] } },
       { text: 'Give up and report to the council', to: 'council' },
     ],
+  },
+  hydra_lamed: {
+    on: [{ flag: 'lame' }],
+    text: ['You point at one of its four legs, and say the word. The leg comes away and sinks. All eleven heads turn to look at the stump, and wait for two new legs to grow out of it. Nothing happens. Only the heads grow back. Nobody told the legs. The hydra lurches, lists to one side, and starts to go round in circles, which none of the heads can agree how to stop.'],
+    choices: [{ text: 'Back to the dam', to: 'dam' }],
+  },
+  hydra_legged: {
+    text: ['Your god scorns you. Instead of losing a leg, the hydra grows a fifth one. It seems pleased. With the extra purchase, it heaves itself straight up the face of the dam at you.'],
+    choices: [{ text: 'Brace yourself', to: 'hydra_fight' }],
   },
   reader: {
     on: [{ flag: 'readerTalked' }],
@@ -138,7 +165,9 @@ export const SECTIONS = {
   },
   hydra_weak: {
     text: (c) => [c.flags.drained && c.flags.quarrel ? 'You go down into the mud after it. The hydra, stranded and still tied in a knot, can only spare three heads to fight you, and they keep blaming each other.'
-      : c.flags.drained ? 'You go down into the mud after it. The hydra, stranded, slow and furious, turns every head it has on you.' : 'You go down to the water’s edge. The hydra is so tangled up in itself that it can only spare three heads to fight you.'],
+      : c.flags.drained ? `You go down into the mud after it. The hydra, stranded, slow${c.flags.lame ? ', three-legged' : ''} and furious, turns every head it has on you.`
+        : c.flags.quarrel ? 'You go down to the water’s edge. The hydra is so tangled up in itself that it can only spare three heads to fight you.'
+          : 'You go down to the water’s edge. The hydra, three-legged and lopsided, can’t turn to face you, and has to fight with most of its heads pointing the wrong way.'],
     fight: { key: 'hydra', outdoors: true,
       monsters: [{ ...hydra, hp: 20, regen: 2, note: 'Weakened hydra (20 HP); grows back 2 HP a round unless the stumps are burnt' }], win: 'hydra_dead', flee: { to: 'dam', label: 'Back off' },
       special: [{ label: 'Burn the stumps as you cut', if: { fire: true }, flag: 'cauterised', text: 'You press fire to a stump. It hisses, and doesn’t grow back.' }],

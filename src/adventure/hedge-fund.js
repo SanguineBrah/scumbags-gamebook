@@ -96,7 +96,7 @@ export const SECTIONS = {
     text: (c, visits) => [
       'Wartleby is one street, a green, a horse trough and a church. At the end of the street is a cottage with a crooked chimney and very clean steps.',
       c.flags.late ? 'Torches are already coming up the street.' : 'Down the lane, a long way off, you can see torches.',
-      visits > 1 ? 'Mrs Snoad is still on the step, with her rolling pin, coughing.' : 'The door opens before you knock. A tiny woman in curlers looks up at you, and coughs. She is holding a rolling pin the way other people hold a sword. “He’s not in,” she says. Behind her, in the kitchen, a pair of feet is sticking out from under the table.',
+      visits > 1 ? `Mrs Snoad is still on the step, with her rolling pin, ${c.flags.mrsSneezing ? 'coughing and sneezing' : 'coughing'}.` : 'The door opens before you knock. A tiny woman in curlers looks up at you, and coughs. She is holding a rolling pin the way other people hold a sword. “He’s not in,” she says. Behind her, in the kitchen, a pair of feet is sticking out from under the table.',
     ],
     choices: [
       { text: 'Tell her you’ve come to help him', test: { stat: 'Cha', dd: 10, skill: ['social'], profs: ['Missionary', 'Envoy'], why: 'mothers trust you' },
@@ -104,6 +104,7 @@ export const SECTIONS = {
         critFail: { text: 'You tell her you’ve come to help him. She has heard that from bailiffs, magistrates, the Collegium, and a dragon.' },
         pass: 'let_in', fail: 'rolling_pin' },
       { text: 'Offer her one of Old Nan’s cough sweets for that cough', to: 'mrs_asleep', if: { item: 'sweets' }, effects: [{ lose: 'sweets' }] },
+      { text: 'Cast Succour on that cough', cast: 'succour', pass: 'mrs_cured', fail: 'rolling_pin', critFail: 'mrs_sneezing' },
       { text: 'Offer her a bottle of the Shushing Liqueur', to: 'let_in', if: { item: 'liqueur' }, effects: [{ lose: 'liqueur' }] },
       { text: 'Go round and pick the back door', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'You pick the back door so quietly that the cat, asleep on the step, doesn’t wake up. In the larder on the way in there is a pie cooling. Some of it comes with you.', effects: [{ heal: 'd4' }] },
@@ -126,6 +127,16 @@ export const SECTIONS = {
     on: [{ flag: 'mrsAsleep' }],
     text: ['Mrs Snoad sucks the cough sweet suspiciously, says it’s very nice, sits down on the step to finish it, and is asleep before she gets to the liquorice. You put a shawl over her and step past.'],
     choices: [{ text: 'Into the kitchen', to: 'kitchen' }],
+  },
+  mrs_cured: {
+    on: [{ flag: 'mumOnSide' }],
+    text: ['You lay a hand on her shoulder and say the words. Mrs Snoad stops halfway through a cough, and breathes in, all the way down, for the first time in years. She looks at you over the rolling pin. “Nobody’s done anything for my chest in forty years,” she says. “Not even him, and he’s a wizard.” She steps aside. “Wipe your feet.”'],
+    choices: [{ text: 'Into the kitchen', to: 'kitchen' }],
+  },
+  mrs_sneezing: {
+    on: [{ flag: 'mrsSneezing' }, { damage: 'd6', from: 'Mrs Snoad' }],
+    text: ['Your god scorns you. Instead of clearing up, Mrs Snoad’s cough gets worse, and brings a sneeze with it. She sneezes, glares at you over her handkerchief, and swings the rolling pin.'],
+    choices: [{ text: 'Try something else', to: 'cottage' }],
   },
   decoyed: {
     on: [{ flag: 'decoyed' }],
