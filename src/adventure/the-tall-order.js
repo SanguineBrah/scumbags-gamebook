@@ -110,7 +110,7 @@ export const SECTIONS = {
   },
   doorman_angry: {
     on: [{ flag: 'doormanAngry' }],
-    text: ['“Short,” he announces to the queue. “SHORT!” The guests gasp. Two pikemen turn, very slowly, because their pikes are twenty feet long.'],
+    text: (c, visits) => [visits > 1 ? 'The doorman doesn’t announce anything this time. He just points his measuring stick at you, and the pikemen come down the steps.' : '“Short,” he announces to the queue. “SHORT!” The guests gasp. Two pikemen turn, very slowly, because their pikes are twenty feet long.'],
     fight: { outdoors: true, monsters: [{ name: 'Doorman', lvl: 1, range: 'engaged', note: 'Measuring stick; very tall; very offended' }, pikeman], distance: 1, win: 'doorman_win', flee: { to: 'kitchen_door', label: 'Run round the side of the house' } },
   },
   doorman_win: {

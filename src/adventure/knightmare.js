@@ -77,7 +77,7 @@ export const SECTIONS = {
     choices: [{ text: 'Go and collect your fee', to: 'one_more' }],
   },
   one_more: {
-    text: ['You’re halfway to Lord Clatterby’s pavilion when Sir Dunstan says, “Wait.” He is looking at the lists, where the herald is calling the final: Sir Giles Thrumpington, the only knight who still enters, who has come second to the black horse three years running, and who is now, at last, about to win by default.',
+    text: ['You’re halfway to Lord Clatterby’s pavilion when Sir Dunstan says, “Wait.” He is looking at the lists, where the herald is calling the final: Sir Giles Thrumpington, the last knight left in the tourney, who has come second to the black horse three years running, and who is now, at last, about to win by default.',
       '“No,” says Sir Dunstan. “Not by default. I never finished my last joust.” He puts his helm on. “Put me on my horse.” Thunderclap lifts his head. Up in the pavilion, Lord Clatterby starts to say something about the rules, then reads them again, and can’t find anything that says a knight can’t be ninety.'],
     choices: [
       { text: 'Help him into the saddle', to: 'mount' },

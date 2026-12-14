@@ -324,7 +324,7 @@ export const SECTIONS = {
         crit: { text: 'A man at the back starts taking bets on how long the business will last. A woman at the front asks whether you need an accountant.' },
         critFail: { text: 'You tell them Snoad works for you now. The crowd looks at you, and then at Snoad, and one of them asks how much you charge, so they can sue you.' },
         pass: 'racket', fail: 'mob_fight', show: { flag: 'partners' } },
-      { text: 'Give Headmistress Grimble a detention slip, with Snoad’s name written over the old one', to: 'detention_end', if: { item: 'slip' }, show: { did: 'detention', notPast: ['detention', 'grimoireSold'] } },
+      { text: 'Give Headmistress Grimble a detention slip, with Snoad’s name written over the old one', to: 'detention_end', if: { item: 'slip' }, show: { any: [{ past: ['detention', 'mumDone'] }, { past: ['detention', 'surrendered'] }] } },
       { text: 'Stamp him a royal pardon with the Master Seal of the Exchequer', to: 'pardoned', if: { item: 'seal' }, effects: [{ lose: 'seal' }] },
       { text: 'Talk them down', test: { as: ['crowd'], stat: 'Cha', dd: 12, skill: ['social'] },
         crit: { text: 'Somebody at the back offers to resole your boots for free. Somebody else blows their nose.' },

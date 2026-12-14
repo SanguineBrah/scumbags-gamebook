@@ -168,7 +168,7 @@ export const SECTIONS = {
   },
   collegium: {
     text: (c) => [
-      'You get back to the Collegium Arcana on Thursday afternoon, a day ahead of the inspectors, and find a black coach in the yard with the royal arms on its door. The inspectors have come a day early, on purpose, to catch the school with its hat off.',
+      'You get back to the Collegium Arcana on Thursday afternoon, with a day to spare, and find a black coach in the yard with the royal arms on its door. The inspectors have come a day early, on purpose, to catch the school with its hat off.',
       'Headmistress Grimble meets you at the gate, looking as if she has been holding her breath since breakfast. “They’re in the east wing, counting the spoons,” she says. “I told them my grimoire was on my desk. I’m an optimist. My study is in the west wing, and the only way there is the Long Gallery, which they’ll be walking along in about ten minutes. I have to go back and show them the privies.” She looks at the glowing book. “Put it on my desk. Don’t let them see you with it.”',
       c.flags.mumDone
         ? 'Spike hands you the grimoire. Mrs Wimbledon takes the gang off round the kitchen stairs to the detention room without being asked, and leaves you her basket of buns, which she brought because she always does.'
@@ -253,7 +253,7 @@ export const SECTIONS = {
     choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
   },
   caught: {
-    text: (c) => [`The Chief Inspector looks up from his frame and sees a scumbag in his gallery with a glowing book under one arm${c.flags.mumDone ? '' : ` and ${c.flags.gangThinned ? 'three' : 'five'} teenage wizards behind them`}. “And what,” he says, “is that?”`],
+    text: (c) => [`The Chief Inspector looks up from his frame and sees a scumbag in his gallery with a glowing book under one arm${c.flags.mumDone ? '' : ` and ${c.flags.gangThinned ? 'three' : 'five'} teenage wizards in tow`}. “And what,” he says, “is that?”`],
     choices: [
       { text: 'Tell him it’s just back from being rebound', test: { stat: 'Cha', dd: 8, skill: ['lying'], profs: ['Envoy'], why: 'you can talk your way into anywhere' },
         crit: { text: 'You tell him it’s back from the binder’s so smoothly that he asks for the binder’s address, and you give him one.' },

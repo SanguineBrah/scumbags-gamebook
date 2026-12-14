@@ -164,7 +164,7 @@
   .banner { text-align: center; font-family: var(--display); font-size: 2rem; margin: 1.4rem 0 .4rem; }
   .banner.dead { color: var(--blood); }
 </style>
-<meta name="build" content="77d909e51b50">
+<meta name="build" content="f57bc672ca93">
 </head>
 <body>
 <div id="app"></div>
@@ -1729,7 +1729,7 @@ const SECTIONS = {
   },
   doorman_angry: {
     on: [{ flag: 'doormanAngry' }],
-    text: ['“Short,” he announces to the queue. “SHORT!” The guests gasp. Two pikemen turn, very slowly, because their pikes are twenty feet long.'],
+    text: (c, visits) => [visits > 1 ? 'The doorman doesn’t announce anything this time. He just points his measuring stick at you, and the pikemen come down the steps.' : '“Short,” he announces to the queue. “SHORT!” The guests gasp. Two pikemen turn, very slowly, because their pikes are twenty feet long.'],
     fight: { outdoors: true, monsters: [{ name: 'Doorman', lvl: 1, range: 'engaged', note: 'Measuring stick; very tall; very offended' }, pikeman], distance: 1, win: 'doorman_win', flee: { to: 'kitchen_door', label: 'Run round the side of the house' } },
   },
   doorman_win: {
@@ -7170,7 +7170,7 @@ const SECTIONS = {
     choices: [{ text: 'Go and collect your fee', to: 'one_more' }],
   },
   one_more: {
-    text: ['You’re halfway to Lord Clatterby’s pavilion when Sir Dunstan says, “Wait.” He is looking at the lists, where the herald is calling the final: Sir Giles Thrumpington, the only knight who still enters, who has come second to the black horse three years running, and who is now, at last, about to win by default.',
+    text: ['You’re halfway to Lord Clatterby’s pavilion when Sir Dunstan says, “Wait.” He is looking at the lists, where the herald is calling the final: Sir Giles Thrumpington, the last knight left in the tourney, who has come second to the black horse three years running, and who is now, at last, about to win by default.',
       '“No,” says Sir Dunstan. “Not by default. I never finished my last joust.” He puts his helm on. “Put me on my horse.” Thunderclap lifts his head. Up in the pavilion, Lord Clatterby starts to say something about the rules, then reads them again, and can’t find anything that says a knight can’t be ninety.'],
     choices: [
       { text: 'Help him into the saddle', to: 'mount' },
@@ -8099,7 +8099,7 @@ const SECTIONS = {
   },
   collegium: {
     text: (c) => [
-      'You get back to the Collegium Arcana on Thursday afternoon, a day ahead of the inspectors, and find a black coach in the yard with the royal arms on its door. The inspectors have come a day early, on purpose, to catch the school with its hat off.',
+      'You get back to the Collegium Arcana on Thursday afternoon, with a day to spare, and find a black coach in the yard with the royal arms on its door. The inspectors have come a day early, on purpose, to catch the school with its hat off.',
       'Headmistress Grimble meets you at the gate, looking as if she has been holding her breath since breakfast. “They’re in the east wing, counting the spoons,” she says. “I told them my grimoire was on my desk. I’m an optimist. My study is in the west wing, and the only way there is the Long Gallery, which they’ll be walking along in about ten minutes. I have to go back and show them the privies.” She looks at the glowing book. “Put it on my desk. Don’t let them see you with it.”',
       c.flags.mumDone
         ? 'Spike hands you the grimoire. Mrs Wimbledon takes the gang off round the kitchen stairs to the detention room without being asked, and leaves you her basket of buns, which she brought because she always does.'
@@ -8184,7 +8184,7 @@ const SECTIONS = {
     choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
   },
   caught: {
-    text: (c) => [`The Chief Inspector looks up from his frame and sees a scumbag in his gallery with a glowing book under one arm${c.flags.mumDone ? '' : ` and ${c.flags.gangThinned ? 'three' : 'five'} teenage wizards behind them`}. “And what,” he says, “is that?”`],
+    text: (c) => [`The Chief Inspector looks up from his frame and sees a scumbag in his gallery with a glowing book under one arm${c.flags.mumDone ? '' : ` and ${c.flags.gangThinned ? 'three' : 'five'} teenage wizards in tow`}. “And what,” he says, “is that?”`],
     choices: [
       { text: 'Tell him it’s just back from being rebound', test: { stat: 'Cha', dd: 8, skill: ['lying'], profs: ['Envoy'], why: 'you can talk your way into anywhere' },
         crit: { text: 'You tell him it’s back from the binder’s so smoothly that he asks for the binder’s address, and you give him one.' },
@@ -8789,13 +8789,13 @@ const SECTIONS = {
     end: 'victory',
     on: [
       { if: { flag: 'blobGone' }, gold: 300, uncapped: true, msg: 'Mr Bubbleby pays 300GP, and gives you a season ticket.' },
-      { if: { flag: 'blobGone', notFlag: 'duchessIn' }, gold: 50, uncapped: true, msg: 'He adds 50GP for keeping the Duchess out of it.' },
+      { if: { flag: 'blobGone', notFlag: 'duchessIn', any: [{ flag: 'duchessCame' }] }, gold: 50, uncapped: true, msg: 'He adds 50GP for keeping the Duchess out of it.' },
       { if: { any: [{ flag: 'whitlow' }, { flag: 'blobGone' }] }, gold: 50, uncapped: true, msg: 'Lady Whitlow gives you 50GP for her husband. She seems undecided about whether it’s a reward.' },
       { sell: { item: 'tiara', gold: 120, text: 'A jeweller in Sludgeby buys the tiara, no questions asked' } },
     ],
     text: (c) => [
       c.flags.blobGone ? (c.flags.duchessIn ? 'The season opens on Saturday. The Duchess of Fenwick stays for all of it, and tells everybody that she was eaten by the Royal Spa’s famous monster, and rescued, and that nobody else can say that. The Royal Spa has its best year ever.' : 'The season opens on Saturday. The Duchess of Fenwick takes the waters, and comes out with everything she went in with. The Royal Spa has its best year ever.') + ' Lord Whitlow takes a bath there every day, and stays in it for hours, looking wistful.'
-        : (c.flags.drained || c.flags.dropped || c.flags.salted || c.flags.polluted) ? `The season opens on Saturday. What’s left of the blob has crept back into the Great Bath, about the size of a dog now, and very sulky.${c.flags.whitlow ? '' : ' On the way, it let go of Lord Whitlow, who no longer fitted. He walked home in his nightshirt and thanked nobody.'}${duchessIn(c) ? ' It let go of the Duchess of Fenwick too, who went straight back to her carriage and told everybody in it.' : ''} The Duchess of Fenwick sits on it by mistake, and it takes her diamond earrings. Mr Bubbleby doesn’t pay you.`
+        : (c.flags.drained || c.flags.dropped || c.flags.salted || c.flags.polluted) ? `The season opens on Saturday. What’s left of the blob has crept back into the Great Bath, about the size of a dog now, and very sulky.${c.flags.whitlow ? '' : ' On the way, it let go of Lord Whitlow, who no longer fitted. He walked home in his nightshirt and thanked nobody.'}${duchessIn(c) ? ` It let go of the Duchess of Fenwick${c.flags.whitlow ? '' : ' as well'}, who stays for the season out of pride, and on Saturday sits on it by mistake, and it takes her diamond earrings.` : ' The Duchess of Fenwick sits on it by mistake, and it takes her diamond earrings.'} Mr Bubbleby doesn’t pay you.`
         : `The season opens on Saturday with the blob still in the bath. ${duchessIn(c) ? 'The Duchess of Fenwick, who went in a day early, does not come out for six months.' : 'The Duchess of Fenwick goes in, and does not come out for six months.'} When she does, she says it was the best rest she’s ever had, and the Royal Spa becomes the most fashionable place in the land.${c.flags.whitlow ? '' : ' Lord Whitlow is still in there. Nobody likes to disturb him.'}`,
       `You leave Sludgeby with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ],
@@ -11362,7 +11362,7 @@ const SECTIONS = {
         crit: { text: 'A man at the back starts taking bets on how long the business will last. A woman at the front asks whether you need an accountant.' },
         critFail: { text: 'You tell them Snoad works for you now. The crowd looks at you, and then at Snoad, and one of them asks how much you charge, so they can sue you.' },
         pass: 'racket', fail: 'mob_fight', show: { flag: 'partners' } },
-      { text: 'Give Headmistress Grimble a detention slip, with Snoad’s name written over the old one', to: 'detention_end', if: { item: 'slip' }, show: { did: 'detention', notPast: ['detention', 'grimoireSold'] } },
+      { text: 'Give Headmistress Grimble a detention slip, with Snoad’s name written over the old one', to: 'detention_end', if: { item: 'slip' }, show: { any: [{ past: ['detention', 'mumDone'] }, { past: ['detention', 'surrendered'] }] } },
       { text: 'Stamp him a royal pardon with the Master Seal of the Exchequer', to: 'pardoned', if: { item: 'seal' }, effects: [{ lose: 'seal' }] },
       { text: 'Talk them down', test: { as: ['crowd'], stat: 'Cha', dd: 12, skill: ['social'] },
         crit: { text: 'Somebody at the back offers to resole your boots for free. Somebody else blows their nose.' },
