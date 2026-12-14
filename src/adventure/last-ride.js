@@ -118,10 +118,11 @@ export const SECTIONS = {
         crit: { text: 'You haul them both out in one go, and Thunder, grateful, licks your face. It’s the first sign of life he has shown all day.' },
         critFail: { text: 'You get a good grip on Thunder and heave. Thunder heaves back, in the other direction, deeper.' },
         pass: 'hauled', fail: 'bog' },
+      { text: 'Dig them both out with your shovel', to: 'hauled', if: { item: 'shovel' }, effects: [{ flag: 'dugOut' }] },
     ],
   },
   hauled: {
-    text: (c, visits) => visits > 1 && c.flags.heart ? ['Your prayer goes unanswered. Sir Gristle lies on the bank beside Thunder, breathing faintly.'] : ['You get hold of Thunder’s bridle and heave, and horse and knight come out of the mud with a noise like a cow being born.'],
+    text: (c, visits) => visits > 1 && c.flags.heart ? ['Your prayer goes unanswered. Sir Gristle lies on the bank beside Thunder, breathing faintly.'] : [c.flags.dugOut ? 'You dig round Thunder’s legs until the fen gives up, and horse and knight come out of the mud with a noise like a cow being born.' : 'You get hold of Thunder’s bridle and heave, and horse and knight come out of the mud with a noise like a cow being born.'],
     choices: [
       { text: 'Revive Sir Gristle with smelling salts', to: 'fen_revived', if: { item: 'salts' }, show: { flag: 'heart', notFlag: 'propped' } },
       { text: 'Try to revive Sir Gristle', test: { stat: 'Wis', dd: 8, skill: ['medicine'] },
@@ -208,7 +209,7 @@ export const SECTIONS = {
         crit: { text: 'You ask so kindly that Croaker comes down, and puts the kettle on, and gives you a slice of fruit cake that has nothing to do with toads.', effects: [{ heal: 'd6' }] },
         critFail: { text: 'You ask him why he fires toads at the village, and a toad, fired at the village, lands on your head.' },
         pass: 'croaker_story', fail: 'cannon_fight' },
-      { text: 'Climb up and spike his cannon with an iron spike', test: { as: ['climb'], stat: 'Dex', dd: 8, skill: ['athletics', 'skulduggery'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb up and spike his cannon with an iron spike', test: { as: ['climb'], stat: 'Dex', dd: 8, skill: ['athletics', 'skulduggery'], mods: [{ if: { item: 'rope' }, dd: 6 }, { if: { item: 'climbing' }, dd: 4 }] },
         crit: { text: 'You spike the cannon with one blow, and the second one goes through the toad crate next to it and lets all the duds out.' },
         critFail: { text: 'You climb up, set the spike in the touch-hole and swing, and hit Croaker’s pipe instead, which goes off like a firework.' },
         pass: 'spiked', fail: 'cannon_fight', if: { item: 'spikes' }, show: { notFlag: 'spiked' } },

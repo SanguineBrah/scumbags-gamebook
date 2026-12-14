@@ -97,7 +97,7 @@ export const SECTIONS = {
       c.flags.longshanksFree ? 'Lord Longshanks is with you, clinging to your arm, very quiet.' : 'On the mantelpiece, in a birdcage, sits a small, furious man in an enormous coat: Lord Altimus Longshanks. Beside the cage, on a velvet cushion, a golden harp plays to itself, softly.',
     ],
     choices: [
-      { text: 'Climb the mantelpiece', test: { as: ['climb'], stat: 'Str', dd: 10, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'spikes'] }, dd: 6 }] },
+      { text: 'Climb the mantelpiece', test: { as: ['climb'], stat: 'Str', dd: 10, skill: ['athletics'], mods: [{ if: { item: 'rope' }, dd: 8 }, { if: { anyItem: ['climbing', 'spikes'] }, dd: 6 }] },
         crit: { text: 'You climb the mantelpiece so neatly, up the carvings, that you have time to pocket a giant’s cufflink on the way. It is the size of a dinner plate, and solid gold.', effects: [{ gold: 40 }] },
         critFail: { text: 'You climb the mantelpiece, using a giant’s pipe as a handhold. It is still alight.' },
         pass: 'mantel', fail: 'mantel_fall', show: { notFlag: 'longshanksFree' } },

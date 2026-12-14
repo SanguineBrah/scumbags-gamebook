@@ -148,6 +148,7 @@ export const SECTIONS = {
       { text: 'Cast True sight, and look at the pen as it really is', cast: 'truesight', pass: 'porcupine_seen', fail: 'porcupine', show: { notFlag: 'porcupineSeen' } },
       { text: 'Cast Dispel magic on the straw, and end its invisibility', cast: 'dispel', pass: 'porcupine_seen', fail: 'porcupine', show: { notFlag: 'porcupineSeen' } },
       { text: 'Throw pocket sand over it', to: 'porcupine_seen', if: { item: 'pocketsand' }, effects: [{ lose: 'pocketsand' }], show: { notFlag: 'porcupineSeen' } },
+      { text: 'Throw your tent over the flattened straw', to: 'porcupine_seen', if: { item: 'tent' }, effects: [{ flag: 'porcTent' }, { lose: 'tent' }], show: { notFlag: 'porcupineSeen' } },
       { text: 'Splash it with a bucket of trough water', to: 'porcupine_seen', if: { item: 'bucket' }, show: { notFlag: 'porcupineSeen' } },
       { text: 'Walk across carefully', test: { stat: 'Dex', dd: 8, save: true },
         crit: { text: 'You step over every quill the porcupine has ever shed, without seeing a single one.' },
@@ -158,7 +159,7 @@ export const SECTIONS = {
   },
   porcupine_seen: {
     on: [{ flag: 'porcupineSeen' }],
-    text: ['An extremely annoyed porcupine appears in the straw, every quill outlined. It is the size of a pig. Now you can see it, you can walk round it. Underneath it, where it was sitting, is a ring of keys.'],
+    text: (c) => [`${c.flags.porcTent ? 'Your tent settles over a lump the size of a pig, with quills coming through it everywhere. It will never keep the rain out again, so you leave it where it is. Inside the lump is an extremely annoyed porcupine. Now you can see where it is, you can walk round it.' : 'An extremely annoyed porcupine appears in the straw, every quill outlined. It is the size of a pig. Now you can see it, you can walk round it.'} Underneath it, where it was sitting, is a ring of keys.`],
     choices: [
       { text: 'Hook the keys out from under it with your pole', to: 'keys', if: { item: 'pole' } },
       { text: 'Lure it off the keys with your rations', to: 'keys', if: { item: 'rations' }, effects: [{ lose: 'rations' }] },
@@ -202,7 +203,7 @@ export const SECTIONS = {
   aviary_in: {
     text: ['Inside the cage, the ostrich is up on its platform, and it is not happy to see you. The egg must be up there with it. Somewhere. Invisible.'],
     choices: [
-      { text: 'Feel around the platform for the egg', test: { stat: 'Dex', dd: 12, skill: ['skulduggery'], mods: [{ if: { anyItem: ['pocketsand'] }, dd: 8 }, { if: { flag: 'flour' }, dd: 8 }] },
+      { text: 'Feel around the platform for the egg', test: { stat: 'Dex', dd: 12, skill: ['skulduggery'], mods: [{ if: { anyItem: ['pocketsand', 'tent'] }, dd: 8 }, { if: { flag: 'flour' }, dd: 8 }] },
         crit: { text: 'Your hand closes on the egg first time. It is warm, and heavy, and you can feel something inside it turning over in its sleep.' },
         critFail: { text: 'You feel around the platform, and find something warm, round and heavy. It isn’t the egg. The ostrich lets you know what it is.' },
         pass: 'egg', fail: 'ostrich_fight' },
@@ -230,6 +231,7 @@ export const SECTIONS = {
       special: [
         { label: 'Throw flour at the noise', if: { flag: 'flour' }, flag: 'ostFloured', text: 'A white ostrich appears, coughing.', reveal: true },
         { label: 'Splash it with a bucket of water', if: { item: 'bucket' }, flag: 'ostWet', text: 'Water runs off an ostrich-shaped nothing, and for a moment, you can see its outline.', reveal: true },
+        { label: 'Throw your tent over it', if: { item: 'tent' }, flag: 'ostTent', text: 'Your tent comes down over something tall and furious, and for once the ostrich has a shape: a canvas one, with legs.', reveal: true },
       ],
     },
   },
@@ -265,6 +267,7 @@ export const SECTIONS = {
       monsters: [ape], distance: 1, win: 'ape_down', flee: { to: 'big_top', label: 'Run into the crowd' },
       special: [
         { label: 'Throw flour at the smell', if: { flag: 'flour' }, flag: 'apeFloured', text: 'A white, ape-shaped cloud appears, roaring. Now you can see what you’re hitting.', reveal: true },
+        { label: 'Throw your tent over it', if: { item: 'tent' }, flag: 'apeTent', text: 'Your tent comes down over the smell, and the ape has a shape at last: a huge, lumpy, canvas-coloured one, roaring.', reveal: true },
         { label: 'Follow it by smell', if: { any: [{ skill: 'survival' }, { feature: 'hunter' }] }, flag: 'apeSniffed', text: 'You close your eyes and track it by its stink. There.', reveal: true },
       ],
     },
@@ -275,29 +278,39 @@ export const SECTIONS = {
     choices: [{ text: 'Back to the ring', to: 'big_top' }],
   },
   caravan: {
-    text: ['The professor’s caravan is a cramped wooden box full of velvet, posters and a small iron safe. On the desk lies an open ledger of takings: SEE NOTHING, five gold, a thousand times over.'],
+    text: (c) => [
+      'The professor’s caravan is a cramped wooden box full of velvet, posters and a small iron safe. On the desk lies an open ledger of takings: SEE NOTHING, five gold, a thousand times over.',
+      c.flags.caravanLocked ? 'The door is padlocked, from the inside.' : c.flags.padlockUsed && !c.flags.safe && !c.flags.profDown && !c.flags.profCame ? 'Somewhere outside, somebody is looking for a spare key.' : '',
+    ].filter(Boolean),
     choices: [
+      { text: 'Padlock the door behind you, so nobody walks in on you', to: 'caravan', if: { item: 'padlock' }, effects: [{ flag: 'caravanLocked' }, { flag: 'padlockUsed' }], show: { none: [{ flag: 'padlockUsed' }, { flag: 'safe' }, { flag: 'profDown' }] } },
       { text: 'Open the safe with the keys', to: 'safe', if: { flag: 'keys', flagText: 'the keys' }, show: { notFlag: 'safe' } },
       { text: 'Pick the safe', test: { stat: 'Dex', dd: 12, skill: ['skulduggery'] },
         crit: { text: 'The safe opens, and inside the safe is a smaller safe, with the good money in it, which opens too.', effects: [{ gold: 30 }] },
         critFail: { text: 'You crack the safe, and inside it is a smaller safe, and inside that a smaller one, and you are on the fifth safe when you hear the caravan door.' },
         pass: 'safe', fail: 'professor', if: { item: 'tools' }, show: { notFlag: 'safe' } },
       { text: 'Cast Knock on the safe', cast: 'knock', pass: 'safe', fail: 'professor', show: { notFlag: 'safe' } },
-      { text: 'Back to the ring', to: 'big_top' },
+      { text: 'Back to the ring', to: 'big_top', effects: [{ unflag: 'caravanLocked' }] },
     ],
   },
   safe: {
-    on: [{ flag: 'safe' }, { gold: 180 }],
+    on: [{ flag: 'safe' }, { gold: 180 }, { unflag: 'caravanLocked' }],
     text: ['The safe holds a season’s takings from people paying to see nothing. You leave him the nothing.'],
     choices: [{ text: 'Back to the ring', to: 'big_top' }],
   },
   professor: {
-    redirect: [{ if: { flag: 'profDown' }, to: 'safe_jam' }],
+    redirect: [{ if: { flag: 'profDown' }, to: 'safe_jam' }, { if: { flag: 'caravanLocked' }, to: 'caravan_rattled' }],
+    on: [{ flag: 'profCame' }],
     text: ['Professor Peculius catches you in the act. He doesn’t shout. He sweeps back his cape, and his hands start to glow. “My animals,” he says, “are invisible. I am merely very hard to see coming.”'],
     fight: {
       monsters: [{ name: 'Professor Peculius', lvl: 5, range: 'medium', dmg: '10', note: 'Showman and wizard; casts arcane bolt (10 damage)' }],
       distance: 1, win: 'professor_down', flee: { to: 'big_top', label: 'Lose yourself in the crowd' },
     },
+  },
+  caravan_rattled: {
+    on: [{ unflag: 'caravanLocked' }],
+    text: ['The safe stays shut. Behind you, the caravan door rattles. Somebody outside tries it, says a word they don’t use in the ring, and goes off to find the spare key. You haven’t got long.'],
+    choices: [{ text: 'Back to the safe', to: 'caravan' }],
   },
   safe_jam: {
     text: ['The safe stays shut. It was built by someone who expected people like you. The professor’s empty cape watches you from the floor.'],

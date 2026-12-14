@@ -27,7 +27,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Join the queue', to: 'queue' },
       { text: 'Go round to the delivery entrance', to: 'delivery' },
-      { text: 'Climb in through a window', test: { as: ['climb'], stat: 'Str', dd: 10, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 6 }] },
+      { text: 'Climb in through a window', test: { as: ['climb'], stat: 'Str', dd: 10, skill: ['athletics'], mods: [{ if: { item: 'rope' }, dd: 8 }, { if: { item: 'climbing' }, dd: 6 }] },
         crit: { text: 'A pigeon on the ledge has to move for you. Through the window, on a clerk’s desk, is a tin marked TEA FUND, and the clerk is at lunch.', effects: [{ gold: 20 }] },
         critFail: { text: 'You climb the wall with great skill, to the one window in the building with a clerk sitting in it.' },
         pass: 'archive', fail: 'window_fall' },

@@ -20,7 +20,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Knock at the front door', to: 'hall' },
       { text: 'Go round to the cellar door', to: 'cellar' },
-      { text: 'Climb the ivy to the east wing', test: { as: ['climb'], stat: 'Str', dd: 6, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb the ivy to the east wing', test: { as: ['climb'], stat: 'Str', dd: 6, skill: ['athletics'], mods: [{ if: { item: 'climbing' }, dd: 4 }] },
         crit: { text: 'You go up the ivy like a burglar in a ballad. In a gutter on the way, you find a gold cufflink, which must have come off some young lord who once climbed down it in a hurry.', effects: [{ gold: 8 }] },
         critFail: { text: 'You climb the ivy with great confidence, and find out halfway that it is mostly a very old wasps’ nest, holding hands.' },
         pass: 'bathroom', fail: 'ivy_fall' },

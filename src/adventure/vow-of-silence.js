@@ -28,7 +28,7 @@ export const SECTIONS = {
         crit: { text: 'Your mime is so holy that the porter weeps silently, and gives you a habit that actually fits, and a biscuit.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You mime taking holy orders. The porter watches, and then mimes back, very clearly, that you have just mimed a goat.' },
         pass: 'gate_in', fail: 'gate_shut', show: { notFlag: 'inside' } },
-      { text: 'Climb the wall round the back', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb the wall round the back', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { item: 'rope' }, dd: 6 }, { if: { item: 'climbing' }, dd: 4 }] },
         crit: { text: 'You go over the wall like a cat, and land on the far side without a sound. A real cat, sitting on the wall, looks at you with professional respect.' },
         critFail: { text: 'At the top of the wall, you sit down on a beehive.', effects: [{ add: ['noise', 1], msg: 'Somewhere in the abbey, a door opens, and closes, very quietly.', kind: 'bad' }] },
         pass: 'cloister', fail: 'wall_fall', show: { notFlag: 'inside' } },
@@ -52,7 +52,7 @@ export const SECTIONS = {
   wall: {
     text: ['The back wall of the abbey is old stone, ten feet high, mossy and quiet.'],
     choices: [
-      { text: 'Climb it', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb it', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { item: 'rope' }, dd: 6 }, { if: { item: 'climbing' }, dd: 4 }] },
         crit: { text: 'You go over the wall like a cat, and land on the far side without a sound. A real cat, sitting on the wall, looks at you with professional respect.' },
         critFail: { text: 'At the top of the wall, you sit down on a beehive.', effects: [{ add: ['noise', 1], msg: 'Somewhere in the abbey, a door opens, and closes, very quietly.', kind: 'bad' }] },
         pass: 'cloister', fail: 'wall_fall' },
@@ -159,6 +159,7 @@ export const SECTIONS = {
         pass: 'cellar', fail: 'wrong_sign', show: { notFlag: 'knowsSignal' } },
       { text: 'Cast Tongues on yourself, and read the monks’ sign language like a book', cast: 'tongues', pass: 'signs_read', fail: 'wrong_sign', critFail: 'signs_silent', show: { notFlag: 'knowsSignal' } },
       { text: 'Throw your voice into the refectory, where nobody has spoken for forty years', cast: 'voice', pass: 'voice_lure', fail: 'door_noticed' },
+      { text: 'Let your rat loose at the doorkeeper’s feet', to: 'rat_loose', if: { item: 'rat' }, show: { notFlag: 'knowsSignal' } },
       { text: 'Wait till he dozes, oil the hinges with your flask of oil, and slip in without a creak', test: { stat: 'Dex', dd: 6, skill: ['skulduggery'] },
         crit: { text: 'You oil the hinges, and the monk’s sandals while you’re there. He slides gently off his stool in his sleep, and doesn’t wake.' },
         critFail: { text: 'You oil the hinges beautifully. The door doesn’t creak. The floor, which you have also oiled, makes a different noise when you land on it.', effects: [{ add: ['noise', 1], msg: 'Somewhere in the abbey, a door opens, and closes, very quietly.', kind: 'bad' }] },
@@ -254,6 +255,11 @@ export const SECTIONS = {
   signs_silent: {
     text: ['Your god scorns you. Instead of speaking every language, you can’t make a sound at all for five minutes. In the Abbey of St Shush, nobody notices the difference.'],
     choices: [{ text: 'Back to the cloister', to: 'cloister' }],
+  },
+  rat_loose: {
+    on: [{ lose: 'rat' }],
+    text: ['Your rat runs over the doorkeeper’s sandals. He wants to scream. He has taken a vow. His face goes through forty years of not screaming in about four seconds, and then he is off across the cloister after the rat, habit hitched up to his knees, in total silence. You go down the cellar stairs alone.'],
+    choices: [{ text: 'Go down to the cellar', to: 'cellar' }],
   },
   voice_lure: {
     text: ['“Pass the salt,” says a voice in the refectory, clear as a bell. For a moment the whole abbey holds its breath. Then the doorkeeper is off across the cloister at a run, with every other monk in the place, to find out who spoke. You go down the cellar stairs alone.'],

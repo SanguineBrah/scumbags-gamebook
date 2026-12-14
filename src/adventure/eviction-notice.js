@@ -125,13 +125,13 @@ export const SECTIONS = {
     ],
     choices: [
       { text: 'Knock on the door', to: 'door' },
-      { text: 'Climb the outside to the top', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['climbing', 'rope', 'spikes'] }, dd: 4 }] },
+      { text: 'Climb the outside to the top', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { item: 'rope' }, dd: 6 }, { if: { anyItem: ['climbing', 'spikes'] }, dd: 4 }] },
         crit: { text: 'The kobolds on the slits are still loading when you go past. One of them waves before it remembers whose side it’s on.' },
         critFail: { text: 'You put your foot on a cartwheel to climb, and the cartwheel is a real one, and it turns.' },
         pass: 'apex', fail: 'slingers' },
       { text: 'Cast Chosen on yourself, then climb the outside while the sling stones swerve', cast: 'chosen', pass: 'apex', fail: 'slingers', critFail: 'pariah_climb' },
-      { text: 'Cast Hellfire on it', cast: 'hellfire', pass: 'hellfire', fail: 'pyramid', critFail: 'pyramid_sanctuary', show: { none: [{ flag: 'kobsLeave' }, { flag: 'kobsStay' }] } },
-      { text: 'Set fire to it', to: 'burn', if: { fire: true }, show: { none: [{ flag: 'kobsLeave' }, { flag: 'kobsStay' }] } },
+      { text: 'Cast Hellfire on it', cast: 'hellfire', pass: 'hellfire', fail: 'pyramid', critFail: 'pyramid_sanctuary', show: { none: [{ flag: 'kobsLeave' }, { flag: 'kobsStay' }, { flag: 'kobsHome' }] } },
+      { text: 'Set fire to it', to: 'burn', if: { fire: true }, show: { none: [{ flag: 'kobsLeave' }, { flag: 'kobsStay' }, { flag: 'kobsHome' }] } },
       { text: 'Shoot back at the slingers', to: 'slingers', if: { ranged: true }, show: { notFlag: 'slingersDown' } },
     ],
   },
@@ -247,7 +247,7 @@ export const SECTIONS = {
   },
   council: {
     text: (c) => c.flags.councilDone
-      ? [c.flags.kobsStay ? 'The council floor is loud now. The kobolds are planning a party.' : c.flags.kobsBeaten ? 'The council floor is empty. The kobolds have gone.' : 'The council floor is quiet now. The kobolds are packing.']
+      ? [c.flags.kobsStay ? 'The council floor is loud now. The kobolds are planning a party.' : c.flags.kobsBeaten ? 'The council floor is empty. The kobolds have gone.' : c.flags.kobsHome ? 'The council floor is empty. Everybody is out on Grimsby Common with a bucket.' : 'The council floor is quiet now. The kobolds are packing.']
       : c.flags.snikAngry ? ['Grandmother Snik is waiting for you at the head of the table, ladle in hand. Thirty kobolds turn round on their buckets. “Back again,” she says. “Say your piece, then. Quickly.”']
       : [
         'The middle floor is a meeting hall. Thirty kobolds sit on upturned buckets, arguing about the rent. At the head of the table, in a shawl and spectacles, sits Grandmother Snik, the oldest kobold anyone has ever seen. She raps the table with a ladle, and the room goes silent.',
@@ -259,6 +259,7 @@ export const SECTIONS = {
         crit: { text: 'You make the Counting House sound so wonderful that Grandmother Snik puts a deposit down on the spot, in a sock.', effects: [{ gold: 20 }] },
         critFail: { text: 'You get carried away describing the Counting House and mention the ghost, the mimic, the militant bureaucrat and the fishwife in the sewer, in that order.' },
         pass: 'new_home', fail: 'snik_angry', show: { notFlag: 'councilDone' } },
+      { text: 'Offer to dig their old warren out again, with your shovel', to: 'warren_offer', if: { item: 'shovel' }, show: { flag: 'knowsWarren', notFlag: 'councilDone' } },
       { text: 'Read out Grimsby’s eviction notice', to: 'snik_angry', show: { notFlag: 'councilDone' } },
       { text: 'Climb up to the top floor', to: 'apex' },
       { text: 'Go back down', to: 'inside' },
@@ -272,6 +273,11 @@ export const SECTIONS = {
   new_home: {
     on: [{ flag: 'councilDone' }, { flag: 'kobsLeave' }],
     text: (c) => [`You describe the Counting House: ${COUNTING_HOUSE(c)}. Grandmother Snik’s eyes gleam behind her spectacles. “How much?” she asks. “Free,” you say. ${pastFlag(c, 'death-and-taxes', 'vaneServes') ? '“The last owner works for me now.”' : '“The last owner is beyond collecting.”'} The room erupts. Kobolds begin packing at once. Snik pats your hand. “Take what you want from upstairs,” she says. “Except the jar.”`],
+    choices: [{ text: 'Climb up to the top floor', to: 'apex' }],
+  },
+  warren_offer: {
+    on: [{ flag: 'councilDone' }, { flag: 'kobsHome' }],
+    text: ['You tell Grandmother Snik you know where her warren is, and you have a shovel. She looks at the shovel for a long time. “Grimsby filled it in with a cart,” she says. “It took him a week.” “Thirty kobolds and a shovel,” you say. “One night.” She raps the table with her ladle. “Dig,” she says. In five minutes the council hall is empty, and thirty kobolds are trooping out to Grimsby Common with their buckets. Snik pats your hand on her way past. “Take something from upstairs,” she says. “Not the jar.”'],
     choices: [{ text: 'Climb up to the top floor', to: 'apex' }],
   },
   snik_angry: {
@@ -320,7 +326,7 @@ export const SECTIONS = {
   payday: {
     end: 'victory',
     on: [
-      { if: { any: [{ flag: 'kobsLeave' }, { flag: 'kobsBeaten' }, { flag: 'burnt' }] }, gold: 300, uncapped: true, msg: 'Lord Grimsby pays your fee, holding the purse at arm’s length.' },
+      { if: { any: [{ flag: 'kobsLeave' }, { flag: 'kobsBeaten' }, { flag: 'kobsHome' }, { flag: 'burnt' }] }, gold: 300, uncapped: true, msg: 'Lord Grimsby pays your fee, holding the purse at arm’s length.' },
       { if: { notFlag: 'kobsStay' }, sell: { item: 'deed', gold: 150, text: 'Grimsby buys the deed back from you, in a hurry, before anyone else sees it' } },
       { sell: { item: 'savings', gold: 150, text: 'You break open the kobolds’ savings jar' } },
     ],
@@ -331,6 +337,8 @@ export const SECTIONS = {
           ? 'You tell Lord Grimsby that the square is common land, the kobolds are commoners, and he has been charging illegal rent for twelve years. He goes a colour you’ve never seen on a human face and refuses to pay you. The kobolds throw a party in the square that lasts three days.'
           : c.flags.kobsLeave
             ? `The pyramid rolls out of Middle Whelping at dawn, heading for Gallows Hill, ${c.flags.trollJammed ? 'pulled on ropes by thirty kobolds (the treadmill is still full of your spikes),' : c.flags.trollFriend ? 'with Gnasher, now on a proper wage, at the wheel,' : 'with Gnasher at the wheel,'} and Grandmother Snik waving from the top. Lord Grimsby pays you, and never finds out where they went.`
+            : c.flags.kobsHome
+              ? 'You spend the night on Grimsby Common with thirty kobolds and your shovel. By dawn the warren is open again, and the pyramid in the square is empty. Lord Grimsby pays you, and only finds out where the kobolds went when the foundations of his hunting lodge start to sink.'
             : c.flags.kobsBeaten
               ? 'The kobolds are gone. Lord Grimsby pays you, eventually, after counting it twice.'
               : 'The pyramid is still in the square, and the kobolds are still in it. Lord Grimsby pays you nothing, and says so, loudly, from a safe distance.',

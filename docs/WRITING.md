@@ -74,6 +74,19 @@ holding this expect it to help here? If so, give it a choice. A rope in front of
 in front of a mousetrap, rations in front of a hungry animal, a mirror in front of a vampire, glue
 in front of anything that wobbles. Items can be a choice of their own (`if: { item }`) or make a
 test easier (`mods`). The cheaper the item, the more it should be rewarded for being remembered.
+
+Let the right tool beat the nearly-right one, so that no item is simply a worse copy of another.
+Mods apply in order and the last match wins, so list the weaker tool first:
+
+- **Climbing up:** climbing gear lowers the die two steps, a rope one (a rope needs something to
+  hang from). Spikes count as gear. Climbing *down*, a rope is as good as gear. A rope doesn't
+  help you climb a rope, and nothing helps on a staircase.
+- **Digging soft ground:** a shovel lowers the die two steps; a mining pick will do, at the base
+  die. A pick earns its keep on stone, doors and anything that needs levering.
+- Rarely carried items (tent, padlock, rat, holy water, shovel) deserve a choice wherever they
+  would plainly help: canvas over something invisible, a padlock on a door you want shut behind
+  you, a rat where somebody can't scream, holy water where the dead are, a shovel where earth is
+  in the way.
 `node tools/affordances.mjs` lists what each adventure uses and never uses.
 
 ## Consistency
@@ -118,7 +131,7 @@ its kinds in `as` instead of listing professions by hand (`src/engine/kinds.js`)
 
 - `climb`: woodcutters. Any climb up or down a wall, tree, rope, chimney, scaffold, giant furniture
   or steps too tall to walk up. Ordinary stairs aren't a climb. Climbing gear or a rope usually
-  lowers the difficulty die as well; a skilled climber with gear gets both.
+  lowers the difficulty die as well (see Items); a skilled climber with gear gets both.
 - `lasso`: hunters. Throwing a rope round something.
 - `stalk`: hunters. Getting past or hiding from an animal, beast or giant that would notice you.
 - `forgery`: envoys. Faking a document or a signature.

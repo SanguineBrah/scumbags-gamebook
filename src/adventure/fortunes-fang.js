@@ -294,6 +294,7 @@ export const SECTIONS = {
         critFail: { text: 'You hammer in the first spike, and hit your thumb, and say a word you learnt from a sailor. Inside the coffin, the snoring stops.' },
         pass: 'coffin_sealed', fail: 'count_wakes', if: { item: 'spikes' }, show: { atLeast: ['hour', 4], notFlag: 'countAwake' }, effects: [{ lose: 'spikes' }] },
       { text: 'Glue the coffin lid shut', to: 'coffin_sealed', if: { item: 'glue' }, effects: [{ lose: 'glue' }], show: { atLeast: ['hour', 4], notFlag: 'countAwake' } },
+      { text: 'Sprinkle your holy water in a ring round the coffin', to: 'coffin_ringed', if: { item: 'holywater' }, effects: [{ lose: 'holywater' }], show: { atLeast: ['hour', 4], notFlag: 'countAwake' } },
       { text: 'Tiptoe past the coffin to the bank', test: { stat: 'Dex', dd: 6, skill: ['skulduggery'] },
         crit: { text: 'On the way past, you steal the Count’s cufflinks from the side table, where he left them before bed.', effects: [{ gold: 15 }] },
         critFail: { text: 'You tiptoe past the coffin, and your stomach rumbles, louder than you knew a stomach could.' },
@@ -344,6 +345,11 @@ export const SECTIONS = {
   },
   mirror: {
     text: ['You hold up the mirror. Count Fortunato looks into it and sees the room, the candles, the table, and no Count Fortunato at all. “No,” he whispers. “I’m… I’m not even here.” He sits down on the floor with his head in his hands and refuses to talk to anyone about anything. He’ll be like that for days.'],
+    choices: [{ text: 'Open the bank', to: 'bank' }],
+  },
+  coffin_ringed: {
+    on: [{ flag: 'countLocked' }],
+    text: ['You sprinkle the holy water round the dais in a careful ring. Inside the coffin, the snoring turns into the noise people make when a dream goes wrong. Whatever he does at dusk, he won’t be crossing that.'],
     choices: [{ text: 'Open the bank', to: 'bank' }],
   },
   coffin_sealed: {

@@ -58,7 +58,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Join the queue at the front door', to: 'doorman' },
       { text: 'Try the kitchen door', to: 'kitchen_door' },
-      { text: 'Climb the builders’ scaffolding to the roof', test: { as: ['climb'], stat: 'Str', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
+      { text: 'Climb the builders’ scaffolding to the roof', test: { as: ['climb'], stat: 'Str', dd: 12, skill: ['athletics'], mods: [{ if: { item: 'rope' }, dd: 10 }, { if: { item: 'climbing' }, dd: 8 }] },
         crit: { text: 'You go up the scaffolding like a steeplejack. At the top, a builder’s lunch tin is waiting on a plank. It has a pie in it, and the builder isn’t.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You climb with great confidence for forty feet, and then the scaffolding turns out to be held together with string and optimism, and you are out of both.' },
         pass: 'roof', fail: 'scaffold_fall' },
@@ -152,7 +152,7 @@ export const SECTIONS = {
   kitchen: {
     text: ['The kitchen is the only room in Highmore Spire with a normal ceiling. In the corner, a dumbwaiter hangs in a dark shaft that runs eighty feet straight up. A narrow servants’ stair leads to the Long Hall.'],
     choices: [
-      { text: 'Climb the dumbwaiter rope', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
+      { text: 'Climb the dumbwaiter rope', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { item: 'climbing' }, dd: 4 }] },
         crit: { text: 'You go up the rope hand over hand, and on the way you pass a shelf in the shaft where a footman has been hiding stolen spoons. They’re silver.', effects: [{ gold: 10 }] },
         critFail: { text: 'You climb the dumbwaiter rope, which, you remember too late, is attached to the dumbwaiter.' },
         pass: 'vault_shaft', fail: 'shaft_fall' },
@@ -265,7 +265,7 @@ export const SECTIONS = {
         pass: 'painter_down', fail: 'painter_stuck', show: { notFlag: 'painterDown' } },
       { text: 'Lower him on your rope', to: 'painter_down', if: { item: 'rope' }, show: { notFlag: 'painterDown' } },
       { text: 'Climb the painter’s ladder to the top of the frame', to: 'frame_top', show: { flag: 'painterDown', notFlag: 'gotKey' } },
-      { text: 'Climb to the top of the frame', test: { as: ['climb'], stat: 'Dex', dd: 12, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 8 }] },
+      { text: 'Climb to the top of the frame', test: { as: ['climb'], stat: 'Dex', dd: 12, skill: ['athletics'], mods: [{ if: { item: 'rope' }, dd: 10 }, { if: { item: 'climbing' }, dd: 8 }] },
         crit: { text: 'You go up the frame like a squirrel up a tree, using the Lord’s painted chins as handholds. There are plenty of those.' },
         critFail: { text: 'You climb up the canvas, using the Lord’s painted nose as a foothold, and put your boot straight through it.', effects: [{ gold: -5, msg: 'Signor Vertigo will need paying to touch it up. You leave him what you can.', kind: 'bad' }] },
         pass: 'frame_top', fail: 'frame_fall', show: { none: [{ flag: 'gotKey' }, { flag: 'painterDown' }] } },
@@ -372,7 +372,7 @@ export const SECTIONS = {
         crit: { text: 'You unlock it with the poise of a ballerina, and on the top of the door frame, while you’re up there, you find a little stack of gold coins somebody left on the lintel for luck. You take the luck.', effects: [{ gold: 5 }] },
         critFail: { text: 'You reach up, and up, and up, and find that the stilts don’t.' },
         pass: 'vault', fail: 'stilt_fall', if: { item: 'vaultkey' }, show: STILTS },
-      { text: 'Climb up and unlock it', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { anyItem: ['rope', 'climbing', 'pole', 'spikes'] }, dd: 4 }] },
+      { text: 'Climb up and unlock it', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { item: 'rope' }, dd: 6 }, { if: { anyItem: ['climbing', 'pole', 'spikes'] }, dd: 4 }] },
         crit: { text: 'You climb up the door, unlock it and ride it open like a gate, which is the most fun you’ve had in years.' },
         critFail: { text: 'You get to the top, put the key in, turn it, and the door swings open with you still on it. Then it swings shut.' },
         pass: 'vault', fail: 'door_fall', if: { item: 'vaultkey' } },

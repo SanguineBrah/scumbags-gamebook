@@ -14,6 +14,7 @@ const LINES = {
       : n('hour') >= 4 ? 'You kept a vampire up past his bedtime.' : 'You played at a vampire’s casino and left with your neck.',
   'mothers-kitchen': (p) => p('sold_turnip') ? 'You stole a golden turnip back out of a giant’s kitchen.' : 'You crossed a giant’s kitchen, and came back without the turnip.',
   'eviction-notice': (p) => p('kobsLeave') ? 'You rehoused thirty kobolds in a dead moneylender’s counting house.'
+    : p('kobsHome') ? 'You dug thirty kobolds back into the warren their landlord had filled in.'
     : p('kobsStay') ? 'You took the kobolds’ side, and the landlord never paid you.'
       : p('burnt') ? 'You burnt down a kobold siege-pyramid, for a fee.'
         : p('kobsBeaten') ? 'You evicted a kobold siege-pyramid by force.' : 'You failed to evict a kobold siege-pyramid.',

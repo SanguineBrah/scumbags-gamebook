@@ -128,10 +128,14 @@ export const SECTIONS = {
         crit: { text: 'You time it perfectly. It makes a noise like a cricket bat, and somewhere in the crowd a man shouts “Shot!”' },
         critFail: { text: 'You stick the pole out with great confidence, and the vicar, standing behind you, walks into the other end.', effects: [{ gold: -5, msg: 'The vicar wants something for the collection plate.', kind: 'bad' }] },
         pass: 'leader_tripped', fail: 'pole_snapped', if: { item: 'pole' } },
-      { text: 'Dig a hole where they land by the mill', test: { stat: 'Str', dd: 8, skill: ['bruteforce'] },
+      { text: 'Dig a hole where they land by the mill', test: { stat: 'Str', dd: 10, skill: ['bruteforce'], mods: [{ if: { item: 'shovel' }, dd: 6 }] },
         crit: { text: 'You dig the hole in record time, and strike a lost purse that somebody buried by the mill and forgot about.', effects: [{ gold: 10 }] },
         critFail: { text: 'You dig a lovely hole, three feet deep, and stand back to admire it. You are standing in it when the boots land.' },
-        pass: 'leader_tripped', fail: 'chase_miss', if: { anyItem: ['shovel', 'pick'] } },
+        pass: 'leader_tripped', fail: 'hole_miss', if: { anyItem: ['shovel', 'pick'] } },
+      { text: 'Pitch your tent where they land by the mill, and let them run into it', test: { stat: 'Dex', dd: 8, skill: ['survival'] },
+        crit: { text: 'You pitch it so well that the legs run in at the door and straight out of the back, wearing it. They go down in a heap of canvas and guy ropes.' },
+        critFail: { text: 'You pitch your tent by the mill, and crawl inside to check it’s straight. That’s where you are when the boots land.', effects: [{ damage: 'd4', from: 'The boots' }] },
+        pass: 'leader_tripped', fail: 'tent_miss', if: { item: 'tent' } },
       { text: 'Ask the fiddler to play a jig: no pair of legs can resist a jig', to: 'jig', show: { notFlag: 'jigTried' } },
       { text: 'Throw yourself at them', test: { stat: 'Dex', dd: 12, skill: ['athletics'] },
         crit: { text: 'You hit them at full stride and cling on. For one glorious second you travel seven leagues as well, and see the sea. Then they turn round to deal with you.' },
@@ -152,6 +156,16 @@ export const SECTIONS = {
   pole_snapped: {
     on: [{ flag: 'chased' }, { lose: 'pole' }],
     text: ['The legs hit your pole and snap it in two, without breaking stride. You are left holding five feet of pole and a strong sense of having been outrun.'],
+    choices: [{ text: 'Try something else', to: 'chase' }],
+  },
+  hole_miss: {
+    on: [{ flag: 'chased' }],
+    text: ['The boots land a yard short of your hole, and are gone again before you’ve climbed out of it.'],
+    choices: [{ text: 'Try something else', to: 'chase' }],
+  },
+  tent_miss: {
+    on: [{ flag: 'chased' }],
+    text: ['The boots land on your tent, flatten it, and are gone. The gust of wind they leave behind takes the tent with it, as far as the churchyard. You fetch it back out of a yew tree.'],
     choices: [{ text: 'Try something else', to: 'chase' }],
   },
   chase_miss: {

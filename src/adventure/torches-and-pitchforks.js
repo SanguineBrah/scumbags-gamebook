@@ -8,6 +8,7 @@ const REUNION = (c) => {
   const p = (f) => pastFlag(c, 'eviction-notice', f);
   if (p('burnt')) return 'He brightens when he sees you. “The one who burnt the kobolds out! Splendid. I asked for you specifically. Nobody else would come.”';
   if (p('kobsStay')) return 'He goes pale when he sees you. “You,” he says. “The one with the deed. The commoner-lover. I’d sooner hire a kobold.” He looks round the empty inn. “I have asked every kobold.”';
+  if (p('kobsHome')) return '“Ah. The eviction specialist,” he says, when he sees you, not warmly. “You got my kobolds out of the square. Under my hunting lodge, it turns out. It’s sinking.” He sighs. “You’re cheap, at least. Get me past my tenants.”';
   if (p('kobsLeave') || p('kobsBeaten')) return '“Ah. The eviction specialist,” he says, when he sees you. “You got rid of my kobolds. Now get me past my tenants. It’s practically the same job.”';
   if (didAdventure(c, 'eviction-notice')) return 'He squints at you. “Middle Whelping,” he says. “You were the one who did nothing whatsoever about my kobolds. Well, you’re cheap, at least. Everyone else has said no.”';
   return '';
@@ -32,6 +33,7 @@ export const SECTIONS = {
     ].filter(Boolean),
     choices: [
       { text: 'Have the chaplain bless your weapon (20GP)', to: 'blessed', if: { gold: 20 }, show: { notFlag: 'blessedWeapon' } },
+      { text: 'Anoint your weapon with your own holy water', to: 'anointed', if: { item: 'holywater' }, show: { notFlag: 'blessedWeapon' } },
       { text: 'Fill your bucket at the trough and bless the water', cast: 'bless', pass: 'bucket_blessed', fail: 'bucket_fizzle', critFail: 'bucket_oil', if: { item: 'bucket' }, show: { notFlag: 'holyBucket' } },
       { text: 'Ask Grimsby exactly what the tenants want', to: 'grimsby_talk', show: { notFlag: 'knowsDeposits' } },
       { text: 'Set out across the moor', to: 'moor' },
@@ -40,6 +42,11 @@ export const SECTIONS = {
   blessed: {
     on: [{ gold: -20 }, { flag: 'blessedWeapon' }],
     text: ['The chaplain blesses your weapon, then charges you for the holy water, then blesses the receipt. Your weapon hums faintly. Ghosts won’t like it.'],
+    choices: [{ text: 'Back to the bar', to: 'start' }],
+  },
+  anointed: {
+    on: [{ lose: 'holywater' }, { flag: 'blessedWeapon' }],
+    text: ['You pour your holy water along your weapon, slowly, so none of it goes to waste. It hums faintly. In the back room, the chaplain watches you do it, and looks as if he has been cheated at cards.'],
     choices: [{ text: 'Back to the bar', to: 'start' }],
   },
   bucket_blessed: {
