@@ -36,8 +36,8 @@ export const SECTIONS = {
     ],
     choices: [
       { text: 'Walk through the flies', to: 'flies_fight', show: { notFlag: 'fliesGone' } },
-      { text: 'Smoke them out', to: 'flies_smoked', if: { fire: true }, show: { notFlag: 'fliesGone' } },
-      { text: 'Blow them away with your bellows', to: 'flies_smoked', if: { item: 'bellows' }, show: { notFlag: 'fliesGone' } },
+      { text: 'Light a fire of damp windfalls, and smoke them out', to: 'flies_smoked', if: { fire: true }, show: { notFlag: 'fliesGone' } },
+      { text: 'Blow them away with your bellows', to: 'flies_blown', if: { item: 'bellows' }, show: { notFlag: 'fliesGone' } },
       { text: 'Go round the long way', to: 'long_way', show: { notFlag: 'fliesGone' } },
       { text: 'Into the trees', to: 'clearing', show: { flag: 'fliesGone' } },
       { text: 'Give up and go back to the Guild', to: 'festival' },
@@ -49,7 +49,12 @@ export const SECTIONS = {
   },
   flies_smoked: {
     on: [{ flag: 'fliesGone' }],
-    text: ['The fruit flies take one sniff and leave for somewhere with less going on.'],
+    text: ['You heap up damp windfalls and set light to them. They don’t burn so much as sulk, and the smoke rolls through the orchard, thick and sour. The fruit flies take one sniff and leave for somewhere with less going on.'],
+    choices: [{ text: 'Into the trees', to: 'clearing' }],
+  },
+  flies_blown: {
+    on: [{ flag: 'fliesGone' }],
+    text: ['You work the bellows, and the cloud of fruit flies goes rolling away between the trees like a lost hat, and doesn’t come back.'],
     choices: [{ text: 'Into the trees', to: 'clearing' }],
   },
   flies_gone: {
