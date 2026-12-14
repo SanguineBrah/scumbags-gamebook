@@ -8,6 +8,8 @@ export const META = {
 
 const TICK = { add: ['time', 1] };
 const LATE = { atLeast: ['time', 4] };
+// Dogs you killed before running away stay dead (the fight remembers its wounds).
+const deadDogs = (c) => ((c.flags.wounds || {}).dogs_fight || []).filter((w) => w && w.hp <= 0).length;
 const blinkdog = { name: 'Grudge blink dog', lvl: 2, hp: 5, range: 'engaged', feats: ['tiny'], note: 'Blinks about the place (+2 to tests when being attacked); small; very rude' };
 const HOUR = (c) => ['It is noon.', 'It is one o’clock.', 'It is two o’clock.', 'It is three o’clock. One hour until the judging.', 'It is four o’clock. The judging has started.'][Math.min(4, c.flags.time || 0)];
 
@@ -96,9 +98,11 @@ export const SECTIONS = {
   },
   grudge: {
     text: (c) => [
-      'Mrs Grudge’s caravan stands behind the show tent, painted with rosettes for second place. Four grey blink dogs lie under it. Mrs Grudge sits on the step, knitting, and smiles at you with very few teeth.',
+      deadDogs(c)
+        ? 'Mrs Grudge’s caravan stands behind the show tent, painted with rosettes for second place. Three grey blink dogs lie under it. The fourth lies in the grass where you left it. Mrs Grudge sits on the step, not knitting.'
+        : 'Mrs Grudge’s caravan stands behind the show tent, painted with rosettes for second place. Four grey blink dogs lie under it. Mrs Grudge sits on the step, knitting, and smiles at you with very few teeth.',
       c.flags.knowsHabits ? 'One of the grey dogs wears a silver whistle on its collar.' : '',
-      '“Looking for something?” she says. “Shame if the favourite missed the judging. Shame for him. I’d pay two hundred and fifty to make sure he does.”',
+      deadDogs(c) ? '“You,” she says. “Come back to finish the job?”' : '“Looking for something?” she says. “Shame if the favourite missed the judging. Shame for him. I’d pay two hundred and fifty to make sure he does.”',
     ].filter(Boolean),
     choices: [
       { text: 'Take her money, and stop looking', to: 'grudge_deal' },
@@ -116,7 +120,9 @@ export const SECTIONS = {
   },
   grudge_deal: {
     on: [{ flag: 'grudgeDeal' }, { flag: 'grudgeDone' }],
-    text: ['Mrs Grudge counts out a hundred now and promises the rest after the judging. “No hurry,” she says. “Have a cup of tea. Have several.”'],
+    text: (c) => [deadDogs(c)
+      ? 'Mrs Grudge looks at the dog in the grass, and then at you, for a long time. Then she counts out a hundred anyway, and promises the rest after the judging. “Business is business,” she says. “Have a cup of tea.”'
+      : 'Mrs Grudge counts out a hundred now and promises the rest after the judging. “No hurry,” she says. “Have a cup of tea. Have several.”'],
     choices: [{ text: 'Go back to the show at four', to: 'show' }],
   },
   grudge_cracks: {
@@ -130,7 +136,9 @@ export const SECTIONS = {
     choices: [{ text: 'Go into the square and blow it', to: 'square' }],
   },
   dogs_fight: {
-    text: ['Mrs Grudge says a word, and two of her grey blink dogs come out from under the caravan, appearing at your ankles before they’ve finished running. The other two stay where they are, to watch.'],
+    text: (c) => [deadDogs(c)
+      ? 'Mrs Grudge says a word, and the grey dog you left alive comes out from under the caravan, appearing at your ankles before it has finished running. The last two stay where they are, to watch.'
+      : 'Mrs Grudge says a word, and two of her grey blink dogs come out from under the caravan, appearing at your ankles before they’ve finished running. The other two stay where they are, to watch.'],
     fight: { outdoors: true,
       monsters: [blinkdog, blinkdog],
       win: 'dogs_down', flee: { to: 'square', label: 'Run back to the square' },
@@ -138,8 +146,10 @@ export const SECTIONS = {
     },
   },
   dogs_down: {
-    on: [{ flag: 'grudgeDone' }],
-    text: ['The grey dogs blink away under the caravan and stay there. Mrs Grudge picks up her knitting again, furious. The dog with the whistle on its collar is lying at your feet.'],
+    on: [{ flag: 'grudgeDone' }, { if: { notFlag: 'dogsFed' }, flag: 'dogsDown' }],
+    text: (c) => [c.flags.dogsDown
+      ? 'The two grey dogs lie still in the grass. The other two blink away under the caravan and stay there. Mrs Grudge puts down her knitting and stares at them, and says nothing at all. One of the dead dogs still has the whistle on its collar.'
+      : 'The grey dogs finish your rations, and blink away under the caravan to sleep it off. Mrs Grudge picks up her knitting again, furious. The dog with the whistle on its collar has dozed off at your feet.'],
     choices: [{ text: 'Take the whistle', to: 'whistle' }],
   },
   whistled: {
@@ -172,9 +182,10 @@ export const SECTIONS = {
     text: (c) => [
       c.flags.biscuit && (c.flags.time || 0) < 4
         ? 'You put Sir Biscuit on his table at five to four. He sits, perfectly still, for the first time all day, and wins Best in Show without moving a muscle.' + (c.flags.grudgeDeal ? ' Mrs Grudge’s face, when she sees him, is worth more than the money she won’t be paying you.' : '')
-        : c.flags.biscuit ? 'You bring Sir Biscuit in after the judging. Mrs Grudge’s dogs have won. The Duke takes his dog without a word, and doesn’t pay you either.' + (c.flags.grudgeDeal ? ' Mrs Grudge does, grinning.' : '')
+        : c.flags.biscuit ? (c.flags.dogsDown ? 'You bring Sir Biscuit in after the judging. Best in Show has gone to a sausage dog from Lower Waggleton. Mrs Grudge didn’t enter.' : 'You bring Sir Biscuit in after the judging. Mrs Grudge’s dogs have won.') + ' The Duke takes his dog without a word, and doesn’t pay you either.' + (c.flags.grudgeDeal ? ' Mrs Grudge does, grinning.' : '')
           : c.flags.grudgeDeal ? 'Mrs Grudge’s grey dogs take Best in Show. She pays you the rest of her money, grinning. Out in the square, a small white dog blinks onto the church roof and stays there, offended, for a week.'
-            : 'Mrs Grudge’s grey dogs take Best in Show. Sir Biscuit turns up at the Duke’s house two days later, sleeps for a week, and never forgives anybody.',
+            : c.flags.dogsDown ? 'Best in Show goes to a sausage dog from Lower Waggleton. Mrs Grudge doesn’t enter. She sits on her caravan step with her two remaining dogs, and doesn’t knit. Sir Biscuit turns up at the Duke’s house two days later, sleeps for a week, and never forgives anybody.'
+              : 'Mrs Grudge’s grey dogs take Best in Show. Sir Biscuit turns up at the Duke’s house two days later, sleeps for a week, and never forgives anybody.',
       `You leave Waggleton with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ],
   },
@@ -204,6 +215,6 @@ export const SECTIONS = {
 };
 
 export const DEATH_TEXT = [
-  'You die in Waggleton on show day. Mrs Grudge’s dogs sniff you, and take Best in Show.',
+  'You die in Waggleton on show day. A dog sniffs you on its way to Best in Show.',
   'Your adventure ends here.',
 ];
