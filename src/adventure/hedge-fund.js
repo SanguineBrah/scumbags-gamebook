@@ -105,7 +105,7 @@ export const SECTIONS = {
         pass: 'let_in', fail: 'rolling_pin' },
       { text: 'Offer her one of Old Nan’s cough sweets for that cough', to: 'mrs_asleep', if: { item: 'sweets' }, effects: [{ lose: 'sweets' }] },
       { text: 'Cast Succour on that cough', cast: 'succour', pass: 'mrs_cured', fail: 'rolling_pin', critFail: 'mrs_sneezing' },
-      { text: 'Offer her a bottle of the Shushing Liqueur', to: 'let_in', if: { item: 'liqueur' }, effects: [{ lose: 'liqueur' }] },
+      { text: 'Offer her a bottle of the Shushing Liqueur', to: 'let_in', if: { item: 'liqueur' }, effects: [{ lose: 'liqueur' }, { flag: 'gaveLiqueur' }] },
       { text: 'Go round and pick the back door', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'You pick the back door so quietly that the cat, asleep on the step, doesn’t wake up. In the larder on the way in there is a pie cooling. Some of it comes with you.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You go round the back and kneel to pick the lock. Mrs Snoad is already there, kneeling on the other side, looking at you through the keyhole.' },
@@ -145,7 +145,7 @@ export const SECTIONS = {
   },
   let_in: {
     on: [{ flag: 'mumOnSide' }],
-    text: ['Mrs Snoad looks at you for a long time. Then she lowers the rolling pin. “Somebody has to,” she says. “I’ve tried. His father tried. The Collegium tried for nine years.” She steps aside. “Wipe your feet.”'],
+    text: (c) => [`${c.flags.gaveLiqueur ? 'Mrs Snoad reads the label on the Shushing Liqueur, and her eyebrows go up. “The monks’ own,” she says. “You can’t get that.” She looks at you for a long time. Then she lowers the rolling pin. “Somebody has to help him,” she says.' : 'Mrs Snoad looks at you for a long time. Then she lowers the rolling pin. “Somebody has to,” she says.'} “I’ve tried. His father tried. The Collegium tried for nine years.” She steps aside. “Wipe your feet.”`],
     choices: [{ text: 'Into the kitchen', to: 'kitchen' }],
   },
   kitchen: {

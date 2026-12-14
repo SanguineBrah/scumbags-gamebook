@@ -80,7 +80,7 @@ export const SECTIONS = {
         crit: { text: 'You talk to it so gently that it pats your head with a bunch of bananas, and gives you one. It is the best banana you have ever eaten, and it seems pleased about that.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You hold out your hand to the golem, slowly, the way you would to a dog. You are holding a spoon.' },
         pass: 'golem_talk', fail: 'golem_panics', show: { notFlag: 'golemTrusts' } },
-      { text: 'Offer it the shelter of your tent', to: 'golem_talk', if: { item: 'tent' }, show: { notFlag: 'golemTrusts' } },
+      { text: 'Offer it the shelter of your tent', to: 'golem_talk', if: { item: 'tent' }, effects: [{ flag: 'golemTent' }], show: { notFlag: 'golemTrusts' } },
       { text: 'Cast Tongues on the golem, so it can say what it wants', cast: 'tongues', pass: 'golem_speaks', fail: 'golem_panics', critFail: 'golem_silent', show: { notFlag: 'golemTrusts' } },
       { text: 'Cast Command on it: “Come with me”', cast: 'command', pass: 'golem_commanded', fail: 'golem_panics', show: { notFlag: 'golemTrusts' } },
       { text: 'Lead it to the Duke’s hothouse, over the hill', to: 'road', show: { flag: 'golemTrusts' } },
@@ -111,7 +111,9 @@ export const SECTIONS = {
   },
   golem_talk: {
     on: [{ flag: 'golemTrusts' }],
-    text: ['You talk to it, slowly. It doesn’t speak, having no mouth, but it listens, and after a while it points: over the hill, towards a glint of glass. The Duke’s hothouse. Warm. Nobody eats anything in there except the Duke, and he only eats pineapples.'],
+    text: (c) => [c.flags.golemTent
+      ? 'You pitch your tent at the edge of the clearing and hold the flap open. The golem looks at it for a long time. Then it ducks inside, every bunch of it, out of reach of the spoons, and the tent sags round it. After a while, a hand made of bananas comes out through the flap and points: over the hill, towards a glint of glass. The Duke’s hothouse. Warm. Nobody eats anything in there except the Duke, and he only eats pineapples. You pack the tent up again. It smells of bananas now, and always will.'
+      : 'You talk to it, slowly. It doesn’t speak, having no mouth, but it listens, and after a while it points: over the hill, towards a glint of glass. The Duke’s hothouse. Warm. Nobody eats anything in there except the Duke, and he only eats pineapples.'],
     choices: [{ text: 'Back to the golem', to: 'clearing' }],
   },
   golem_panics: {

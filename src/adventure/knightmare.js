@@ -55,7 +55,7 @@ export const SECTIONS = {
         crit: { text: 'You get his chair moving so smoothly that the other old knights in the almshouse ask to come too. You say no, but they cheer him all the way out of the door.' },
         critFail: { text: 'You take hold of the chair and push. The wheel that goes the other way wins.' },
         pass: 'dunstan_comes', fail: 'dunstan_tired', show: { notFlag: 'dunstanComing' } },
-      { text: 'Rig up a litter with your pole and a blanket, and carry him', to: 'dunstan_comes', if: { item: 'pole' }, show: { notFlag: 'dunstanComing' } },
+      { text: 'Rig up a litter with your pole and a blanket, and carry him', to: 'dunstan_comes', if: { item: 'pole' }, effects: [{ flag: 'litter' }], show: { notFlag: 'dunstanComing' } },
       { text: 'Go back to the tourney', to: 'stable' },
     ],
   },
@@ -66,12 +66,14 @@ export const SECTIONS = {
   },
   dunstan_comes: {
     on: [{ flag: 'dunstanComing' }],
-    text: ['You get Sir Dunstan up the hill to the tourney, in his chair, with a blanket over his knees and his dented helm in his lap. He says nothing the whole way. When the tourney comes into sight he grips the arms of the chair very tightly.'],
+    text: (c) => [c.flags.litter
+      ? 'You lash a blanket to your pole, roll Sir Dunstan into it, and carry him up the hill to the tourney like a bishop, with his dented helm in his lap. He says nothing the whole way. When the tourney comes into sight he grips the edges of the blanket very tightly.'
+      : 'You get Sir Dunstan up the hill to the tourney, in his chair, with a blanket over his knees and his dented helm in his lap. He says nothing the whole way. When the tourney comes into sight he grips the arms of the chair very tightly.'],
     choices: [{ text: 'Take him to the lists', to: 'reunion' }],
   },
   reunion: {
     on: [{ flag: 'retired' }],
-    text: ['The black horse is waiting at its end of the lists for the next challenger. It sees Sir Dunstan in the chair. It drops its lance. It walks across the field, slowly, through the barrier, which it doesn’t notice, and puts its great armoured head down in Sir Dunstan’s lap. The crowd goes silent. Then somebody starts to clap, and everybody does, and Lord Clatterby blows his nose for a long time.'],
+    text: (c) => [`The black horse is waiting at its end of the lists for the next challenger. It sees Sir Dunstan ${c.flags.litter ? 'on his litter' : 'in his chair'}. It drops its lance. It walks across the field, slowly, through the barrier, which it doesn’t notice, and puts its great armoured head down in Sir Dunstan’s lap. The crowd goes silent. Then somebody starts to clap, and everybody does, and Lord Clatterby blows his nose for a long time.`],
     choices: [{ text: 'Go and collect your fee', to: 'prize' }],
   },
   stable: {

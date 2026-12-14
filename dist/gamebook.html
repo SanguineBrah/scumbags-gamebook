@@ -164,7 +164,7 @@
   .banner { text-align: center; font-family: var(--display); font-size: 2rem; margin: 1.4rem 0 .4rem; }
   .banner.dead { color: var(--blood); }
 </style>
-<meta name="build" content="f8fe213999e2">
+<meta name="build" content="8f6e60a3503b">
 </head>
 <body>
 <div id="app"></div>
@@ -7072,7 +7072,7 @@ const SECTIONS = {
         crit: { text: 'You get his chair moving so smoothly that the other old knights in the almshouse ask to come too. You say no, but they cheer him all the way out of the door.' },
         critFail: { text: 'You take hold of the chair and push. The wheel that goes the other way wins.' },
         pass: 'dunstan_comes', fail: 'dunstan_tired', show: { notFlag: 'dunstanComing' } },
-      { text: 'Rig up a litter with your pole and a blanket, and carry him', to: 'dunstan_comes', if: { item: 'pole' }, show: { notFlag: 'dunstanComing' } },
+      { text: 'Rig up a litter with your pole and a blanket, and carry him', to: 'dunstan_comes', if: { item: 'pole' }, effects: [{ flag: 'litter' }], show: { notFlag: 'dunstanComing' } },
       { text: 'Go back to the tourney', to: 'stable' },
     ],
   },
@@ -7083,12 +7083,14 @@ const SECTIONS = {
   },
   dunstan_comes: {
     on: [{ flag: 'dunstanComing' }],
-    text: ['You get Sir Dunstan up the hill to the tourney, in his chair, with a blanket over his knees and his dented helm in his lap. He says nothing the whole way. When the tourney comes into sight he grips the arms of the chair very tightly.'],
+    text: (c) => [c.flags.litter
+      ? 'You lash a blanket to your pole, roll Sir Dunstan into it, and carry him up the hill to the tourney like a bishop, with his dented helm in his lap. He says nothing the whole way. When the tourney comes into sight he grips the edges of the blanket very tightly.'
+      : 'You get Sir Dunstan up the hill to the tourney, in his chair, with a blanket over his knees and his dented helm in his lap. He says nothing the whole way. When the tourney comes into sight he grips the arms of the chair very tightly.'],
     choices: [{ text: 'Take him to the lists', to: 'reunion' }],
   },
   reunion: {
     on: [{ flag: 'retired' }],
-    text: ['The black horse is waiting at its end of the lists for the next challenger. It sees Sir Dunstan in the chair. It drops its lance. It walks across the field, slowly, through the barrier, which it doesn’t notice, and puts its great armoured head down in Sir Dunstan’s lap. The crowd goes silent. Then somebody starts to clap, and everybody does, and Lord Clatterby blows his nose for a long time.'],
+    text: (c) => [`The black horse is waiting at its end of the lists for the next challenger. It sees Sir Dunstan ${c.flags.litter ? 'on his litter' : 'in his chair'}. It drops its lance. It walks across the field, slowly, through the barrier, which it doesn’t notice, and puts its great armoured head down in Sir Dunstan’s lap. The crowd goes silent. Then somebody starts to clap, and everybody does, and Lord Clatterby blows his nose for a long time.`],
     choices: [{ text: 'Go and collect your fee', to: 'prize' }],
   },
   stable: {
@@ -7575,7 +7577,7 @@ const SECTIONS = {
         crit: { text: 'You talk to it so gently that it pats your head with a bunch of bananas, and gives you one. It is the best banana you have ever eaten, and it seems pleased about that.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You hold out your hand to the golem, slowly, the way you would to a dog. You are holding a spoon.' },
         pass: 'golem_talk', fail: 'golem_panics', show: { notFlag: 'golemTrusts' } },
-      { text: 'Offer it the shelter of your tent', to: 'golem_talk', if: { item: 'tent' }, show: { notFlag: 'golemTrusts' } },
+      { text: 'Offer it the shelter of your tent', to: 'golem_talk', if: { item: 'tent' }, effects: [{ flag: 'golemTent' }], show: { notFlag: 'golemTrusts' } },
       { text: 'Cast Tongues on the golem, so it can say what it wants', cast: 'tongues', pass: 'golem_speaks', fail: 'golem_panics', critFail: 'golem_silent', show: { notFlag: 'golemTrusts' } },
       { text: 'Cast Command on it: “Come with me”', cast: 'command', pass: 'golem_commanded', fail: 'golem_panics', show: { notFlag: 'golemTrusts' } },
       { text: 'Lead it to the Duke’s hothouse, over the hill', to: 'road', show: { flag: 'golemTrusts' } },
@@ -7606,7 +7608,9 @@ const SECTIONS = {
   },
   golem_talk: {
     on: [{ flag: 'golemTrusts' }],
-    text: ['You talk to it, slowly. It doesn’t speak, having no mouth, but it listens, and after a while it points: over the hill, towards a glint of glass. The Duke’s hothouse. Warm. Nobody eats anything in there except the Duke, and he only eats pineapples.'],
+    text: (c) => [c.flags.golemTent
+      ? 'You pitch your tent at the edge of the clearing and hold the flap open. The golem looks at it for a long time. Then it ducks inside, every bunch of it, out of reach of the spoons, and the tent sags round it. After a while, a hand made of bananas comes out through the flap and points: over the hill, towards a glint of glass. The Duke’s hothouse. Warm. Nobody eats anything in there except the Duke, and he only eats pineapples. You pack the tent up again. It smells of bananas now, and always will.'
+      : 'You talk to it, slowly. It doesn’t speak, having no mouth, but it listens, and after a while it points: over the hill, towards a glint of glass. The Duke’s hothouse. Warm. Nobody eats anything in there except the Duke, and he only eats pineapples.'],
     choices: [{ text: 'Back to the golem', to: 'clearing' }],
   },
   golem_panics: {
@@ -10761,7 +10765,7 @@ const SECTIONS = {
         pass: 'let_in', fail: 'rolling_pin' },
       { text: 'Offer her one of Old Nan’s cough sweets for that cough', to: 'mrs_asleep', if: { item: 'sweets' }, effects: [{ lose: 'sweets' }] },
       { text: 'Cast Succour on that cough', cast: 'succour', pass: 'mrs_cured', fail: 'rolling_pin', critFail: 'mrs_sneezing' },
-      { text: 'Offer her a bottle of the Shushing Liqueur', to: 'let_in', if: { item: 'liqueur' }, effects: [{ lose: 'liqueur' }] },
+      { text: 'Offer her a bottle of the Shushing Liqueur', to: 'let_in', if: { item: 'liqueur' }, effects: [{ lose: 'liqueur' }, { flag: 'gaveLiqueur' }] },
       { text: 'Go round and pick the back door', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'You pick the back door so quietly that the cat, asleep on the step, doesn’t wake up. In the larder on the way in there is a pie cooling. Some of it comes with you.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You go round the back and kneel to pick the lock. Mrs Snoad is already there, kneeling on the other side, looking at you through the keyhole.' },
@@ -10801,7 +10805,7 @@ const SECTIONS = {
   },
   let_in: {
     on: [{ flag: 'mumOnSide' }],
-    text: ['Mrs Snoad looks at you for a long time. Then she lowers the rolling pin. “Somebody has to,” she says. “I’ve tried. His father tried. The Collegium tried for nine years.” She steps aside. “Wipe your feet.”'],
+    text: (c) => [`${c.flags.gaveLiqueur ? 'Mrs Snoad reads the label on the Shushing Liqueur, and her eyebrows go up. “The monks’ own,” she says. “You can’t get that.” She looks at you for a long time. Then she lowers the rolling pin. “Somebody has to help him,” she says.' : 'Mrs Snoad looks at you for a long time. Then she lowers the rolling pin. “Somebody has to,” she says.'} “I’ve tried. His father tried. The Collegium tried for nine years.” She steps aside. “Wipe your feet.”`],
     choices: [{ text: 'Into the kitchen', to: 'kitchen' }],
   },
   kitchen: {
