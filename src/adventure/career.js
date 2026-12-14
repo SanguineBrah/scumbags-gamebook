@@ -33,10 +33,12 @@ const LINES = {
     : p('halfClean') ? 'You half-washed a lord, which was enough to get him married.'
       : p('moated') ? 'You threw a filthy lord in his own moat. It didn’t help.' : 'You failed to get a lord into the bath.',
   'wrong-way-round': (p) => p('nevilleWon') ? 'You helped a pantomime horse win a race, the wrong way round.' : 'You saw to it that the favourite won a horse race.',
-  'now-you-see-him': (p, n) => p('biscuit') && n('time') < 4 ? 'You brought a blink dog back in time to win Best in Show.'
+  'now-you-see-him': (p, n) => p('bestInShow') ? 'You brought a blink dog back in time to win Best in Show.'
+    : p('biscuit') && n('time') < 4 ? 'You got a blink dog to Best in Show, and lost him to a cat.'
     : p('grudgeDeal') ? 'You took a bribe to lose a duke’s dog.' : 'You lost a duke’s dog, which is easy with a blink dog.',
   'vow-of-silence': (p) => p('recipe') ? 'You stole a secret recipe from monks who couldn’t shout for help.' : 'You visited a silent monastery, and kept quiet about it.',
-  knightmare: (p) => p('retired') ? 'You retired a haunted warhorse to an almshouse garden.'
+  knightmare: (p) => p('dunstanWon') ? 'You helped a ninety-year-old knight win his last joust.'
+    : p('retired') ? 'You retired a haunted warhorse to an almshouse garden.'
     : p('beaten') ? 'You beat a haunted warhorse at the joust.' : p('horseDown') || p('roped') ? 'You brought down a haunted warhorse.' : 'You lost a joust to a horse.',
   'splitting-heirs': (p) => p('cured') ? 'You put a professor back together out of thirty.'
     : p('found') ? 'You found the real professor among thirty copies. He was a blob.'
@@ -44,7 +46,8 @@ const LINES = {
   'going-bananas': (p) => p('saved') ? 'You saved a banana golem, and the greengrocers’ charter.'
     : p('dragged') ? 'You tied a banana golem to a lamp post.' : p('golemDead') ? 'You destroyed a banana golem. There was custard.' : 'You let a banana golem loose on a festival.',
   detention: (p) => p('mumDone') ? 'You sent a baker to sort out a gang of delinquent wizards, and she did.'
-    : p('surrendered') ? 'You got a stolen grimoire back from a gang of delinquent wizards.'
+    : p('noted') ? 'You got a stolen grimoire back, in full view of the school inspectors.'
+      : p('surrendered') ? 'You got a stolen grimoire back from a gang of delinquent wizards.'
       : p('grimoireSold') ? 'You sold a stolen grimoire, and a school closed.' : 'You failed to get a grimoire back.',
   'out-of-the-cot': (p) => p('sold') ? 'You sold a giant’s baby to a menagerie.'
     : p('trampled') ? 'You got a giant baby home, through most of a town.'

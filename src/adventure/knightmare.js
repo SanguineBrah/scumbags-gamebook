@@ -74,6 +74,117 @@ export const SECTIONS = {
   reunion: {
     on: [{ flag: 'retired' }],
     text: (c) => [`The black horse is waiting at its end of the lists for the next challenger. It sees Sir Dunstan ${c.flags.litter ? 'on his litter' : 'in his chair'}. It drops its lance. It walks across the field, slowly, through the barrier, which it doesn’t notice, and puts its great armoured head down in Sir Dunstan’s lap. The crowd goes silent. Then somebody starts to clap, and everybody does, and Lord Clatterby blows his nose for a long time.`],
+    choices: [{ text: 'Go and collect your fee', to: 'one_more' }],
+  },
+  one_more: {
+    text: ['You’re halfway to Lord Clatterby’s pavilion when Sir Dunstan says, “Wait.” He is looking at the lists, where the herald is calling the final: Sir Giles Thrumpington, the only knight who still enters, who has come second to the black horse three years running, and who is now, at last, about to win by default.',
+      '“No,” says Sir Dunstan. “Not by default. I never finished my last joust.” He puts his helm on. “Put me on my horse.” Thunderclap lifts his head. Up in the pavilion, Lord Clatterby starts to say something about the rules, then reads them again, and can’t find anything that says a knight can’t be ninety.'],
+    choices: [
+      { text: 'Help him into the saddle', to: 'mount' },
+      { text: 'Talk him out of it', test: { stat: 'Cha', dd: 10, skill: ['social', 'medicine'], profs: ['Cleric', 'Missionary'], why: 'you know how to break bad news' },
+        crit: { text: 'You talk to him so gently, about his legs, and his heart, and his horse, that he takes off his helm, and puts it in your hands, and thanks you.' },
+        critFail: { text: 'You tell him he’s too old for this. Sir Dunstan has been told he is too old for things every day for thirty years, and has never once listened.' },
+        pass: 'stays_down', fail: 'insists' },
+    ],
+  },
+  stays_down: {
+    text: ['Sir Dunstan looks at the lists for a long time. “You’re right,” he says at last. “He’s done his share. So have I.” He reaches up and pats Thunderclap’s nose, and Thunderclap lets him. Sir Giles wins by default, and looks disappointed about it.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  insists: {
+    text: ['Sir Dunstan hears you out. “I’m ninety,” he says. “What’s it going to do? Kill me?” He looks at you. “You can help me up, or you can watch me try it on my own.”'],
+    choices: [{ text: 'Help him up', to: 'mount' }],
+  },
+  mount: {
+    text: (c) => [`Thunderclap kneels for him, in the sand, like a camel. Even so, the saddle is a long way up, and Sir Dunstan’s legs gave up years ago.${c.flags.litter ? ' He is still lying on your litter.' : ''}`],
+    choices: [
+      { text: 'Slide him from the litter straight across into the saddle', to: 'up', show: { flag: 'litter' } },
+      { text: 'Rig your rope over the pavilion beam and hoist him up', to: 'up', if: { item: 'rope' } },
+      { text: 'Lift him into the saddle', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Bodyguard'], why: 'you know how to move people' },
+        crit: { text: 'You lift him so smoothly that he arrives in the saddle sitting up straight, the way he did forty years ago, and the crowd cheers before anything has happened.' },
+        critFail: { text: 'You lift him with a great heave, and put him into the saddle facing the wrong way.' },
+        pass: 'up', fail: 'dropped' },
+      { text: 'Build him a mounting block out of the pie stall', test: { stat: 'Int', dd: 8, skill: ['analysis'] },
+        crit: { text: 'You build the mounting block so well that the pie man asks if he can keep it as a stall, and gives you a pie.', effects: [{ heal: 'd4' }] },
+        critFail: { text: 'You build a mounting block out of the pie stall. It is mostly pies.' },
+        pass: 'up', fail: 'dropped' },
+    ],
+  },
+  dropped: {
+    on: [{ damage: 'd4', from: 'A knight' }],
+    text: ['Sir Dunstan gets halfway up and comes back down again, on top of you, in a great deal of chain mail. He lies there for a moment, getting his breath back. “Again,” he says.'],
+    choices: [{ text: 'Try again', to: 'mount' }],
+  },
+  up: {
+    on: [{ flag: 'dunstanRides' }],
+    text: ['Sir Dunstan sits in the saddle for the first time in forty years, with his dented helm on and a lance strapped under his arm, because his arm won’t hold it up on its own. He is swaying a little. Thunderclap stands very still under him, so as not to make it worse.',
+      'At the far end of the lists, Sir Giles lowers his visor and couches his lance. He has waited three years for this, and he does not mean to lose it to a pensioner. If he hits Sir Dunstan square, Sir Dunstan is coming off, and at ninety, you don’t get up again.'],
+    choices: [
+      { text: 'Manacle his ankles to the stirrups, so he can’t come off', to: 'shackled', if: { item: 'manacles' } },
+      { text: 'Glue him into the saddle', to: 'glued_in', if: { item: 'glue' }, effects: [{ lose: 'glue' }] },
+      { text: 'Loosen Sir Giles’s girth strap while he’s looking the other way', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
+        crit: { text: 'You loosen the girth strap so neatly that you have time to tighten his spurs on backwards as well.' },
+        critFail: { text: 'You crouch down by Sir Giles’s horse to loosen the girth strap. Sir Giles, who has been looking the other way, looks down.' },
+        pass: 'girth', fail: 'last_tilt' },
+      { text: 'Have a quiet word with Sir Giles about how this is going to look', test: { stat: 'Cha', dd: 10, skill: ['social', 'lying'], profs: ['Envoy'], why: 'you can talk to anybody' },
+        crit: { text: 'You put it to him so well that Sir Giles lifts his visor and goes over to shake Sir Dunstan’s hand before the charge, and the crowd loves him for it.' },
+        critFail: { text: 'You tell Sir Giles that knocking a ninety-year-old off his horse in front of the whole county won’t look good. Sir Giles says it will look like winning.' },
+        pass: 'giles_gentle', fail: 'last_tilt' },
+      { text: 'Cast Galvanise on Thunderclap', cast: 'galvanise', pass: 'thunder_galv', fail: 'last_tilt', critFail: 'thunder_calm' },
+      { text: 'Cast Trip on Sir Giles’s horse as it charges', cast: 'trip', pass: 'giles_tripped', fail: 'last_tilt' },
+      { text: 'Stand at the barrier and shout the timing for him', to: 'last_tilt' },
+    ],
+  },
+  last_tilt: {
+    text: ['The trumpet blows. Sir Giles comes down the lists at full gallop. Thunderclap comes the other way, steady as a church, with Sir Dunstan swaying on his back and the lance tip wandering about like a conductor’s baton. Sir Dunstan can’t see a thing through his helm. He is listening for you.'],
+    choices: [{ text: 'Shout “NOW!”', test: { stat: 'Wis', dd: 10, skill: ['attack:melee'], profs: ['Sellsword', 'Pit fighter', 'Bodyguard'], why: 'you know how to hit something coming at you', mods: [{ if: { flag: 'fed' }, dd: 8 }] },
+      crit: { text: 'You shout at exactly the right moment, and Sir Dunstan’s lance comes up as if it were forty years ago, and the herald, who was there forty years ago, bursts into tears.' },
+      critFail: { text: 'You shout “NOW!” a little early. Sir Dunstan, who was always obedient, lowers his lance and charges the barrier.' },
+      pass: 'dunstan_wins', fail: 'dunstan_falls' }],
+  },
+  shackled: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['You manacle Sir Dunstan’s ankles to his stirrups. Sir Giles hits him square, at full gallop, with a crack like a tree coming down, and Sir Dunstan goes back flat in the saddle, and forward again, and stays exactly where he is. Sir Giles, who was expecting him to leave, is not braced for Sir Dunstan’s lance arriving a moment later, and leaves instead.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  glued_in: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['You glue Sir Dunstan into the saddle. Sir Giles hits him square, at full gallop, and Sir Dunstan bends back like a reed, and comes up again, still glued, with his lance still level. It takes Sir Giles under the chin. It takes Sir Dunstan two days to get out of the saddle afterwards, and he says it was worth it.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  girth: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['Sir Giles comes down the lists at full gallop. Halfway along, his saddle comes down the lists without him, and he sits in the sand, holding his lance, watching it go. Thunderclap trots past him with Sir Dunstan on top, and Sir Dunstan, who can’t see a thing through his helm, taps him on the head with his lance as he goes by. It counts.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  giles_gentle: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['Sir Giles looks at Sir Dunstan for a long time. Then he lifts his visor, rides to the barrier and bows to him from the saddle. When the trumpet goes, he comes down the lists at a respectful canter, with his lance aimed politely wide, and Sir Dunstan’s lance takes him in the middle of the shield and puts him on the ground. He lies there, smiling, with the wind knocked out of him. He has never been so pleased to come second.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  thunder_galv: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['Unholy vigour floods into Thunderclap. Steam comes out of his visor. He goes down the lists like the black horse of forty years ago, so fast that Sir Giles’s lance is still coming down when Sir Dunstan’s arrives. Sir Giles goes over his horse’s tail. Sir Dunstan doesn’t even sway.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  thunder_calm: {
+    on: [{ flag: 'dunstanFell' }],
+    text: ['Your god scorns you. Instead of vigour, a great peace comes over Thunderclap. He trots halfway down the lists, stops, and starts eating the grass under the barrier. Sir Giles, who is already at full gallop, can’t stop, and takes Sir Dunstan out of the saddle like a cork out of a bottle. Thunderclap looks up, sees him go, and gets there first. Sir Dunstan lands across his neck like a sack of flour, and is lowered, gently, into the sand, where he lies laughing. “Fell off again,” he says.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  giles_tripped: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['Sir Giles’s horse folds up under him halfway down the lists, and Sir Giles goes on without it, and arrives at Sir Dunstan’s end on his front, just in time to meet Sir Dunstan’s lance coming the other way. It counts.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  dunstan_wins: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['Sir Dunstan’s lance comes up, steady as a rail, at exactly the right moment, and takes Sir Giles in the middle of his shield, and Sir Giles goes over the back of his horse and lands in the sand. Thunderclap trots to the end of the lists, turns, and bows to the royal box, one foreleg forward. This time, there is somebody on his back to bow with him.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  dunstan_falls: {
+    on: [{ flag: 'dunstanFell' }],
+    text: ['Sir Giles’s lance takes Sir Dunstan square, and he leaves the saddle like a cork out of a bottle. But Thunderclap has been waiting forty years for this exact moment. He turns under him and catches him across his neck like a sack of flour, and lowers him, gently, into the sand. Sir Dunstan lies there, looking at the sky, laughing. “Fell off again,” he says. “Forty years, and I still can’t stay on.”'],
     choices: [{ text: 'Go and collect your fee', to: 'prize' }],
   },
   stable: {
@@ -198,9 +309,14 @@ export const SECTIONS = {
   },
   prize: {
     end: 'victory',
-    on: [{ if: { any: [{ flag: 'retired' }, { flag: 'beaten' }, { flag: 'horseDown' }, { flag: 'roped' }] }, gold: 250, uncapped: true, msg: 'Lord Clatterby pays you 250GP.' }],
+    on: [
+      { if: { any: [{ flag: 'retired' }, { flag: 'beaten' }, { flag: 'horseDown' }, { flag: 'roped' }] }, gold: 250, uncapped: true, msg: 'Lord Clatterby pays you 250GP.' },
+      { if: { flag: 'dunstanWon' }, gold: 50, uncapped: true, msg: 'Sir Dunstan gives you the champion’s purse: 50GP. “I’ve got a cup,” he says. “What would I want with money?”' },
+    ],
     text: (c) => [
-      c.flags.retired ? 'Thunderclap goes home with Sir Dunstan to the almshouse, where they let him stand in the garden. Every morning Sir Dunstan is wheeled out to sit with him, and they watch the tourney flags together.'
+      c.flags.retired ? (c.flags.dunstanWon ? 'Sir Dunstan Fairweather is champion of the Grand Tourney at Clatterby for the second time, forty years after the first. Thunderclap goes home with him to the almshouse, where they let him stand in the garden under the cup, which has been nailed to the wall. Sir Giles comes to visit sometimes, to ask how it was done.'
+        : c.flags.dunstanFell ? 'Thunderclap goes home with Sir Dunstan to the almshouse, where they let him stand in the garden. Sir Dunstan tells everybody that he finished his last joust, which is true, and that he fell off on purpose, which isn’t, and nobody ever argues with him.'
+          : 'Thunderclap goes home with Sir Dunstan to the almshouse, where they let him stand in the garden. Every morning Sir Dunstan is wheeled out to sit with him, and they watch the tourney flags together.')
         : c.flags.beaten ? 'The black horse never enters the tourney again. It stands in a field at Clatterby, in its armour, and bows to everybody who passes.'
           : c.flags.horseDown || c.flags.roped ? 'The black horse is taken to the knacker’s, and then, because Lord Clatterby can’t bring himself to do it, to a field. It never jousts again.'
             : 'You leave the tourney with nothing. Behind you, the black horse wins again.',

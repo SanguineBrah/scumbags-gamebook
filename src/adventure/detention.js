@@ -128,12 +128,12 @@ export const SECTIONS = {
   mum: {
     on: [{ flag: 'mumDone' }],
     text: (c) => [`Mrs Wimbledon walks into the foundry. The sparks stop. ${c.flags.gangThinned ? 'Three' : 'Five'} teenage wizards freeze. Spike drops both wands. “SIMON WIMBLEDON,” says his mother, in a voice that has kneaded ten thousand loaves. “WHAT. IS. THIS.”`, 'It is all over in less than a minute. They go quietly, in a line, holding hands, with Mrs Wimbledon at the back with her rolling pin. Spike carries the grimoire himself.'],
-    choices: [{ text: 'Follow them to the Collegium', to: 'headmistress' }],
+    choices: [{ text: 'Follow them to the Collegium', to: 'collegium' }],
   },
   surrender: {
     on: [{ flag: 'surrendered' }],
     text: ['Something in your voice reminds them of every teacher they ever had. They look at each other. They look at the floor. One by one, the wands go down, and Spike unchains the grimoire and hands it to you without looking at you. “Can we at least walk back on our own?” he says. “Not in a line?”'],
-    choices: [{ text: 'March them back to the Collegium, in a line', to: 'headmistress' }],
+    choices: [{ text: 'March them back to the Collegium, in a line', to: 'collegium' }],
   },
   gang_fight: {
     text: ['Two of the gang step forward with their wands up, while the rest hang back and jeer. The floor goes slick with Grease, and the air fills with bolts.'],
@@ -157,7 +157,7 @@ export const SECTIONS = {
     on: [{ flag: 'spikeDown' }],
     text: ['Spike sits down on the floor, holding his singed moustache. The gang look at him, and at you, and put their wands away. The grimoire sits on the workbench, chained and glowing.'],
     choices: [
-      { text: 'Take the grimoire and march them all back to the Collegium', to: 'headmistress', effects: [{ flag: 'surrendered' }] },
+      { text: 'Take the grimoire and march them all back to the Collegium', to: 'collegium', effects: [{ flag: 'surrendered' }] },
       { text: 'Take the grimoire and sell it to the highest bidder instead', to: 'sold', show: { flag: 'offered' } },
     ],
   },
@@ -166,17 +166,136 @@ export const SECTIONS = {
     text: ['There’s a man in the next town who buys books with chains on them and doesn’t ask why. He pays very well. Spike watches you go, with something like respect.'],
     choices: [{ text: 'Leave town', to: 'headmistress' }],
   },
+  collegium: {
+    text: (c) => [
+      'You get back to the Collegium Arcana on Thursday afternoon, a day ahead of the inspectors, and find a black coach in the yard with the royal arms on its door. The inspectors have come a day early, on purpose, to catch the school with its hat off.',
+      'Headmistress Grimble meets you at the gate, looking as if she has been holding her breath since breakfast. “They’re in the east wing, counting the spoons,” she says. “I told them my grimoire was on my desk. I’m an optimist. My study is in the west wing, and the only way there is the Long Gallery, which they’ll be walking along in about ten minutes. I have to go back and show them the privies.” She looks at the glowing book. “Put it on my desk. Don’t let them see you with it.”',
+      c.flags.mumDone
+        ? 'Spike hands you the grimoire. Mrs Wimbledon takes the gang off round the kitchen stairs to the detention room without being asked, and leaves you her basket of buns, which she brought because she always does.'
+        : `Grimble looks at the gang. “And them in the detention room, next door to my study,” she says. “Not wandering about in pointed hats with a stolen grimoire.” She goes. Behind you, ${c.flags.gangThinned ? 'three' : 'five'} teenage wizards start whispering.`,
+      c.flags.oneInDetention ? 'Through a window, you can see the lookout you sent ahead, alone in the detention room, writing lines very slowly.' : '',
+    ].filter(Boolean),
+    choices: [{ text: 'Go along the Long Gallery', to: 'gallery' }],
+  },
+  gallery: {
+    text: (c) => [
+      'The Long Gallery runs between the two wings: a hundred yards of former headmistresses in oils, all of them disapproving. Halfway along it, ten minutes early, is the Chief Inspector: a thin grey man with a tape measure, measuring the dust on a frame, while his two assistants write down what he says. The grimoire glows under your arm like a lantern in a coal cellar.',
+      c.flags.mumDone ? '' : 'Behind you, the gang shuffle and nudge each other. One of them is trying very hard not to laugh.',
+    ].filter(Boolean),
+    choices: [
+      { text: 'Offer the inspectors Mrs Wimbledon’s buns, with the grimoire under the basket', to: 'buns', show: { flag: 'mumDone' } },
+      { text: 'Ask the gang to cause a diversion in the east wing', test: { stat: 'Cha', dd: 8, skill: ['social'], profs: ['Envoy'], why: 'you know what bored people want', mods: [{ if: { flag: 'offered' }, dd: 6 }] },
+        crit: { text: 'You put it so well that Spike salutes, and asks whether he can put “diversions” on his references.' },
+        critFail: { text: 'You ask the gang for a small diversion. Spike asks how small. You say “Don’t show off.” That is the wrong thing to say to Spike.' },
+        pass: 'diversion', fail: 'diversion_fire', show: { notFlag: 'mumDone' } },
+      { text: 'Roll the grimoire up in your bedroll and carry it past like luggage', if: { item: 'tent' }, test: { stat: 'Dex', dd: 6, skill: ['skulduggery'], mods: [{ if: { notFlag: 'mumDone' }, dd: 8 }] },
+        crit: { text: 'You stroll past with your bedroll on your shoulder, and the Chief Inspector steps aside for you, and apologises.' },
+        critFail: { text: 'You carry the bedroll past the inspectors. It glows through the canvas, and hums.' },
+        pass: 'unseen', fail: 'caught' },
+      { text: 'Tuck the grimoire under your coat and walk past', test: { stat: 'Dex', dd: 10, skill: ['skulduggery'], mods: [{ if: { notFlag: 'mumDone' }, dd: 12 }] },
+        crit: { text: 'You walk past so naturally that one of the assistants nods to you, and the other asks you the way to the privies.' },
+        critFail: { text: 'You walk past with the grimoire under your coat. Your coat glows. So, as he looks up, do the Chief Inspector’s spectacles.' },
+        pass: 'unseen', fail: 'caught' },
+      { text: 'Forge yourself an inspector’s pass with your quill, and walk past as one of them', if: { item: 'quill' }, test: { stat: 'Int', dd: 8, skill: ['skulduggery'], profs: ['Envoy'], why: 'you know what officials want to see' },
+        crit: { text: 'Your pass is so convincing that the Chief Inspector asks to see it again, and makes a note of the format.' },
+        critFail: { text: 'You write yourself a beautiful pass, and sign it “Inspector”, which is not a name.' },
+        pass: 'bluffed', fail: 'caught' },
+      { text: 'Tell them you’re a fourth inspector, here to inspect the grimoire', test: { stat: 'Cha', dd: 10, skill: ['lying'], profs: ['Envoy'], why: 'you can talk your way into anywhere' },
+        crit: { text: 'You are so convincing that the Chief Inspector asks your opinion of the spoons.' },
+        critFail: { text: 'You tell them you’re an inspector. The Chief Inspector asks which department. You say “Books.”' },
+        pass: 'bluffed', fail: 'caught' },
+      { text: 'Cast Shroud on the grimoire, so it gives off darkness instead', cast: 'shroud', pass: 'shrouded', fail: 'caught', critFail: 'shroud_glare' },
+      { text: 'Throw your voice down the east wing: “Inspector! The privies!”', cast: 'voice', pass: 'voiced', fail: 'caught' },
+      { text: 'Cast Command on the Chief Inspector: “Inspect the ceiling”', cast: 'command', pass: 'commanded', fail: 'caught' },
+      { text: 'Cast Invisibility on yourself and the book, and walk past', cast: 'invisibility', pass: 'invisible', fail: 'caught' },
+    ],
+  },
+  buns: {
+    text: ['The inspectors have been counting spoons since five o’clock this morning, and nobody has offered them so much as a biscuit. They gather round the basket like pigeons. You leave it with them, and walk on down the gallery with the grimoire, and none of them looks up.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  diversion: {
+    on: [{ flag: 'gangGone' }],
+    text: ['The gang slip off towards the east wing. A minute later there is a bang, a cloud of green sparks out of an upstairs window, and a voice shouting “FIRE DRILL!” The inspectors run past you towards it, clipboards first. Spike does a very good fire drill. He has caused several.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  diversion_fire: {
+    on: [{ flag: 'gangGone' }, { flag: 'labFire' }],
+    text: ['The gang slip off towards the east wing. A minute later the chemistry laboratory goes up like a firework factory, which, it turns out the following morning, is more or less what it was. The inspectors run past you towards it. You have a clear run to the study. Nobody else in the Collegium has a clear run of anything.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  unseen: {
+    text: (c) => [c.flags.mumDone ? 'Nobody looks twice at you. Inspectors don’t inspect people; they inspect things.' : 'Nobody looks twice at you. The gang trail past after you, being pupils, which the inspectors expect, and which they write down.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  bluffed: {
+    text: ['The Chief Inspector looks at you over his spectacles, and then at the grimoire. “Carry on,” he says, and goes back to the dust. One of the assistants writes down that you were there, and spells it wrong.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  shrouded: {
+    text: ['The grimoire stops glowing and starts giving off a small, gloomy patch of darkness, like a hole in the afternoon. In a gallery full of disapproving portraits, nobody notices one more gloomy thing. You walk past the inspectors in it.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  shroud_glare: {
+    text: ['Your god scorns you. Instead of darkness, the grimoire gives off a blaze of light, and every portrait in the Long Gallery is lit up as if for a coronation. So are you. The Chief Inspector shades his eyes and looks straight at you.'],
+    choices: [{ text: 'Brazen it out', to: 'caught' }],
+  },
+  voiced: {
+    text: ['“Inspector! Inspector! The privies!” calls the east wing, in a voice of real anguish. The Chief Inspector rolls up his tape measure. The privies are on his list. He goes to see, at a dignified run, with his assistants behind him.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  commanded: {
+    text: ['“Inspect the ceiling,” you say. The Chief Inspector tips his head back and studies the ceiling, crack by crack, and his assistants write down every one. You walk underneath them. The Collegium will have to have its ceiling done, but not today.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  invisible: {
+    text: (c) => [c.flags.mumDone ? 'You and the grimoire vanish. You walk past the inspectors close enough to read their notes. They have given the spoons a B.' : 'You and the grimoire vanish. The gang walk past the inspectors on their own, looking innocent, which fools nobody, but they aren’t carrying anything, so it doesn’t matter.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  caught: {
+    text: (c) => [`The Chief Inspector looks up from his frame and sees a scumbag in his gallery with a glowing book under one arm${c.flags.mumDone ? '' : ` and ${c.flags.gangThinned ? 'three' : 'five'} teenage wizards behind them`}. “And what,” he says, “is that?”`],
+    choices: [
+      { text: 'Tell him it’s just back from being rebound', test: { stat: 'Cha', dd: 8, skill: ['lying'], profs: ['Envoy'], why: 'you can talk your way into anywhere' },
+        crit: { text: 'You tell him it’s back from the binder’s so smoothly that he asks for the binder’s address, and you give him one.' },
+        critFail: { text: 'You tell him it’s just back from being rebound. He asks why it’s still in chains. You say it bites.' },
+        pass: 'bluffed', fail: 'noted' },
+      { text: 'Throw pocket sand in his spectacles, and keep walking', if: { item: 'pocketsand' }, effects: [{ lose: 'pocketsand' }], to: 'sanded' },
+      { text: 'Hand it over, and let him write it down', to: 'noted' },
+    ],
+  },
+  sanded: {
+    text: ['The Chief Inspector takes off his spectacles to clean them, and his assistants hold out handkerchiefs, and by the time all three of them can see again, there is nobody in the Long Gallery but the portraits. In his report, under “Long Gallery”, he writes: SAND.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  noted: {
+    on: [{ flag: 'noted' }],
+    text: ['The Chief Inspector writes it down. Then he writes down the chain, and the glow, and you. “Grimoire,” he reads back, “found in transit, in the hands of a person of no fixed scruples.” Then he hands it back to you and lets you carry on to the study, because the study is next on his list anyway, and he wants to see where it goes.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  study: {
+    text: (c) => [
+      'Headmistress Grimble’s study is tall and narrow, like its owner. You put the grimoire on her desk, square in the middle. Its chain falls open with a click, and the glow dies down to a contented hum, like a cat in its own basket.',
+      c.flags.mumDone ? 'Through the connecting door, in the detention room, the gang are already writing lines under the eye of Mrs Wimbledon.'
+        : c.flags.gangGone ? 'A few minutes later the gang come in through the connecting door from the detention room, smelling of smoke, and sit down to write their lines without being asked. Spike looks very pleased with himself.'
+          : 'You herd the gang through the connecting door into the detention room, give them a quill each, and close the door on them.',
+      'Down the corridor, you can hear the inspectors coming.',
+    ],
+    choices: [{ text: 'Let them inspect', to: 'headmistress' }],
+  },
   headmistress: {
     end: 'victory',
     on: [
-      { if: { any: [{ flag: 'mumDone' }, { flag: 'surrendered' }] }, gold: 300, uncapped: true, msg: 'Headmistress Grimble pays 300GP, and puts the grimoire back on her desk.' },
+      { if: { any: [{ flag: 'mumDone' }, { flag: 'surrendered' }], none: [{ flag: 'noted' }, { flag: 'labFire' }] }, gold: 300, uncapped: true, msg: 'Headmistress Grimble pays 300GP.' },
+      { if: { flag: 'labFire' }, gold: 200, uncapped: true, msg: 'Headmistress Grimble pays 300GP, less 100GP towards a new chemistry laboratory.' },
+      { if: { flag: 'noted' }, gold: 150, uncapped: true, msg: 'Headmistress Grimble pays 150GP. “Half,” she says. “For being seen.”' },
       { if: { flag: 'grimoireSold' }, gold: 450, uncapped: true, msg: 'The man in the next town pays 450GP for the grimoire.' },
     ],
     text: (c) => [
-      c.flags.mumDone ? `The inspectors arrive on Friday to find the Collegium spotless, the grimoire on the Headmistress’s desk, and ${c.flags.gangThinned ? 'three' : 'five'} delinquent wizards writing lines under the eye of a small floury woman with a rolling pin. The Headmistress gives Mrs Wimbledon a job.`
-        : c.flags.surrendered ? `The inspectors arrive on Friday to find the grimoire on the Headmistress’s desk and ${c.flags.gangThinned ? 'three' : 'five'} delinquent wizards in detention. They are very impressed. The Headmistress takes all the credit.`
-          : c.flags.grimoireSold ? 'The inspectors arrive on Friday, find no grimoire, and close the Collegium. Its pupils are sent home. In Muttering, a gang of young wizards starts a new business sitting other people’s exams.'
-            : 'The inspectors arrive on Friday, find no grimoire, and close the Collegium. Headmistress Grimble does not pay you, and puts you on a list.',
+      c.flags.noted ? `The inspectors find the grimoire on the Headmistress’s desk, where they watched you put it, and ${c.flags.gangThinned ? 'three' : 'five'} delinquent wizards in the detention room${c.flags.mumDone ? ', under the eye of a small floury woman with a rolling pin' : ', where they watched them go'}. Their report says the Collegium Arcana is “in order, recently”. It is put on probation for a year, and the Headmistress has to write lines of her own: a hundred pages of them, explaining.`
+        : c.flags.mumDone ? `The inspectors open the Headmistress’s study to find the grimoire on her desk, and next door ${c.flags.gangThinned ? 'three' : 'five'} delinquent wizards writing lines under the eye of a small floury woman with a rolling pin. Their report calls the Collegium “a model of discipline”. The Headmistress gives Mrs Wimbledon a job.`
+          : c.flags.surrendered ? `The inspectors open the Headmistress’s study to find the grimoire on her desk, and next door ${c.flags.gangThinned ? 'three' : 'five'} delinquent wizards in detention. They are very impressed. The Headmistress takes all the credit.${c.flags.labFire ? ' The chemistry laboratory is still smoking. The report calls it “a lively teaching environment”.' : ''}`
+            : c.flags.grimoireSold ? 'The inspectors arrive a day early, find no grimoire, and close the Collegium. Its pupils are sent home. In Muttering, a gang of young wizards starts a new business sitting other people’s exams.'
+              : 'The inspectors arrive a day early, find no grimoire, and close the Collegium. Headmistress Grimble does not pay you, and puts you on a list.',
       `You leave Muttering with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ],
   },
@@ -188,12 +307,12 @@ export const SECTIONS = {
   danced: {
     on: [{ flag: 'surrendered' }],
     text: ['The gang start to dance: a horrible, jerking, knees-up sort of dance that none of them can stop, and all of them will remember at every party for the rest of their lives. You dance them out of the foundry and down the high street in a line, with the grimoire under your arm. Muttering comes out to watch. Muttering has not had such a good day in years.'],
-    choices: [{ text: 'Dance them back to the Collegium', to: 'headmistress' }],
+    choices: [{ text: 'Dance them back to the Collegium', to: 'collegium' }],
   },
   loomed: {
     on: [{ flag: 'surrendered' }],
     text: ['You grow to twice your size, hunched under the foundry roof, and look down at them over imaginary spectacles. Nobody says a word. One by one, the wands go down, and Spike unchains the grimoire and hands it up to you without looking at you.'],
-    choices: [{ text: 'March them back to the Collegium, in a line', to: 'headmistress' }],
+    choices: [{ text: 'March them back to the Collegium, in a line', to: 'collegium' }],
   },
   humbled_self: {
     text: ['Your god scorns you. Instead of doubling, you shrink to a quarter of your size. A ring of teenage wizards look down at you. There is a short silence, and then a great deal of laughter, and then the wands come up.'],
@@ -202,7 +321,7 @@ export const SECTIONS = {
   spike_humbled: {
     on: [{ flag: 'surrendered' }],
     text: ['Spike shrinks to a quarter of his size, in the middle of a sentence about how nobody tells him what to do. His gang look down at him. Somebody laughs. Then they all do. By the time he’s back to his proper size, the gang has gone over to you, and the grimoire is under your arm.'],
-    choices: [{ text: 'March them all back to the Collegium, in a line', to: 'headmistress' }],
+    choices: [{ text: 'March them all back to the Collegium, in a line', to: 'collegium' }],
   },
   spike_emboldened: {
     text: ['Your god scorns you. Instead of shrinking, Spike grows to twice his size, and bumps his head on the foundry roof. His gang cheer. Spike looks down at you and grins.'],

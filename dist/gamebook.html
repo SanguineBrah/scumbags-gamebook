@@ -164,7 +164,7 @@
   .banner { text-align: center; font-family: var(--display); font-size: 2rem; margin: 1.4rem 0 .4rem; }
   .banner.dead { color: var(--blood); }
 </style>
-<meta name="build" content="9878ad1611ad">
+<meta name="build" content="77d909e51b50">
 </head>
 <body>
 <div id="app"></div>
@@ -6667,11 +6667,11 @@ const SECTIONS = {
     on: [{ flag: 'biscuit' }],
     text: ['You have Sir Biscuit. He weighs almost nothing, smells of sausages and has decided, for now, to allow it.'],
     choices: [
-      { text: 'Put him on a lead for the walk, so he can’t blink off', to: 'show', if: { anyItem: ['rope', 'chain'] }, effects: [{ flag: 'leashed' }] },
+      { text: 'Put him on a lead for the walk, so he can’t blink off', to: 'ring', if: { anyItem: ['rope', 'chain'] }, effects: [{ flag: 'leashed' }] },
       { text: 'Carry him back to the show', test: { stat: 'Dex', dd: 6, skill: ['athletics'] },
         crit: { text: 'You carry him back so gently that he falls asleep in your arms, and snores, and stops blinking altogether.' },
         critFail: { text: 'You carry him back across the square, and pass a cat. That’s all it takes.', effects: [{ add: ['time', 1], msg: 'That takes up an hour you didn’t have.', kind: 'bad' }] },
-        pass: 'show', fail: 'escaped' },
+        pass: 'ring', fail: 'escaped' },
     ],
   },
   escaped: {
@@ -6679,16 +6679,92 @@ const SECTIONS = {
     text: ['Halfway across the square, Sir Biscuit wriggles, blinks, and is on the other side of the market, cocking his leg on a pie stall. You have to start again.'],
     choices: [{ text: 'Back to the square', to: 'square' }],
   },
+  ring: {
+    redirect: [{ if: LATE, to: 'show' }],
+    text: (c) => [
+      `You get Sir Biscuit to the show tent at ten to four and put him on his table. The Duke nearly weeps.${c.flags.leashed ? ' You take the lead off, because the rules say so.' : ''}`,
+      'The judge is a retired colonel with a monocle. He works his way down the tables: teeth, ears, coat. Then, for the blink dogs, the Blink: each dog must step from its table to the judge’s glove and back again, on command, and stay where it’s put.',
+      c.flags.dogsDown ? 'Mrs Grudge isn’t showing today. She sits at the ringside in black, with a hatbox on her knee.' : 'Across the ring, Mrs Grudge stands by her grey dogs, with a hatbox at her feet.',
+      `As the colonel reaches Sir Biscuit, Mrs Grudge lifts the lid of the hatbox. Inside is a large ginger cat. The cat looks at Sir Biscuit. Sir Biscuit looks at the cat, and you can see him working out where to go.`,
+    ],
+    choices: [
+      { text: 'Let your rat loose under the judge’s table', if: { item: 'rat' }, effects: [{ lose: 'rat' }], to: 'cat_rat' },
+      { text: 'Clap your bucket over the hatbox', if: { item: 'bucket' }, test: { stat: 'Dex', dd: 6, skill: ['athletics'] },
+        crit: { text: 'You clap the bucket over the hatbox so neatly that the cat, inside it, doesn’t even notice it has been put away.' },
+        critFail: { text: 'You clap your bucket over the hatbox, a second after the cat has left it.' },
+        pass: 'cat_bucketed', fail: 'ring_bolt' },
+      { text: 'Give him something better to look at: your rations', if: { item: 'rations' }, effects: [{ lose: 'rations' }], to: 'cat_rations' },
+      { text: 'Step between him and the cat, and keep his eyes on you', test: { stat: 'Cha', dd: 8, skill: ['social'], profs: ['Hunter', 'Woodcutter'], why: 'you know animals', mods: [{ if: { flag: 'knowsHabits' }, dd: 6 }] },
+        crit: { text: 'You hold his eye so steadily that he forgets the cat entirely, and does the Blink for you, not the judge, which the judge decides to allow.' },
+        critFail: { text: 'You step between Sir Biscuit and the cat. He looks round you. Then he looks through you, which is worse.' },
+        pass: 'cat_ignored', fail: 'ring_bolt' },
+      { text: 'Throw your voice into the hatbox: a deep, terrible bark', cast: 'voice', pass: 'cat_voiced', fail: 'ring_bolt' },
+      { text: 'Cast Trip on the cat as it jumps', cast: 'trip', pass: 'cat_tripped', fail: 'ring_bolt' },
+    ],
+  },
+  cat_rat: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['Your rat goes under the judge’s table like a shot. The cat goes after it. They leave the tent together, through the side, taking a tent peg with them. Sir Biscuit watches them go with approval, then steps into the colonel’s glove and back again, as neat as a coin trick.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  cat_bucketed: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['The bucket rings like a bell, and then rocks, and then growls. Sir Biscuit looks at it, decides it is no longer his problem, and steps into the colonel’s glove and back again, as neat as a coin trick. Mrs Grudge sits down.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  cat_rations: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['You hold up your rations behind the colonel’s glove. Sir Biscuit forgets there has ever been a cat. He steps into the glove, finds no food in it, steps back to his table, and glares at you until you pay up.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  cat_ignored: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['You don’t look at the cat, so Sir Biscuit doesn’t either. On the colonel’s command he steps into his glove and back again, as neat as a coin trick, and sits down with his back to the hatbox.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  cat_voiced: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['The hatbox barks, deep and terrible, like a mastiff in a cellar. The cat leaves it, and the tent, and possibly Waggleton. Sir Biscuit, deeply satisfied, steps into the colonel’s glove and back again, as neat as a coin trick.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  cat_tripped: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['The cat jumps, and lands flat on its face in the sawdust, with all four legs out, like a hearthrug. Sir Biscuit looks at it with deep contempt, and steps into the colonel’s glove and back again, as neat as a coin trick.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  ring_bolt: {
+    text: ['The cat comes out of the hatbox, and Sir Biscuit is gone. The colonel looks at the empty table, and at the Duke, and starts to write. Somewhere overhead, on top of the tent, something small and white is barking.'],
+    choices: [
+      { text: 'Blow Mrs Grudge’s dog whistle', to: 'ring_back', show: { flag: 'dogWhistle' } },
+      { text: 'Shin up the tent pole after him', test: { stat: 'Dex', dd: 10, skill: ['athletics'], mods: [{ if: { item: 'climbing' }, dd: 6 }] },
+        crit: { text: 'You go up the tent pole like a sailor up a mast, and come down again with Sir Biscuit under one arm, to a round of applause.' },
+        critFail: { text: 'You shin up the tent pole. The tent comes down to meet you.' },
+        pass: 'ring_back', fail: 'ring_lost' },
+      { text: 'Let him go', to: 'ring_lost' },
+    ],
+  },
+  ring_back: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['There is a pop of air, and Sir Biscuit lands in the colonel’s glove, exactly as the rules require, and steps back to his table. The colonel, who was writing at the time, missed the part with the cat, and puts down “Excellent recall”.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  ring_lost: {
+    text: ['Sir Biscuit stays on top of the tent, barking at the cat, which sits in the sawdust washing itself. The colonel finishes writing, and moves on to the next table.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
   show: {
     end: 'victory',
     on: [
-      { if: { flag: 'biscuit', below: ['time', 4] }, gold: 200, uncapped: true, msg: 'The Duke pays 200GP, and a rosette, which he takes back.' },
+      { if: { flag: 'bestInShow' }, gold: 200, uncapped: true, msg: 'The Duke pays 200GP, and a rosette, which he takes back.' },
+      { if: { flag: 'biscuit', below: ['time', 4], notFlag: 'bestInShow' }, gold: 100, uncapped: true, msg: 'The Duke pays 100GP. “He was on the table at four,” he says. “I’ll give you that. He was also off it.”' },
       { if: { flag: 'grudgeDeal' }, gold: 100, uncapped: true, msg: 'Mrs Grudge’s first hundred.' },
-      { if: { flag: 'grudgeDeal', any: [{ notFlag: 'biscuit' }, LATE] }, gold: 150, uncapped: true, msg: 'Mrs Grudge pays the rest: 150GP.' },
+      { if: { flag: 'grudgeDeal', notFlag: 'bestInShow' }, gold: 150, uncapped: true, msg: 'Mrs Grudge pays the rest: 150GP.' },
     ],
     text: (c) => [
       c.flags.biscuit && (c.flags.time || 0) < 4
-        ? 'You put Sir Biscuit on his table at five to four. He sits, perfectly still, for the first time all day, and wins Best in Show without moving a muscle.' + (c.flags.grudgeDeal ? ' Mrs Grudge’s face, when she sees him, is worth more than the money she won’t be paying you.' : '')
+        ? (c.flags.bestInShow
+          ? 'Sir Biscuit wins Best in Show. He sits on his table with his rosette, perfectly still, for the first time all day, and looks at the rest of the tent as if it owed him money.' + (c.flags.grudgeDeal ? ' Mrs Grudge’s face is worth more than the money she won’t be paying you.' : '')
+          : (c.flags.dogsDown ? 'Best in Show goes to a sausage dog from Lower Waggleton.' : 'Best in Show goes to Mrs Grudge’s grey dogs.') + ' Sir Biscuit watches the prize-giving from the top of the tent pole.')
         : c.flags.biscuit ? (c.flags.dogsDown ? 'You bring Sir Biscuit in after the judging. Best in Show has gone to a sausage dog from Lower Waggleton. Mrs Grudge didn’t enter.' : 'You bring Sir Biscuit in after the judging. Mrs Grudge’s dogs have won.') + ' The Duke takes his dog without a word, and doesn’t pay you either.' + (c.flags.grudgeDeal ? ' Mrs Grudge does, grinning.' : '')
           : c.flags.grudgeDeal ? 'Mrs Grudge’s grey dogs take Best in Show. She pays you the rest of her money, grinning. Out in the square, a small white dog blinks onto the church roof and stays there, offended, for a week.'
             : c.flags.dogsDown ? 'Best in Show goes to a sausage dog from Lower Waggleton. Mrs Grudge doesn’t enter. She sits on her caravan step with her two remaining dogs, and doesn’t knit. Sir Biscuit turns up at the Duke’s house two days later, sleeps for a week, and never forgives anybody.'
@@ -7091,6 +7167,117 @@ const SECTIONS = {
   reunion: {
     on: [{ flag: 'retired' }],
     text: (c) => [`The black horse is waiting at its end of the lists for the next challenger. It sees Sir Dunstan ${c.flags.litter ? 'on his litter' : 'in his chair'}. It drops its lance. It walks across the field, slowly, through the barrier, which it doesn’t notice, and puts its great armoured head down in Sir Dunstan’s lap. The crowd goes silent. Then somebody starts to clap, and everybody does, and Lord Clatterby blows his nose for a long time.`],
+    choices: [{ text: 'Go and collect your fee', to: 'one_more' }],
+  },
+  one_more: {
+    text: ['You’re halfway to Lord Clatterby’s pavilion when Sir Dunstan says, “Wait.” He is looking at the lists, where the herald is calling the final: Sir Giles Thrumpington, the only knight who still enters, who has come second to the black horse three years running, and who is now, at last, about to win by default.',
+      '“No,” says Sir Dunstan. “Not by default. I never finished my last joust.” He puts his helm on. “Put me on my horse.” Thunderclap lifts his head. Up in the pavilion, Lord Clatterby starts to say something about the rules, then reads them again, and can’t find anything that says a knight can’t be ninety.'],
+    choices: [
+      { text: 'Help him into the saddle', to: 'mount' },
+      { text: 'Talk him out of it', test: { stat: 'Cha', dd: 10, skill: ['social', 'medicine'], profs: ['Cleric', 'Missionary'], why: 'you know how to break bad news' },
+        crit: { text: 'You talk to him so gently, about his legs, and his heart, and his horse, that he takes off his helm, and puts it in your hands, and thanks you.' },
+        critFail: { text: 'You tell him he’s too old for this. Sir Dunstan has been told he is too old for things every day for thirty years, and has never once listened.' },
+        pass: 'stays_down', fail: 'insists' },
+    ],
+  },
+  stays_down: {
+    text: ['Sir Dunstan looks at the lists for a long time. “You’re right,” he says at last. “He’s done his share. So have I.” He reaches up and pats Thunderclap’s nose, and Thunderclap lets him. Sir Giles wins by default, and looks disappointed about it.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  insists: {
+    text: ['Sir Dunstan hears you out. “I’m ninety,” he says. “What’s it going to do? Kill me?” He looks at you. “You can help me up, or you can watch me try it on my own.”'],
+    choices: [{ text: 'Help him up', to: 'mount' }],
+  },
+  mount: {
+    text: (c) => [`Thunderclap kneels for him, in the sand, like a camel. Even so, the saddle is a long way up, and Sir Dunstan’s legs gave up years ago.${c.flags.litter ? ' He is still lying on your litter.' : ''}`],
+    choices: [
+      { text: 'Slide him from the litter straight across into the saddle', to: 'up', show: { flag: 'litter' } },
+      { text: 'Rig your rope over the pavilion beam and hoist him up', to: 'up', if: { item: 'rope' } },
+      { text: 'Lift him into the saddle', test: { stat: 'Str', dd: 8, skill: ['athletics'], profs: ['Bodyguard'], why: 'you know how to move people' },
+        crit: { text: 'You lift him so smoothly that he arrives in the saddle sitting up straight, the way he did forty years ago, and the crowd cheers before anything has happened.' },
+        critFail: { text: 'You lift him with a great heave, and put him into the saddle facing the wrong way.' },
+        pass: 'up', fail: 'dropped' },
+      { text: 'Build him a mounting block out of the pie stall', test: { stat: 'Int', dd: 8, skill: ['analysis'] },
+        crit: { text: 'You build the mounting block so well that the pie man asks if he can keep it as a stall, and gives you a pie.', effects: [{ heal: 'd4' }] },
+        critFail: { text: 'You build a mounting block out of the pie stall. It is mostly pies.' },
+        pass: 'up', fail: 'dropped' },
+    ],
+  },
+  dropped: {
+    on: [{ damage: 'd4', from: 'A knight' }],
+    text: ['Sir Dunstan gets halfway up and comes back down again, on top of you, in a great deal of chain mail. He lies there for a moment, getting his breath back. “Again,” he says.'],
+    choices: [{ text: 'Try again', to: 'mount' }],
+  },
+  up: {
+    on: [{ flag: 'dunstanRides' }],
+    text: ['Sir Dunstan sits in the saddle for the first time in forty years, with his dented helm on and a lance strapped under his arm, because his arm won’t hold it up on its own. He is swaying a little. Thunderclap stands very still under him, so as not to make it worse.',
+      'At the far end of the lists, Sir Giles lowers his visor and couches his lance. He has waited three years for this, and he does not mean to lose it to a pensioner. If he hits Sir Dunstan square, Sir Dunstan is coming off, and at ninety, you don’t get up again.'],
+    choices: [
+      { text: 'Manacle his ankles to the stirrups, so he can’t come off', to: 'shackled', if: { item: 'manacles' } },
+      { text: 'Glue him into the saddle', to: 'glued_in', if: { item: 'glue' }, effects: [{ lose: 'glue' }] },
+      { text: 'Loosen Sir Giles’s girth strap while he’s looking the other way', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
+        crit: { text: 'You loosen the girth strap so neatly that you have time to tighten his spurs on backwards as well.' },
+        critFail: { text: 'You crouch down by Sir Giles’s horse to loosen the girth strap. Sir Giles, who has been looking the other way, looks down.' },
+        pass: 'girth', fail: 'last_tilt' },
+      { text: 'Have a quiet word with Sir Giles about how this is going to look', test: { stat: 'Cha', dd: 10, skill: ['social', 'lying'], profs: ['Envoy'], why: 'you can talk to anybody' },
+        crit: { text: 'You put it to him so well that Sir Giles lifts his visor and goes over to shake Sir Dunstan’s hand before the charge, and the crowd loves him for it.' },
+        critFail: { text: 'You tell Sir Giles that knocking a ninety-year-old off his horse in front of the whole county won’t look good. Sir Giles says it will look like winning.' },
+        pass: 'giles_gentle', fail: 'last_tilt' },
+      { text: 'Cast Galvanise on Thunderclap', cast: 'galvanise', pass: 'thunder_galv', fail: 'last_tilt', critFail: 'thunder_calm' },
+      { text: 'Cast Trip on Sir Giles’s horse as it charges', cast: 'trip', pass: 'giles_tripped', fail: 'last_tilt' },
+      { text: 'Stand at the barrier and shout the timing for him', to: 'last_tilt' },
+    ],
+  },
+  last_tilt: {
+    text: ['The trumpet blows. Sir Giles comes down the lists at full gallop. Thunderclap comes the other way, steady as a church, with Sir Dunstan swaying on his back and the lance tip wandering about like a conductor’s baton. Sir Dunstan can’t see a thing through his helm. He is listening for you.'],
+    choices: [{ text: 'Shout “NOW!”', test: { stat: 'Wis', dd: 10, skill: ['attack:melee'], profs: ['Sellsword', 'Pit fighter', 'Bodyguard'], why: 'you know how to hit something coming at you', mods: [{ if: { flag: 'fed' }, dd: 8 }] },
+      crit: { text: 'You shout at exactly the right moment, and Sir Dunstan’s lance comes up as if it were forty years ago, and the herald, who was there forty years ago, bursts into tears.' },
+      critFail: { text: 'You shout “NOW!” a little early. Sir Dunstan, who was always obedient, lowers his lance and charges the barrier.' },
+      pass: 'dunstan_wins', fail: 'dunstan_falls' }],
+  },
+  shackled: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['You manacle Sir Dunstan’s ankles to his stirrups. Sir Giles hits him square, at full gallop, with a crack like a tree coming down, and Sir Dunstan goes back flat in the saddle, and forward again, and stays exactly where he is. Sir Giles, who was expecting him to leave, is not braced for Sir Dunstan’s lance arriving a moment later, and leaves instead.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  glued_in: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['You glue Sir Dunstan into the saddle. Sir Giles hits him square, at full gallop, and Sir Dunstan bends back like a reed, and comes up again, still glued, with his lance still level. It takes Sir Giles under the chin. It takes Sir Dunstan two days to get out of the saddle afterwards, and he says it was worth it.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  girth: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['Sir Giles comes down the lists at full gallop. Halfway along, his saddle comes down the lists without him, and he sits in the sand, holding his lance, watching it go. Thunderclap trots past him with Sir Dunstan on top, and Sir Dunstan, who can’t see a thing through his helm, taps him on the head with his lance as he goes by. It counts.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  giles_gentle: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['Sir Giles looks at Sir Dunstan for a long time. Then he lifts his visor, rides to the barrier and bows to him from the saddle. When the trumpet goes, he comes down the lists at a respectful canter, with his lance aimed politely wide, and Sir Dunstan’s lance takes him in the middle of the shield and puts him on the ground. He lies there, smiling, with the wind knocked out of him. He has never been so pleased to come second.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  thunder_galv: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['Unholy vigour floods into Thunderclap. Steam comes out of his visor. He goes down the lists like the black horse of forty years ago, so fast that Sir Giles’s lance is still coming down when Sir Dunstan’s arrives. Sir Giles goes over his horse’s tail. Sir Dunstan doesn’t even sway.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  thunder_calm: {
+    on: [{ flag: 'dunstanFell' }],
+    text: ['Your god scorns you. Instead of vigour, a great peace comes over Thunderclap. He trots halfway down the lists, stops, and starts eating the grass under the barrier. Sir Giles, who is already at full gallop, can’t stop, and takes Sir Dunstan out of the saddle like a cork out of a bottle. Thunderclap looks up, sees him go, and gets there first. Sir Dunstan lands across his neck like a sack of flour, and is lowered, gently, into the sand, where he lies laughing. “Fell off again,” he says.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  giles_tripped: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['Sir Giles’s horse folds up under him halfway down the lists, and Sir Giles goes on without it, and arrives at Sir Dunstan’s end on his front, just in time to meet Sir Dunstan’s lance coming the other way. It counts.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  dunstan_wins: {
+    on: [{ flag: 'dunstanWon' }],
+    text: ['Sir Dunstan’s lance comes up, steady as a rail, at exactly the right moment, and takes Sir Giles in the middle of his shield, and Sir Giles goes over the back of his horse and lands in the sand. Thunderclap trots to the end of the lists, turns, and bows to the royal box, one foreleg forward. This time, there is somebody on his back to bow with him.'],
+    choices: [{ text: 'Go and collect your fee', to: 'prize' }],
+  },
+  dunstan_falls: {
+    on: [{ flag: 'dunstanFell' }],
+    text: ['Sir Giles’s lance takes Sir Dunstan square, and he leaves the saddle like a cork out of a bottle. But Thunderclap has been waiting forty years for this exact moment. He turns under him and catches him across his neck like a sack of flour, and lowers him, gently, into the sand. Sir Dunstan lies there, looking at the sky, laughing. “Fell off again,” he says. “Forty years, and I still can’t stay on.”'],
     choices: [{ text: 'Go and collect your fee', to: 'prize' }],
   },
   stable: {
@@ -7215,9 +7402,14 @@ const SECTIONS = {
   },
   prize: {
     end: 'victory',
-    on: [{ if: { any: [{ flag: 'retired' }, { flag: 'beaten' }, { flag: 'horseDown' }, { flag: 'roped' }] }, gold: 250, uncapped: true, msg: 'Lord Clatterby pays you 250GP.' }],
+    on: [
+      { if: { any: [{ flag: 'retired' }, { flag: 'beaten' }, { flag: 'horseDown' }, { flag: 'roped' }] }, gold: 250, uncapped: true, msg: 'Lord Clatterby pays you 250GP.' },
+      { if: { flag: 'dunstanWon' }, gold: 50, uncapped: true, msg: 'Sir Dunstan gives you the champion’s purse: 50GP. “I’ve got a cup,” he says. “What would I want with money?”' },
+    ],
     text: (c) => [
-      c.flags.retired ? 'Thunderclap goes home with Sir Dunstan to the almshouse, where they let him stand in the garden. Every morning Sir Dunstan is wheeled out to sit with him, and they watch the tourney flags together.'
+      c.flags.retired ? (c.flags.dunstanWon ? 'Sir Dunstan Fairweather is champion of the Grand Tourney at Clatterby for the second time, forty years after the first. Thunderclap goes home with him to the almshouse, where they let him stand in the garden under the cup, which has been nailed to the wall. Sir Giles comes to visit sometimes, to ask how it was done.'
+        : c.flags.dunstanFell ? 'Thunderclap goes home with Sir Dunstan to the almshouse, where they let him stand in the garden. Sir Dunstan tells everybody that he finished his last joust, which is true, and that he fell off on purpose, which isn’t, and nobody ever argues with him.'
+          : 'Thunderclap goes home with Sir Dunstan to the almshouse, where they let him stand in the garden. Every morning Sir Dunstan is wheeled out to sit with him, and they watch the tourney flags together.')
         : c.flags.beaten ? 'The black horse never enters the tourney again. It stands in a field at Clatterby, in its armour, and bows to everybody who passes.'
           : c.flags.horseDown || c.flags.roped ? 'The black horse is taken to the knacker’s, and then, because Lord Clatterby can’t bring himself to do it, to a field. It never jousts again.'
             : 'You leave the tourney with nothing. Behind you, the black horse wins again.',
@@ -7867,12 +8059,12 @@ const SECTIONS = {
   mum: {
     on: [{ flag: 'mumDone' }],
     text: (c) => [`Mrs Wimbledon walks into the foundry. The sparks stop. ${c.flags.gangThinned ? 'Three' : 'Five'} teenage wizards freeze. Spike drops both wands. “SIMON WIMBLEDON,” says his mother, in a voice that has kneaded ten thousand loaves. “WHAT. IS. THIS.”`, 'It is all over in less than a minute. They go quietly, in a line, holding hands, with Mrs Wimbledon at the back with her rolling pin. Spike carries the grimoire himself.'],
-    choices: [{ text: 'Follow them to the Collegium', to: 'headmistress' }],
+    choices: [{ text: 'Follow them to the Collegium', to: 'collegium' }],
   },
   surrender: {
     on: [{ flag: 'surrendered' }],
     text: ['Something in your voice reminds them of every teacher they ever had. They look at each other. They look at the floor. One by one, the wands go down, and Spike unchains the grimoire and hands it to you without looking at you. “Can we at least walk back on our own?” he says. “Not in a line?”'],
-    choices: [{ text: 'March them back to the Collegium, in a line', to: 'headmistress' }],
+    choices: [{ text: 'March them back to the Collegium, in a line', to: 'collegium' }],
   },
   gang_fight: {
     text: ['Two of the gang step forward with their wands up, while the rest hang back and jeer. The floor goes slick with Grease, and the air fills with bolts.'],
@@ -7896,7 +8088,7 @@ const SECTIONS = {
     on: [{ flag: 'spikeDown' }],
     text: ['Spike sits down on the floor, holding his singed moustache. The gang look at him, and at you, and put their wands away. The grimoire sits on the workbench, chained and glowing.'],
     choices: [
-      { text: 'Take the grimoire and march them all back to the Collegium', to: 'headmistress', effects: [{ flag: 'surrendered' }] },
+      { text: 'Take the grimoire and march them all back to the Collegium', to: 'collegium', effects: [{ flag: 'surrendered' }] },
       { text: 'Take the grimoire and sell it to the highest bidder instead', to: 'sold', show: { flag: 'offered' } },
     ],
   },
@@ -7905,17 +8097,136 @@ const SECTIONS = {
     text: ['There’s a man in the next town who buys books with chains on them and doesn’t ask why. He pays very well. Spike watches you go, with something like respect.'],
     choices: [{ text: 'Leave town', to: 'headmistress' }],
   },
+  collegium: {
+    text: (c) => [
+      'You get back to the Collegium Arcana on Thursday afternoon, a day ahead of the inspectors, and find a black coach in the yard with the royal arms on its door. The inspectors have come a day early, on purpose, to catch the school with its hat off.',
+      'Headmistress Grimble meets you at the gate, looking as if she has been holding her breath since breakfast. “They’re in the east wing, counting the spoons,” she says. “I told them my grimoire was on my desk. I’m an optimist. My study is in the west wing, and the only way there is the Long Gallery, which they’ll be walking along in about ten minutes. I have to go back and show them the privies.” She looks at the glowing book. “Put it on my desk. Don’t let them see you with it.”',
+      c.flags.mumDone
+        ? 'Spike hands you the grimoire. Mrs Wimbledon takes the gang off round the kitchen stairs to the detention room without being asked, and leaves you her basket of buns, which she brought because she always does.'
+        : `Grimble looks at the gang. “And them in the detention room, next door to my study,” she says. “Not wandering about in pointed hats with a stolen grimoire.” She goes. Behind you, ${c.flags.gangThinned ? 'three' : 'five'} teenage wizards start whispering.`,
+      c.flags.oneInDetention ? 'Through a window, you can see the lookout you sent ahead, alone in the detention room, writing lines very slowly.' : '',
+    ].filter(Boolean),
+    choices: [{ text: 'Go along the Long Gallery', to: 'gallery' }],
+  },
+  gallery: {
+    text: (c) => [
+      'The Long Gallery runs between the two wings: a hundred yards of former headmistresses in oils, all of them disapproving. Halfway along it, ten minutes early, is the Chief Inspector: a thin grey man with a tape measure, measuring the dust on a frame, while his two assistants write down what he says. The grimoire glows under your arm like a lantern in a coal cellar.',
+      c.flags.mumDone ? '' : 'Behind you, the gang shuffle and nudge each other. One of them is trying very hard not to laugh.',
+    ].filter(Boolean),
+    choices: [
+      { text: 'Offer the inspectors Mrs Wimbledon’s buns, with the grimoire under the basket', to: 'buns', show: { flag: 'mumDone' } },
+      { text: 'Ask the gang to cause a diversion in the east wing', test: { stat: 'Cha', dd: 8, skill: ['social'], profs: ['Envoy'], why: 'you know what bored people want', mods: [{ if: { flag: 'offered' }, dd: 6 }] },
+        crit: { text: 'You put it so well that Spike salutes, and asks whether he can put “diversions” on his references.' },
+        critFail: { text: 'You ask the gang for a small diversion. Spike asks how small. You say “Don’t show off.” That is the wrong thing to say to Spike.' },
+        pass: 'diversion', fail: 'diversion_fire', show: { notFlag: 'mumDone' } },
+      { text: 'Roll the grimoire up in your bedroll and carry it past like luggage', if: { item: 'tent' }, test: { stat: 'Dex', dd: 6, skill: ['skulduggery'], mods: [{ if: { notFlag: 'mumDone' }, dd: 8 }] },
+        crit: { text: 'You stroll past with your bedroll on your shoulder, and the Chief Inspector steps aside for you, and apologises.' },
+        critFail: { text: 'You carry the bedroll past the inspectors. It glows through the canvas, and hums.' },
+        pass: 'unseen', fail: 'caught' },
+      { text: 'Tuck the grimoire under your coat and walk past', test: { stat: 'Dex', dd: 10, skill: ['skulduggery'], mods: [{ if: { notFlag: 'mumDone' }, dd: 12 }] },
+        crit: { text: 'You walk past so naturally that one of the assistants nods to you, and the other asks you the way to the privies.' },
+        critFail: { text: 'You walk past with the grimoire under your coat. Your coat glows. So, as he looks up, do the Chief Inspector’s spectacles.' },
+        pass: 'unseen', fail: 'caught' },
+      { text: 'Forge yourself an inspector’s pass with your quill, and walk past as one of them', if: { item: 'quill' }, test: { stat: 'Int', dd: 8, skill: ['skulduggery'], profs: ['Envoy'], why: 'you know what officials want to see' },
+        crit: { text: 'Your pass is so convincing that the Chief Inspector asks to see it again, and makes a note of the format.' },
+        critFail: { text: 'You write yourself a beautiful pass, and sign it “Inspector”, which is not a name.' },
+        pass: 'bluffed', fail: 'caught' },
+      { text: 'Tell them you’re a fourth inspector, here to inspect the grimoire', test: { stat: 'Cha', dd: 10, skill: ['lying'], profs: ['Envoy'], why: 'you can talk your way into anywhere' },
+        crit: { text: 'You are so convincing that the Chief Inspector asks your opinion of the spoons.' },
+        critFail: { text: 'You tell them you’re an inspector. The Chief Inspector asks which department. You say “Books.”' },
+        pass: 'bluffed', fail: 'caught' },
+      { text: 'Cast Shroud on the grimoire, so it gives off darkness instead', cast: 'shroud', pass: 'shrouded', fail: 'caught', critFail: 'shroud_glare' },
+      { text: 'Throw your voice down the east wing: “Inspector! The privies!”', cast: 'voice', pass: 'voiced', fail: 'caught' },
+      { text: 'Cast Command on the Chief Inspector: “Inspect the ceiling”', cast: 'command', pass: 'commanded', fail: 'caught' },
+      { text: 'Cast Invisibility on yourself and the book, and walk past', cast: 'invisibility', pass: 'invisible', fail: 'caught' },
+    ],
+  },
+  buns: {
+    text: ['The inspectors have been counting spoons since five o’clock this morning, and nobody has offered them so much as a biscuit. They gather round the basket like pigeons. You leave it with them, and walk on down the gallery with the grimoire, and none of them looks up.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  diversion: {
+    on: [{ flag: 'gangGone' }],
+    text: ['The gang slip off towards the east wing. A minute later there is a bang, a cloud of green sparks out of an upstairs window, and a voice shouting “FIRE DRILL!” The inspectors run past you towards it, clipboards first. Spike does a very good fire drill. He has caused several.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  diversion_fire: {
+    on: [{ flag: 'gangGone' }, { flag: 'labFire' }],
+    text: ['The gang slip off towards the east wing. A minute later the chemistry laboratory goes up like a firework factory, which, it turns out the following morning, is more or less what it was. The inspectors run past you towards it. You have a clear run to the study. Nobody else in the Collegium has a clear run of anything.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  unseen: {
+    text: (c) => [c.flags.mumDone ? 'Nobody looks twice at you. Inspectors don’t inspect people; they inspect things.' : 'Nobody looks twice at you. The gang trail past after you, being pupils, which the inspectors expect, and which they write down.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  bluffed: {
+    text: ['The Chief Inspector looks at you over his spectacles, and then at the grimoire. “Carry on,” he says, and goes back to the dust. One of the assistants writes down that you were there, and spells it wrong.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  shrouded: {
+    text: ['The grimoire stops glowing and starts giving off a small, gloomy patch of darkness, like a hole in the afternoon. In a gallery full of disapproving portraits, nobody notices one more gloomy thing. You walk past the inspectors in it.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  shroud_glare: {
+    text: ['Your god scorns you. Instead of darkness, the grimoire gives off a blaze of light, and every portrait in the Long Gallery is lit up as if for a coronation. So are you. The Chief Inspector shades his eyes and looks straight at you.'],
+    choices: [{ text: 'Brazen it out', to: 'caught' }],
+  },
+  voiced: {
+    text: ['“Inspector! Inspector! The privies!” calls the east wing, in a voice of real anguish. The Chief Inspector rolls up his tape measure. The privies are on his list. He goes to see, at a dignified run, with his assistants behind him.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  commanded: {
+    text: ['“Inspect the ceiling,” you say. The Chief Inspector tips his head back and studies the ceiling, crack by crack, and his assistants write down every one. You walk underneath them. The Collegium will have to have its ceiling done, but not today.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  invisible: {
+    text: (c) => [c.flags.mumDone ? 'You and the grimoire vanish. You walk past the inspectors close enough to read their notes. They have given the spoons a B.' : 'You and the grimoire vanish. The gang walk past the inspectors on their own, looking innocent, which fools nobody, but they aren’t carrying anything, so it doesn’t matter.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  caught: {
+    text: (c) => [`The Chief Inspector looks up from his frame and sees a scumbag in his gallery with a glowing book under one arm${c.flags.mumDone ? '' : ` and ${c.flags.gangThinned ? 'three' : 'five'} teenage wizards behind them`}. “And what,” he says, “is that?”`],
+    choices: [
+      { text: 'Tell him it’s just back from being rebound', test: { stat: 'Cha', dd: 8, skill: ['lying'], profs: ['Envoy'], why: 'you can talk your way into anywhere' },
+        crit: { text: 'You tell him it’s back from the binder’s so smoothly that he asks for the binder’s address, and you give him one.' },
+        critFail: { text: 'You tell him it’s just back from being rebound. He asks why it’s still in chains. You say it bites.' },
+        pass: 'bluffed', fail: 'noted' },
+      { text: 'Throw pocket sand in his spectacles, and keep walking', if: { item: 'pocketsand' }, effects: [{ lose: 'pocketsand' }], to: 'sanded' },
+      { text: 'Hand it over, and let him write it down', to: 'noted' },
+    ],
+  },
+  sanded: {
+    text: ['The Chief Inspector takes off his spectacles to clean them, and his assistants hold out handkerchiefs, and by the time all three of them can see again, there is nobody in the Long Gallery but the portraits. In his report, under “Long Gallery”, he writes: SAND.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  noted: {
+    on: [{ flag: 'noted' }],
+    text: ['The Chief Inspector writes it down. Then he writes down the chain, and the glow, and you. “Grimoire,” he reads back, “found in transit, in the hands of a person of no fixed scruples.” Then he hands it back to you and lets you carry on to the study, because the study is next on his list anyway, and he wants to see where it goes.'],
+    choices: [{ text: 'Go on to the Headmistress’s study', to: 'study' }],
+  },
+  study: {
+    text: (c) => [
+      'Headmistress Grimble’s study is tall and narrow, like its owner. You put the grimoire on her desk, square in the middle. Its chain falls open with a click, and the glow dies down to a contented hum, like a cat in its own basket.',
+      c.flags.mumDone ? 'Through the connecting door, in the detention room, the gang are already writing lines under the eye of Mrs Wimbledon.'
+        : c.flags.gangGone ? 'A few minutes later the gang come in through the connecting door from the detention room, smelling of smoke, and sit down to write their lines without being asked. Spike looks very pleased with himself.'
+          : 'You herd the gang through the connecting door into the detention room, give them a quill each, and close the door on them.',
+      'Down the corridor, you can hear the inspectors coming.',
+    ],
+    choices: [{ text: 'Let them inspect', to: 'headmistress' }],
+  },
   headmistress: {
     end: 'victory',
     on: [
-      { if: { any: [{ flag: 'mumDone' }, { flag: 'surrendered' }] }, gold: 300, uncapped: true, msg: 'Headmistress Grimble pays 300GP, and puts the grimoire back on her desk.' },
+      { if: { any: [{ flag: 'mumDone' }, { flag: 'surrendered' }], none: [{ flag: 'noted' }, { flag: 'labFire' }] }, gold: 300, uncapped: true, msg: 'Headmistress Grimble pays 300GP.' },
+      { if: { flag: 'labFire' }, gold: 200, uncapped: true, msg: 'Headmistress Grimble pays 300GP, less 100GP towards a new chemistry laboratory.' },
+      { if: { flag: 'noted' }, gold: 150, uncapped: true, msg: 'Headmistress Grimble pays 150GP. “Half,” she says. “For being seen.”' },
       { if: { flag: 'grimoireSold' }, gold: 450, uncapped: true, msg: 'The man in the next town pays 450GP for the grimoire.' },
     ],
     text: (c) => [
-      c.flags.mumDone ? `The inspectors arrive on Friday to find the Collegium spotless, the grimoire on the Headmistress’s desk, and ${c.flags.gangThinned ? 'three' : 'five'} delinquent wizards writing lines under the eye of a small floury woman with a rolling pin. The Headmistress gives Mrs Wimbledon a job.`
-        : c.flags.surrendered ? `The inspectors arrive on Friday to find the grimoire on the Headmistress’s desk and ${c.flags.gangThinned ? 'three' : 'five'} delinquent wizards in detention. They are very impressed. The Headmistress takes all the credit.`
-          : c.flags.grimoireSold ? 'The inspectors arrive on Friday, find no grimoire, and close the Collegium. Its pupils are sent home. In Muttering, a gang of young wizards starts a new business sitting other people’s exams.'
-            : 'The inspectors arrive on Friday, find no grimoire, and close the Collegium. Headmistress Grimble does not pay you, and puts you on a list.',
+      c.flags.noted ? `The inspectors find the grimoire on the Headmistress’s desk, where they watched you put it, and ${c.flags.gangThinned ? 'three' : 'five'} delinquent wizards in the detention room${c.flags.mumDone ? ', under the eye of a small floury woman with a rolling pin' : ', where they watched them go'}. Their report says the Collegium Arcana is “in order, recently”. It is put on probation for a year, and the Headmistress has to write lines of her own: a hundred pages of them, explaining.`
+        : c.flags.mumDone ? `The inspectors open the Headmistress’s study to find the grimoire on her desk, and next door ${c.flags.gangThinned ? 'three' : 'five'} delinquent wizards writing lines under the eye of a small floury woman with a rolling pin. Their report calls the Collegium “a model of discipline”. The Headmistress gives Mrs Wimbledon a job.`
+          : c.flags.surrendered ? `The inspectors open the Headmistress’s study to find the grimoire on her desk, and next door ${c.flags.gangThinned ? 'three' : 'five'} delinquent wizards in detention. They are very impressed. The Headmistress takes all the credit.${c.flags.labFire ? ' The chemistry laboratory is still smoking. The report calls it “a lively teaching environment”.' : ''}`
+            : c.flags.grimoireSold ? 'The inspectors arrive a day early, find no grimoire, and close the Collegium. Its pupils are sent home. In Muttering, a gang of young wizards starts a new business sitting other people’s exams.'
+              : 'The inspectors arrive a day early, find no grimoire, and close the Collegium. Headmistress Grimble does not pay you, and puts you on a list.',
       `You leave Muttering with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ],
   },
@@ -7927,12 +8238,12 @@ const SECTIONS = {
   danced: {
     on: [{ flag: 'surrendered' }],
     text: ['The gang start to dance: a horrible, jerking, knees-up sort of dance that none of them can stop, and all of them will remember at every party for the rest of their lives. You dance them out of the foundry and down the high street in a line, with the grimoire under your arm. Muttering comes out to watch. Muttering has not had such a good day in years.'],
-    choices: [{ text: 'Dance them back to the Collegium', to: 'headmistress' }],
+    choices: [{ text: 'Dance them back to the Collegium', to: 'collegium' }],
   },
   loomed: {
     on: [{ flag: 'surrendered' }],
     text: ['You grow to twice your size, hunched under the foundry roof, and look down at them over imaginary spectacles. Nobody says a word. One by one, the wands go down, and Spike unchains the grimoire and hands it up to you without looking at you.'],
-    choices: [{ text: 'March them back to the Collegium, in a line', to: 'headmistress' }],
+    choices: [{ text: 'March them back to the Collegium, in a line', to: 'collegium' }],
   },
   humbled_self: {
     text: ['Your god scorns you. Instead of doubling, you shrink to a quarter of your size. A ring of teenage wizards look down at you. There is a short silence, and then a great deal of laughter, and then the wands come up.'],
@@ -7941,7 +8252,7 @@ const SECTIONS = {
   spike_humbled: {
     on: [{ flag: 'surrendered' }],
     text: ['Spike shrinks to a quarter of his size, in the middle of a sentence about how nobody tells him what to do. His gang look down at him. Somebody laughs. Then they all do. By the time he’s back to his proper size, the gang has gone over to you, and the grimoire is under your arm.'],
-    choices: [{ text: 'March them all back to the Collegium, in a line', to: 'headmistress' }],
+    choices: [{ text: 'March them all back to the Collegium, in a line', to: 'collegium' }],
   },
   spike_emboldened: {
     text: ['Your god scorns you. Instead of shrinking, Spike grows to twice his size, and bumps his head on the foundry roof. His gang cheer. Spike looks down at you and grins.'],
@@ -8259,7 +8570,11 @@ const META = {
 const blob = { name: 'The blob', lvl: 7, hp: 22, range: 'engaged', onHit: { stat: 'Str', dd: 8, label: 'pull yourself free', text: 'It closes over you, and starts to digest.', effect: 'damage', amount: '2d4' }, note: 'A giant blob, warm and clear as soup (22 HP); on hit, d8 Str save or take 2d4 more' };
 const leeches = { name: 'Therapeutic leeches', plural: true, lvl: 4, hp: 12, range: 'engaged', feats: ['tiny'], note: 'A tank of medical leeches, very keen (+2 to tests when being attacked)' };
 
-const asleep = (c) => c.flags.whitlow ? '' : ' Lord Whitlow is still in the middle of it, fast asleep.';
+const duchessIn = (c) => c.flags.duchessIn && !c.flags.duchessOut;
+const asleep = (c) => !c.flags.whitlow && duchessIn(c) ? ' Lord Whitlow and the Duchess of Fenwick are still in the middle of it, fast asleep.'
+  : !c.flags.whitlow ? ' Lord Whitlow is still in the middle of it, fast asleep.'
+    : duchessIn(c) ? ' The Duchess of Fenwick is still in the middle of it, fast asleep.' : '';
+const STILL = { none: [{ flag: 'drained' }, { flag: 'dropped' }, { flag: 'salted' }, { flag: 'polluted' }, { flag: 'blobGone' }] };
 
 const SECTIONS = {
   start: {
@@ -8270,6 +8585,7 @@ const SECTIONS = {
     choices: [{ text: 'Go to the Great Bath', to: 'great_bath' }],
   },
   great_bath: {
+    redirect: [{ if: { flag: 'busy', notFlag: 'duchessCame', ...STILL }, effects: [{ flag: 'duchessCame' }], to: 'duchess' }],
     text: (c) => [
       c.flags.blobGone ? 'The Great Bath is a Roman pool the size of a ballroom, with stone steps and pillars. The blob is gone, and it is just a bath again.'
         : c.flags.dropped ? `The Great Bath is a Roman pool the size of a ballroom, steaming, with a hole in the glass roof above it. The blob lies on the tiles beside it where it fell, a great quivering heap, shrinking.${asleep(c)}`
@@ -8278,10 +8594,11 @@ const SECTIONS = {
         : c.flags.salted ? 'The Great Bath is a Roman pool the size of a ballroom, steaming. The water is cloudy with salt, and the blob is in trouble: a milky, shrinking lump at the deep end.'
         : `The Great Bath is a Roman pool the size of a ballroom, steaming, with stone steps and pillars. The water is perfectly clear, and perfectly still. At the bottom, among the tiles, lie ${[['three wedding rings'], c.flags.tiaraTaken ? [] : ['a tiara'], ['a set of false teeth']].flat().reduce((s, x, i, xs) => (i === 0 ? x : i === xs.length - 1 ? `${s} and ${x}` : `${s}, ${x}`), '')}. They are not at the bottom. They are floating, very slowly, three feet up, inside something you can’t see.`,
       c.flags.blobGone || c.flags.dropped || c.flags.polluted || c.flags.drained || c.flags.salted || c.flags.whitlow ? '' : 'So is Lord Whitlow. He hangs in the middle of the bath in his nightshirt, all of him, with his eyes shut and a smile on his face. Every so often, a bubble comes out of his nose.',
+      c.flags.blobGone || c.flags.dropped || c.flags.polluted || c.flags.drained || c.flags.salted || !duchessIn(c) ? '' : `${c.flags.whitlow ? 'So is' : 'Beside him floats'} the Duchess of Fenwick, in her bathing costume, eyes shut, looking happier than anybody has ever seen her look. Mr Bubbleby is having palpitations by the door.`,
     ].filter(Boolean),
     choices: [
-      { text: 'Go to the pump room, to see about draining it', to: 'pump_room', show: { none: [{ flag: 'drained' }, { flag: 'dropped' }, { flag: 'salted' }, { flag: 'polluted' }, { flag: 'blobGone' }] } },
-      { text: 'Look in the treatment rooms', to: 'treatments', show: { notFlag: 'saltsFound' } },
+      { text: 'Go to the pump room, to see about draining it', to: 'pump_room', effects: [{ flag: 'busy' }], show: { none: [{ flag: 'drained' }, { flag: 'dropped' }, { flag: 'salted' }, { flag: 'polluted' }, { flag: 'blobGone' }] } },
+      { text: 'Look in the treatment rooms', to: 'treatments', effects: [{ flag: 'busy' }], show: { notFlag: 'saltsFound' } },
       { text: 'Pour the Epsom salts into the bath', to: 'salt_bath', if: { flag: 'saltsFound', flagText: 'the Epsom salts' }, show: { none: [{ flag: 'drained' }, { flag: 'dropped' }, { flag: 'salted' }, { flag: 'polluted' }, { flag: 'blobGone' }] } },
       { text: 'Fish for the jewels with your pole', test: { stat: 'Dex', dd: 10, skill: ['skulduggery'] },
         crit: { text: 'You hook the tiara out of the blob, and on the way up the pole snags a duchess’s earring as well, which she lost forty years ago and has been complaining about ever since.', effects: [{ gold: 30 }] },
@@ -8295,6 +8612,65 @@ const SECTIONS = {
       { text: 'Finish it off', to: 'blob_weak', show: { any: [{ flag: 'drained' }, { flag: 'dropped' }, { flag: 'salted' }, { flag: 'polluted' }], notFlag: 'blobGone' } },
       { text: 'Report to Mr Bubbleby', to: 'season' },
     ],
+  },
+  duchess: {
+    text: (c) => [
+      'There is a commotion in the lobby, and Mr Bubbleby comes through the door backwards, bowing. “Your Grace,” he is saying. “Your Grace, we weren’t expecting you until— the season doesn’t open until— Your Grace—”',
+      'Behind him comes the Duchess of Fenwick: a large, determined woman in a bathing costume like a bell tent, with a lorgnette in one hand and a towel over her arm. “I came a day early,” she says, “to avoid the crowds.” She looks at the Great Bath through her lorgnette. “It looks delicious.” And she sets off for the steps.',
+      c.flags.whitlow ? '' : 'She doesn’t seem to have noticed Lord Whitlow.',
+    ].filter(Boolean),
+    choices: [
+      { text: 'Blow your whistle, and shout “Everybody out of the water!”', to: 'kept_whistle', if: { item: 'whistle' } },
+      { text: 'Padlock the gate to the bath steps in front of her', to: 'kept_padlock', if: { item: 'padlock' }, effects: [{ lose: 'padlock' }] },
+      { text: 'Tell her the bath is closed for cleaning', test: { stat: 'Cha', dd: 10, skill: ['lying'], profs: ['Envoy'], why: 'you can lie to anybody with a title' },
+        crit: { text: 'You tell her so gravely that she thanks you, and says that she has always admired people who clean things.' },
+        critFail: { text: 'You tell her the bath is closed for cleaning. She looks at the perfectly clear water, and at you, and says it looks very clean already.' },
+        pass: 'kept_talk', fail: 'duchess_in' },
+      { text: 'Recommend a mud treatment first, for the complexion', test: { stat: 'Cha', dd: 8, skill: ['social', 'medicine'], profs: ['Alchemist'], why: 'you can talk about treatments' },
+        crit: { text: 'You recommend the mud so warmly that she books a course of twelve, and Mr Bubbleby, behind her, mouths a figure at you.', effects: [{ gold: 20, msg: 'Mr Bubbleby slips you 20GP commission.' }] },
+        critFail: { text: 'You recommend a mud treatment for the complexion. The Duchess asks what is wrong with her complexion.' },
+        pass: 'kept_mud', fail: 'duchess_in' },
+      { text: 'Throw your voice into the tea room, as a waiter: “Cream tea is served, Your Grace!”', cast: 'voice', pass: 'kept_tea', fail: 'duchess_in' },
+      { text: 'Cast Command on her: “Take tea first”', cast: 'command', pass: 'kept_tea', fail: 'duchess_in' },
+      { text: 'Cast Wipe on her, so she forgets she came early', cast: 'wipe', pass: 'kept_wiped', fail: 'duchess_in', critFail: 'duchess_confesses' },
+      { text: 'Let her get on with it', to: 'duchess_in' },
+    ],
+  },
+  kept_whistle: {
+    text: ['You blow your whistle, long and shrill, and bellow “EVERYBODY OUT OF THE WATER!” Sixty years of seaside holidays have taught the Duchess to obey a whistle. She stops dead on the top step, turns round and goes to sit in a deckchair with her towel on her knees, waiting to be told she can go back in. You don’t tell her.'],
+    choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
+  },
+  kept_padlock: {
+    text: ['You get to the little iron gate at the top of the bath steps just ahead of her, and snap your padlock on it. The Duchess rattles it, and looks at you through her lorgnette for a long time. “I shall be in the tea room,” she says, “writing to the newspapers.”'],
+    choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
+  },
+  kept_talk: {
+    text: ['“Closed for cleaning,” says the Duchess. “Quite right. One hears such things about bathwater.” She lets Mr Bubbleby lead her away to the tea room, and he looks back at you over his shoulder, mouthing “Hurry.”'],
+    choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
+  },
+  kept_mud: {
+    text: ['The Duchess allows herself to be led away to the mud room, where she will be wrapped up in warm mud like a pie for the rest of the afternoon. Mr Bubbleby looks back at you over his shoulder, mouthing “Hurry.”'],
+    choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
+  },
+  kept_tea: {
+    text: ['The Duchess stops on the top step. “Tea,” she says, as if it had been her own idea, and turns round and sails off to the tea room, with Mr Bubbleby trotting behind her. He looks back at you over his shoulder, mouthing “Hurry.”'],
+    choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
+  },
+  kept_wiped: {
+    text: ['The Duchess stops on the top step and blinks. She looks round at the spa as if she has never seen it before. “The season doesn’t open until Saturday, surely,” she says to Mr Bubbleby. “What on earth am I doing here in my costume?” She goes back out to her carriage, very puzzled, and drives back to her hotel to wait.'],
+    choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
+  },
+  duchess_confesses: {
+    text: ['Your god scorns you. Instead of forgetting, the Duchess relives her most recent sins, out loud, on the top step: queue-jumping at the races, cheating at whist, and coming to the spa a day early so that nobody else would get in the water first. She is not in the least ashamed of any of it, and she goes straight down the steps to prove it.'],
+    choices: [{ text: 'Watch', to: 'duchess_in' }],
+  },
+  duchess_in: {
+    on: [{ flag: 'duchessIn' }],
+    text: (c) => [
+      `The Duchess goes down the steps into the Great Bath with a sigh like a ship being launched, and lies back in the water. The water closes over her, gently, and lifts her off her feet, and carries her out into the middle${c.flags.whitlow ? '' : ', beside Lord Whitlow'}, where she stops, with her eyes shut and a smile on her face. A bubble comes out of her nose.`,
+      'Mr Bubbleby sits down on the floor. “Get her out,” he whispers. “Please. Before anybody finds out.”',
+    ],
+    choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
   },
   pump_room: {
     text: (c) => ['The pump room is full of pipes, wheels and a great brass valve marked DRAIN, rusted solid. Beside it, a notice: IN CASE OF EMERGENCY, OPEN SLOWLY.', c.flags.knowsSalt ? 'In the corner, the elderly pump-man is asleep again in his deckchair. He has said his piece.' : 'In the corner, an elderly pump-man is asleep in a deckchair.'],
@@ -8332,7 +8708,7 @@ const SECTIONS = {
   },
   drain: {
     on: [{ flag: 'drained' }],
-    text: (c) => [`The valve groans open. Somewhere under your feet, two thousand years of bathwater roars away down a Roman drain. Back in the Great Bath, the water level drops, and drops, and there it is: a great clear lump of jelly, the size of a haycart, quivering on the tiles, with ${c.flags.tiaraTaken ? '' : 'a tiara in it, and '}Lord Whitlow’s teeth${c.flags.whitlow ? '' : ', and, curled up in the middle, Lord Whitlow, still asleep'}.`],
+    text: (c) => [`The valve groans open. Somewhere under your feet, two thousand years of bathwater roars away down a Roman drain. Back in the Great Bath, the water level drops, and drops, and there it is: a great clear lump of jelly, the size of a haycart, quivering on the tiles, with ${c.flags.tiaraTaken ? '' : 'a tiara in it, and '}Lord Whitlow’s teeth${!c.flags.whitlow && duchessIn(c) ? ', and, curled up in the middle, Lord Whitlow and the Duchess of Fenwick, still asleep' : !c.flags.whitlow ? ', and, curled up in the middle, Lord Whitlow, still asleep' : duchessIn(c) ? ', and, curled up in the middle, the Duchess of Fenwick, still asleep' : ''}.`],
     choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
   },
   treatments: {
@@ -8364,8 +8740,8 @@ const SECTIONS = {
     choices: [{ text: 'Back to the treatment rooms', to: 'treatments' }],
   },
   salt_bath: {
-    on: [{ flag: 'salted' }, { if: { notFlag: 'tiaraTaken' }, flag: 'saltTiara' }, { if: { notFlag: 'tiaraTaken' }, item: 'tiara', msg: 'You fish the tiara out of the salty water: 120GP of diamonds.' }, { flag: 'tiaraTaken' }],
-    text: (c) => [`You slit the sacks and pour the salt into the Great Bath. For a moment, nothing. Then the water starts to heave. The blob writhes, shrinks and turns milky. It spits out a wedding ring. Then another.${c.flags.saltTiara ? ' Then a tiara.' : ''}${c.flags.whitlow ? ' Then a set of false teeth, with feeling.' : ' Then a set of false teeth. Then, with a noise like a drain clearing, Lord Whitlow, who is alive, furious and very clean.'}`],
+    on: [{ flag: 'salted' }, { if: { flag: 'duchessIn' }, flag: 'duchessOut' }, { if: { notFlag: 'tiaraTaken' }, flag: 'saltTiara' }, { if: { notFlag: 'tiaraTaken' }, item: 'tiara', msg: 'You fish the tiara out of the salty water: 120GP of diamonds.' }, { flag: 'tiaraTaken' }],
+    text: (c) => [`You slit the sacks and pour the salt into the Great Bath. For a moment, nothing. Then the water starts to heave. The blob writhes, shrinks and turns milky. It spits out a wedding ring. Then another.${c.flags.saltTiara ? ' Then a tiara.' : ''}${c.flags.whitlow ? ' Then a set of false teeth, with feeling.' : ' Then a set of false teeth. Then, with a noise like a drain clearing, Lord Whitlow, who is alive, furious and very clean.'}${c.flags.duchessIn ? ' Last of all, with a noise like a cork leaving a bottle, it spits out the Duchess of Fenwick, who sits on the steps and demands to know who put salt in her bath.' : ''}`],
     choices: [
       { text: 'Help Lord Whitlow out of the bath', to: 'whitlow', show: { notFlag: 'whitlow' } },
       { text: 'Back to the Great Bath', to: 'great_bath', show: { flag: 'whitlow' } },
@@ -8382,7 +8758,7 @@ const SECTIONS = {
     choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
   },
   fished: {
-    on: [{ flag: 'fished' }, { flag: 'tiaraTaken' }, { item: 'tiara', msg: 'You hook the tiara out of the blob. It’s worth 120GP, and covered in jelly.' }],
+    on: [{ flag: 'fished' }, { flag: 'busy' }, { flag: 'tiaraTaken' }, { item: 'tiara', msg: 'You hook the tiara out of the blob. It’s worth 120GP, and covered in jelly.' }],
     text: ['You lower your pole into the bath, slowly, and hook the tiara out of the middle of something invisible. The water shivers, but doesn’t notice. Not yet.'],
     choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
   },
@@ -8401,10 +8777,11 @@ const SECTIONS = {
     fight: { ceiling: 'high', key: 'blob', monsters: [{ ...blob, hp: 12, note: 'A giant blob, drying out (12 HP); on hit, d8 Str save or take 2d4 more' }], win: 'blob_dead', flee: { to: 'great_bath', label: 'Back off' } },
   },
   blob_dead: {
-    on: [{ flag: 'snoadClue' }, { flag: 'blobGone' }, { if: { notFlag: 'tiaraTaken' }, item: 'tiara', msg: 'In what’s left of the blob: a tiara worth 120GP.' }, { gold: 60, msg: 'And three wedding rings: 60GP.' }],
+    on: [{ flag: 'snoadClue' }, { flag: 'blobGone' }, { if: { flag: 'duchessIn' }, flag: 'duchessOut' }, { if: { notFlag: 'tiaraTaken' }, item: 'tiara', msg: 'In what’s left of the blob: a tiara worth 120GP.' }, { gold: 60, msg: 'And three wedding rings: 60GP.' }],
     text: (c) => [
       'The blob slumps, goes cloudy, and comes apart into a great deal of warm water, leaving behind everything it ever swallowed, including a pointed hat with the stars sewn on crooked, which nobody will admit to.',
       c.flags.whitlow ? '' : 'That includes Lord Whitlow, who sits up, gasping, wrinkled as a walnut and clean as a whistle. “Six months,” he says. “It was very relaxing, actually.”',
+      duchessIn(c) ? 'It also includes the Duchess of Fenwick, who sits up in the puddle, adjusts her bathing costume, and asks why the water has gone cold.' : '',
     ].filter(Boolean),
     choices: [{ text: 'Report to Mr Bubbleby', to: 'season' }],
   },
@@ -8412,13 +8789,14 @@ const SECTIONS = {
     end: 'victory',
     on: [
       { if: { flag: 'blobGone' }, gold: 300, uncapped: true, msg: 'Mr Bubbleby pays 300GP, and gives you a season ticket.' },
+      { if: { flag: 'blobGone', notFlag: 'duchessIn' }, gold: 50, uncapped: true, msg: 'He adds 50GP for keeping the Duchess out of it.' },
       { if: { any: [{ flag: 'whitlow' }, { flag: 'blobGone' }] }, gold: 50, uncapped: true, msg: 'Lady Whitlow gives you 50GP for her husband. She seems undecided about whether it’s a reward.' },
       { sell: { item: 'tiara', gold: 120, text: 'A jeweller in Sludgeby buys the tiara, no questions asked' } },
     ],
     text: (c) => [
-      c.flags.blobGone ? 'The season opens on Saturday. The Duchess of Fenwick takes the waters, and comes out with everything she went in with. The Royal Spa has its best year ever. Lord Whitlow takes a bath there every day, and stays in it for hours, looking wistful.'
-        : (c.flags.drained || c.flags.dropped || c.flags.salted || c.flags.polluted) ? `The season opens on Saturday. What’s left of the blob has crept back into the Great Bath, about the size of a dog now, and very sulky.${c.flags.whitlow ? '' : ' On the way, it let go of Lord Whitlow, who no longer fitted. He walked home in his nightshirt and thanked nobody.'} The Duchess of Fenwick sits on it by mistake, and it takes her diamond earrings. Mr Bubbleby doesn’t pay you.`
-        : `The season opens on Saturday with the blob still in the bath. The Duchess of Fenwick goes in, and does not come out for six months. When she does, she says it was the best rest she’s ever had, and the Royal Spa becomes the most fashionable place in the land.${c.flags.whitlow ? '' : ' Lord Whitlow is still in there. Nobody likes to disturb him.'}`,
+      c.flags.blobGone ? (c.flags.duchessIn ? 'The season opens on Saturday. The Duchess of Fenwick stays for all of it, and tells everybody that she was eaten by the Royal Spa’s famous monster, and rescued, and that nobody else can say that. The Royal Spa has its best year ever.' : 'The season opens on Saturday. The Duchess of Fenwick takes the waters, and comes out with everything she went in with. The Royal Spa has its best year ever.') + ' Lord Whitlow takes a bath there every day, and stays in it for hours, looking wistful.'
+        : (c.flags.drained || c.flags.dropped || c.flags.salted || c.flags.polluted) ? `The season opens on Saturday. What’s left of the blob has crept back into the Great Bath, about the size of a dog now, and very sulky.${c.flags.whitlow ? '' : ' On the way, it let go of Lord Whitlow, who no longer fitted. He walked home in his nightshirt and thanked nobody.'}${duchessIn(c) ? ' It let go of the Duchess of Fenwick too, who went straight back to her carriage and told everybody in it.' : ''} The Duchess of Fenwick sits on it by mistake, and it takes her diamond earrings. Mr Bubbleby doesn’t pay you.`
+        : `The season opens on Saturday with the blob still in the bath. ${duchessIn(c) ? 'The Duchess of Fenwick, who went in a day early, does not come out for six months.' : 'The Duchess of Fenwick goes in, and does not come out for six months.'} When she does, she says it was the best rest she’s ever had, and the Royal Spa becomes the most fashionable place in the land.${c.flags.whitlow ? '' : ' Lord Whitlow is still in there. Nobody likes to disturb him.'}`,
       `You leave Sludgeby with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ],
   },
@@ -8427,18 +8805,18 @@ const SECTIONS = {
     choices: [{ text: 'Brace yourself', to: 'blob_fight' }],
   },
   fished_tk: {
-    on: [{ flag: 'fished' }, { flag: 'tiaraTaken' }, { item: 'tiara', msg: 'The tiara floats into your hand. It’s worth 120GP, and covered in jelly.' }],
+    on: [{ flag: 'fished' }, { flag: 'busy' }, { flag: 'tiaraTaken' }, { item: 'tiara', msg: 'The tiara floats into your hand. It’s worth 120GP, and covered in jelly.' }],
     text: ['You point at the tiara, and it slides slowly up through the middle of something invisible, out of the water, and across the bath to your hand. The water shivers, but doesn’t notice. Not yet.'],
     choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
   },
   blob_swim: {
-    on: [{ flag: 'whitlow' }, { flag: 'fished' }, { if: { notFlag: 'tiaraTaken' }, item: 'tiara', msg: 'You bring out the tiara too: 120GP of diamonds.' }, { flag: 'tiaraTaken' }],
-    text: ['You take a breath you don’t need, and wade in. Inside the blob it is warm, and very quiet, like being inside a gooseberry. Lord Whitlow is floating in the middle, asleep, with a smile on his face. You take him by the collar and tow him out, and the blob, which has never been entered on purpose before, lets you go out of sheer surprise.', 'Lord Whitlow sits on the steps of the bath, wrapped in a towel, wrinkled as a walnut. “Six months,” he says. “It was very relaxing, actually.”'],
+    on: [{ flag: 'whitlow' }, { flag: 'fished' }, { flag: 'busy' }, { if: { flag: 'duchessIn' }, flag: 'duchessOut' }, { if: { notFlag: 'tiaraTaken' }, item: 'tiara', msg: 'You bring out the tiara too: 120GP of diamonds.' }, { flag: 'tiaraTaken' }],
+    text: (c) => ['You take a breath you don’t need, and wade in. Inside the blob it is warm, and very quiet, like being inside a gooseberry. Lord Whitlow is floating in the middle, asleep, with a smile on his face. You take him by the collar and tow him out, and the blob, which has never been entered on purpose before, lets you go out of sheer surprise.', 'Lord Whitlow sits on the steps of the bath, wrapped in a towel, wrinkled as a walnut. “Six months,” he says. “It was very relaxing, actually.”', c.flags.duchessIn ? 'Then you go back in for the Duchess of Fenwick, which takes two trips, and tow her out by the straps of her bathing costume. She doesn’t wake up until she’s on the steps, and then she complains about the service.' : ''].filter(Boolean),
     choices: [{ text: 'Back to the Great Bath', to: 'great_bath' }],
   },
   blob_dropped: {
     on: [{ flag: 'dropped' }],
-    text: (c) => ['The blob is launched straight up out of the Great Bath, through the glass roof of the spa and into the sky over the town, where it hangs for a moment, glittering in the sun. Then it comes down again, onto the tiles, from a great height. It spreads. It is a great deal smaller when it pulls itself together, and it is very cross.', c.flags.whitlow ? '' : 'Lord Whitlow, still inside, sleeps through all of it.'],
+    text: (c) => ['The blob is launched straight up out of the Great Bath, through the glass roof of the spa and into the sky over the town, where it hangs for a moment, glittering in the sun. Then it comes down again, onto the tiles, from a great height. It spreads. It is a great deal smaller when it pulls itself together, and it is very cross.', !c.flags.whitlow && duchessIn(c) ? 'Lord Whitlow and the Duchess, still inside, sleep through all of it.' : !c.flags.whitlow ? 'Lord Whitlow, still inside, sleeps through all of it.' : duchessIn(c) ? 'The Duchess, still inside, sleeps through all of it.' : ''].filter(Boolean),
     choices: [{ text: 'Finish it off', to: 'blob_weak' }],
   },
   blob_ascends: {
@@ -11118,10 +11496,12 @@ const LINES = {
     : p('halfClean') ? 'You half-washed a lord, which was enough to get him married.'
       : p('moated') ? 'You threw a filthy lord in his own moat. It didn’t help.' : 'You failed to get a lord into the bath.',
   'wrong-way-round': (p) => p('nevilleWon') ? 'You helped a pantomime horse win a race, the wrong way round.' : 'You saw to it that the favourite won a horse race.',
-  'now-you-see-him': (p, n) => p('biscuit') && n('time') < 4 ? 'You brought a blink dog back in time to win Best in Show.'
+  'now-you-see-him': (p, n) => p('bestInShow') ? 'You brought a blink dog back in time to win Best in Show.'
+    : p('biscuit') && n('time') < 4 ? 'You got a blink dog to Best in Show, and lost him to a cat.'
     : p('grudgeDeal') ? 'You took a bribe to lose a duke’s dog.' : 'You lost a duke’s dog, which is easy with a blink dog.',
   'vow-of-silence': (p) => p('recipe') ? 'You stole a secret recipe from monks who couldn’t shout for help.' : 'You visited a silent monastery, and kept quiet about it.',
-  knightmare: (p) => p('retired') ? 'You retired a haunted warhorse to an almshouse garden.'
+  knightmare: (p) => p('dunstanWon') ? 'You helped a ninety-year-old knight win his last joust.'
+    : p('retired') ? 'You retired a haunted warhorse to an almshouse garden.'
     : p('beaten') ? 'You beat a haunted warhorse at the joust.' : p('horseDown') || p('roped') ? 'You brought down a haunted warhorse.' : 'You lost a joust to a horse.',
   'splitting-heirs': (p) => p('cured') ? 'You put a professor back together out of thirty.'
     : p('found') ? 'You found the real professor among thirty copies. He was a blob.'
@@ -11129,7 +11509,8 @@ const LINES = {
   'going-bananas': (p) => p('saved') ? 'You saved a banana golem, and the greengrocers’ charter.'
     : p('dragged') ? 'You tied a banana golem to a lamp post.' : p('golemDead') ? 'You destroyed a banana golem. There was custard.' : 'You let a banana golem loose on a festival.',
   detention: (p) => p('mumDone') ? 'You sent a baker to sort out a gang of delinquent wizards, and she did.'
-    : p('surrendered') ? 'You got a stolen grimoire back from a gang of delinquent wizards.'
+    : p('noted') ? 'You got a stolen grimoire back, in full view of the school inspectors.'
+      : p('surrendered') ? 'You got a stolen grimoire back from a gang of delinquent wizards.'
       : p('grimoireSold') ? 'You sold a stolen grimoire, and a school closed.' : 'You failed to get a grimoire back.',
   'out-of-the-cot': (p) => p('sold') ? 'You sold a giant’s baby to a menagerie.'
     : p('trampled') ? 'You got a giant baby home, through most of a town.'

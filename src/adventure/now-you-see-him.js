@@ -160,11 +160,11 @@ export const SECTIONS = {
     on: [{ flag: 'biscuit' }],
     text: ['You have Sir Biscuit. He weighs almost nothing, smells of sausages and has decided, for now, to allow it.'],
     choices: [
-      { text: 'Put him on a lead for the walk, so he can’t blink off', to: 'show', if: { anyItem: ['rope', 'chain'] }, effects: [{ flag: 'leashed' }] },
+      { text: 'Put him on a lead for the walk, so he can’t blink off', to: 'ring', if: { anyItem: ['rope', 'chain'] }, effects: [{ flag: 'leashed' }] },
       { text: 'Carry him back to the show', test: { stat: 'Dex', dd: 6, skill: ['athletics'] },
         crit: { text: 'You carry him back so gently that he falls asleep in your arms, and snores, and stops blinking altogether.' },
         critFail: { text: 'You carry him back across the square, and pass a cat. That’s all it takes.', effects: [{ add: ['time', 1], msg: 'That takes up an hour you didn’t have.', kind: 'bad' }] },
-        pass: 'show', fail: 'escaped' },
+        pass: 'ring', fail: 'escaped' },
     ],
   },
   escaped: {
@@ -172,16 +172,92 @@ export const SECTIONS = {
     text: ['Halfway across the square, Sir Biscuit wriggles, blinks, and is on the other side of the market, cocking his leg on a pie stall. You have to start again.'],
     choices: [{ text: 'Back to the square', to: 'square' }],
   },
+  ring: {
+    redirect: [{ if: LATE, to: 'show' }],
+    text: (c) => [
+      `You get Sir Biscuit to the show tent at ten to four and put him on his table. The Duke nearly weeps.${c.flags.leashed ? ' You take the lead off, because the rules say so.' : ''}`,
+      'The judge is a retired colonel with a monocle. He works his way down the tables: teeth, ears, coat. Then, for the blink dogs, the Blink: each dog must step from its table to the judge’s glove and back again, on command, and stay where it’s put.',
+      c.flags.dogsDown ? 'Mrs Grudge isn’t showing today. She sits at the ringside in black, with a hatbox on her knee.' : 'Across the ring, Mrs Grudge stands by her grey dogs, with a hatbox at her feet.',
+      `As the colonel reaches Sir Biscuit, Mrs Grudge lifts the lid of the hatbox. Inside is a large ginger cat. The cat looks at Sir Biscuit. Sir Biscuit looks at the cat, and you can see him working out where to go.`,
+    ],
+    choices: [
+      { text: 'Let your rat loose under the judge’s table', if: { item: 'rat' }, effects: [{ lose: 'rat' }], to: 'cat_rat' },
+      { text: 'Clap your bucket over the hatbox', if: { item: 'bucket' }, test: { stat: 'Dex', dd: 6, skill: ['athletics'] },
+        crit: { text: 'You clap the bucket over the hatbox so neatly that the cat, inside it, doesn’t even notice it has been put away.' },
+        critFail: { text: 'You clap your bucket over the hatbox, a second after the cat has left it.' },
+        pass: 'cat_bucketed', fail: 'ring_bolt' },
+      { text: 'Give him something better to look at: your rations', if: { item: 'rations' }, effects: [{ lose: 'rations' }], to: 'cat_rations' },
+      { text: 'Step between him and the cat, and keep his eyes on you', test: { stat: 'Cha', dd: 8, skill: ['social'], profs: ['Hunter', 'Woodcutter'], why: 'you know animals', mods: [{ if: { flag: 'knowsHabits' }, dd: 6 }] },
+        crit: { text: 'You hold his eye so steadily that he forgets the cat entirely, and does the Blink for you, not the judge, which the judge decides to allow.' },
+        critFail: { text: 'You step between Sir Biscuit and the cat. He looks round you. Then he looks through you, which is worse.' },
+        pass: 'cat_ignored', fail: 'ring_bolt' },
+      { text: 'Throw your voice into the hatbox: a deep, terrible bark', cast: 'voice', pass: 'cat_voiced', fail: 'ring_bolt' },
+      { text: 'Cast Trip on the cat as it jumps', cast: 'trip', pass: 'cat_tripped', fail: 'ring_bolt' },
+    ],
+  },
+  cat_rat: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['Your rat goes under the judge’s table like a shot. The cat goes after it. They leave the tent together, through the side, taking a tent peg with them. Sir Biscuit watches them go with approval, then steps into the colonel’s glove and back again, as neat as a coin trick.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  cat_bucketed: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['The bucket rings like a bell, and then rocks, and then growls. Sir Biscuit looks at it, decides it is no longer his problem, and steps into the colonel’s glove and back again, as neat as a coin trick. Mrs Grudge sits down.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  cat_rations: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['You hold up your rations behind the colonel’s glove. Sir Biscuit forgets there has ever been a cat. He steps into the glove, finds no food in it, steps back to his table, and glares at you until you pay up.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  cat_ignored: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['You don’t look at the cat, so Sir Biscuit doesn’t either. On the colonel’s command he steps into his glove and back again, as neat as a coin trick, and sits down with his back to the hatbox.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  cat_voiced: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['The hatbox barks, deep and terrible, like a mastiff in a cellar. The cat leaves it, and the tent, and possibly Waggleton. Sir Biscuit, deeply satisfied, steps into the colonel’s glove and back again, as neat as a coin trick.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  cat_tripped: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['The cat jumps, and lands flat on its face in the sawdust, with all four legs out, like a hearthrug. Sir Biscuit looks at it with deep contempt, and steps into the colonel’s glove and back again, as neat as a coin trick.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  ring_bolt: {
+    text: ['The cat comes out of the hatbox, and Sir Biscuit is gone. The colonel looks at the empty table, and at the Duke, and starts to write. Somewhere overhead, on top of the tent, something small and white is barking.'],
+    choices: [
+      { text: 'Blow Mrs Grudge’s dog whistle', to: 'ring_back', show: { flag: 'dogWhistle' } },
+      { text: 'Shin up the tent pole after him', test: { stat: 'Dex', dd: 10, skill: ['athletics'], mods: [{ if: { item: 'climbing' }, dd: 6 }] },
+        crit: { text: 'You go up the tent pole like a sailor up a mast, and come down again with Sir Biscuit under one arm, to a round of applause.' },
+        critFail: { text: 'You shin up the tent pole. The tent comes down to meet you.' },
+        pass: 'ring_back', fail: 'ring_lost' },
+      { text: 'Let him go', to: 'ring_lost' },
+    ],
+  },
+  ring_back: {
+    on: [{ flag: 'bestInShow' }],
+    text: ['There is a pop of air, and Sir Biscuit lands in the colonel’s glove, exactly as the rules require, and steps back to his table. The colonel, who was writing at the time, missed the part with the cat, and puts down “Excellent recall”.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
+  ring_lost: {
+    text: ['Sir Biscuit stays on top of the tent, barking at the cat, which sits in the sawdust washing itself. The colonel finishes writing, and moves on to the next table.'],
+    choices: [{ text: 'Wait for the result', to: 'show' }],
+  },
   show: {
     end: 'victory',
     on: [
-      { if: { flag: 'biscuit', below: ['time', 4] }, gold: 200, uncapped: true, msg: 'The Duke pays 200GP, and a rosette, which he takes back.' },
+      { if: { flag: 'bestInShow' }, gold: 200, uncapped: true, msg: 'The Duke pays 200GP, and a rosette, which he takes back.' },
+      { if: { flag: 'biscuit', below: ['time', 4], notFlag: 'bestInShow' }, gold: 100, uncapped: true, msg: 'The Duke pays 100GP. “He was on the table at four,” he says. “I’ll give you that. He was also off it.”' },
       { if: { flag: 'grudgeDeal' }, gold: 100, uncapped: true, msg: 'Mrs Grudge’s first hundred.' },
-      { if: { flag: 'grudgeDeal', any: [{ notFlag: 'biscuit' }, LATE] }, gold: 150, uncapped: true, msg: 'Mrs Grudge pays the rest: 150GP.' },
+      { if: { flag: 'grudgeDeal', notFlag: 'bestInShow' }, gold: 150, uncapped: true, msg: 'Mrs Grudge pays the rest: 150GP.' },
     ],
     text: (c) => [
       c.flags.biscuit && (c.flags.time || 0) < 4
-        ? 'You put Sir Biscuit on his table at five to four. He sits, perfectly still, for the first time all day, and wins Best in Show without moving a muscle.' + (c.flags.grudgeDeal ? ' Mrs Grudge’s face, when she sees him, is worth more than the money she won’t be paying you.' : '')
+        ? (c.flags.bestInShow
+          ? 'Sir Biscuit wins Best in Show. He sits on his table with his rosette, perfectly still, for the first time all day, and looks at the rest of the tent as if it owed him money.' + (c.flags.grudgeDeal ? ' Mrs Grudge’s face is worth more than the money she won’t be paying you.' : '')
+          : (c.flags.dogsDown ? 'Best in Show goes to a sausage dog from Lower Waggleton.' : 'Best in Show goes to Mrs Grudge’s grey dogs.') + ' Sir Biscuit watches the prize-giving from the top of the tent pole.')
         : c.flags.biscuit ? (c.flags.dogsDown ? 'You bring Sir Biscuit in after the judging. Best in Show has gone to a sausage dog from Lower Waggleton. Mrs Grudge didn’t enter.' : 'You bring Sir Biscuit in after the judging. Mrs Grudge’s dogs have won.') + ' The Duke takes his dog without a word, and doesn’t pay you either.' + (c.flags.grudgeDeal ? ' Mrs Grudge does, grinning.' : '')
           : c.flags.grudgeDeal ? 'Mrs Grudge’s grey dogs take Best in Show. She pays you the rest of her money, grinning. Out in the square, a small white dog blinks onto the church roof and stays there, offended, for a week.'
             : c.flags.dogsDown ? 'Best in Show goes to a sausage dog from Lower Waggleton. Mrs Grudge doesn’t enter. She sits on her caravan step with her two remaining dogs, and doesn’t knit. Sir Biscuit turns up at the Duke’s house two days later, sleeps for a week, and never forgives anybody.'
