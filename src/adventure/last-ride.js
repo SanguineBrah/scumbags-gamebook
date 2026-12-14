@@ -190,7 +190,7 @@ export const SECTIONS = {
   },
   causeway: {
     text: (c) => [
-      'The causeway brings you, muddy and squelching, to the farmyard. Hundreds of toads sit in cages along the walls, swelling gently. On the roof, an iron cannon swings round to point at you.',
+      `The causeway brings you, muddy and squelching, to the farmyard. Hundreds of toads sit in cages along the walls, swelling gently. ${c.flags.spiked ? 'On the roof, the iron cannon points at nothing in particular, and will do from now on.' : 'On the roof, an iron cannon swings round to point at you.'}`,
       c.flags.dead && c.flags.propped ? 'Sir Gristle, tied upright on Thunder, rides proudly into the yard. From a distance, he looks magnificent.' : c.flags.dead ? '' : 'Sir Gristle, still mounted, raises his sword. “CROAKER!” he bellows. “COME OUT AND FACE ME!”',
     ].filter(Boolean),
     choices: [{ text: 'Into the farmyard', to: 'farm_yard' }],
@@ -266,7 +266,9 @@ export const SECTIONS = {
   },
   better_aim: {
     on: [{ gold: 60, msg: 'Croaker pays you 60GP from a jar, delighted.' }, { flag: 'aimed' }],
-    text: ['You spend an hour with Croaker, a map and a lot of wet string, and work out that if he moves the cannon six feet to the left, the toads will land in the middle of the fen, where nobody lives except other toads. He is so happy he cries a little.'],
+    text: (c) => [c.flags.spiked
+      ? 'You spend an hour with Croaker, a map and a lot of wet string. His cannon is finished, but the toads only need to land in the middle of the fen, where nobody lives except other toads. By teatime he has built a catapult out of a barn door. He is so happy he cries a little.'
+      : 'You spend an hour with Croaker, a map and a lot of wet string, and work out that if he moves the cannon six feet to the left, the toads will land in the middle of the fen, where nobody lives except other toads. He is so happy he cries a little.'],
     choices: [{ text: 'Take Sir Gristle home', to: 'pension_office' }],
   },
   spiked: {
