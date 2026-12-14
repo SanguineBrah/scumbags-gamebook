@@ -55,7 +55,7 @@ export const SECTIONS = {
   },
   bruno_beaten: {
     on: [{ flag: 'bruno' }],
-    text: ['Bruno’s arm goes down with a crash that shakes the tent. He looks at it, then at you, with deep respect. “Free entry,” he says. “And a tip. The ape hates the smell of onions. Never stand downwind of the ape.”'],
+    text: ['Bruno’s arm goes down with a crash that shakes the tent. He looks at it, then at you, with deep respect. “Free entry,” he says. “And a tip, for nothing. Never stand downwind of the ape.”'],
     choices: [{ text: 'Go into the big top', to: 'big_top' }],
   },
   bruno_fight: {
@@ -329,7 +329,7 @@ export const SECTIONS = {
     text: (c) => [
       c.flags.egg
         ? 'Lady Vellum takes the invisible egg with trembling hands and puts it in a glass case, where it sits in pride of place, looking exactly like an empty glass case.'
-        : 'Lady Vellum is not pleased to see you empty-handed. “Next time,” she says, “bring me nothing I can’t see.”',
+        : 'Lady Vellum is not pleased to see you empty-handed. “I asked for something I couldn’t see,” she says. “Not nothing at all.”',
       c.flags.apeSold ? 'Far overhead, a silent green light crosses the stars. Somewhere up there, an invisible ape is having the time of its life.' : '',
       `You leave Upper Gloaming with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ].filter(Boolean),

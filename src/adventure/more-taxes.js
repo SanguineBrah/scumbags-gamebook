@@ -265,7 +265,7 @@ export const SECTIONS = {
   },
   cloned: {
     on: [{ flag: 'struckOut' }],
-    text: ['A copy of you appears beside you, a little vaguer around the eyes, and launches into an argument with the Auditor-General about whether a turnip is income. He is drawn in at once; it is a very stupid argument. While they shout, you walk round behind him, find your name in the Great Ledger and remove it. Three minutes later, your copy dissolves mid-sentence. He keeps arguing with the chair.'],
+    text: ['A copy of you appears beside you, a little vaguer around the eyes, and launches into an argument with the Auditor-General about whether a turnip is income. He is drawn in at once; it is a very stupid argument. While they shout, you walk round behind him, find your name in the Great Ledger and remove it. Three minutes later, your copy dissolves mid-sentence. The Auditor-General goes on arguing with the empty chair.'],
     choices: [{ text: 'Leave', to: 'free' }],
   },
   auditor_confesses: {

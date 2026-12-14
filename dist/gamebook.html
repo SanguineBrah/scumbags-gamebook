@@ -164,7 +164,7 @@
   .banner { text-align: center; font-family: var(--display); font-size: 2rem; margin: 1.4rem 0 .4rem; }
   .banner.dead { color: var(--blood); }
 </style>
-<meta name="build" content="dae95fe89079">
+<meta name="build" content="30ad44334347">
 </head>
 <body>
 <div id="app"></div>
@@ -1108,7 +1108,7 @@ const SECTIONS = {
   },
   soup_bad: {
     on: [{ damage: 'd4', from: 'The soup' }],
-    text: ['“Oh,” says the chef. “That was the master’s. It’s for ghosts. Should’ve said.” You spend some time in the corner.'],
+    text: ['“Oh,” says the chef. “That was the master’s. It’s for ghosts. Should’ve said.” You spend some time in the corner, being quietly and thoroughly ill.'],
     choices: [{ text: 'Stagger into the great hall', to: 'hall' }],
   },
   chef_fight: {
@@ -1761,7 +1761,7 @@ const SECTIONS = {
   },
   stump_friend: {
     on: [{ flag: 'stump' }],
-    text: ['“Thirty years,” says Mrs Stump, “making nine-foot cakes.” She puts down the whisk. “The hat’s in the vault till the unveiling. There’s a dumbwaiter from this kitchen straight up to it. Rope’s sound. Dumbwaiter isn’t. And watch out for Big Ned.” She doesn’t say who Big Ned is. She doesn’t have to.'],
+    text: ['“Thirty years,” says Mrs Stump, “making nine-foot cakes.” She puts down the whisk. “The hat’s in the vault till the unveiling. There’s a dumbwaiter from this kitchen straight up to it. The rope’s sound. The dumbwaiter isn’t. And watch out for Big Ned.” She doesn’t say who Big Ned is. She doesn’t have to.'],
     choices: [{ text: 'Step into the kitchen', to: 'kitchen' }],
   },
   stump_cross: {
@@ -1791,7 +1791,7 @@ const SECTIONS = {
     ],
     choices: [
       { text: 'Pick some pockets', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], mods: [{ if: STILTS, dd: 12 }] },
-        crit: { text: 'Somebody up there drops a ruby earring into your hand while you’re robbing her. You take that as a sign.', effects: [{ gold: 15 }] },
+        crit: { text: 'While you’re robbing her, a lady somewhere above you drops a ruby earring, and it lands in your open hand. You take that as a sign.', effects: [{ gold: 15 }] },
         critFail: { text: 'You tug at a purse string. It is not a purse string. It is the thing holding up a duke’s stilts.' },
         pass: 'pockets', fail: 'pocket_topple', show: { notFlag: 'pockets' } },
       { text: 'Drink from a three-foot glass', test: { stat: 'Con', dd: 6, save: true },
@@ -2020,7 +2020,7 @@ const SECTIONS = {
     choices: [
       { text: 'Take the hat while he pretends to be a wardrobe', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'You take the hat so smoothly that Big Ned never notices, and you leave your own hat on the mannequin, so that nobody else does either.' },
-        critFail: { text: 'You open Big Ned like a wardrobe, because he’s told you he is one. There’s a coat hanger in there.' },
+        critFail: { text: 'You reach for Big Ned’s coat buttons as if he were a wardrobe door, since that’s what he’s pretending to be. Furniture, it turns out, has its limits.' },
         pass: 'hat', fail: 'ned_fight', show: { notFlag: 'nedGone' } },
       { text: 'Tell him the Lord says he can go home', test: { stat: 'Cha', dd: 8, skill: ['lying'] },
         crit: { text: 'You tell him so kindly that he weeps, and gives you the only thing in his pockets: his wages for the week, which he says he can’t spend because he can’t get into any shops.', effects: [{ gold: 10 }] },
@@ -2540,7 +2540,7 @@ const SECTIONS = {
     choices: [{ text: 'Open the bank', to: 'bank' }],
   },
   count_obeys: {
-    on: [{ gold: 100, msg: 'He hands you his personal winnings: 100GP. “Master.”' }], onceOnly: true,
+    on: [{ gold: 100, msg: 'He hands you his personal winnings, 100GP, with a bow. “Master.”' }], onceOnly: true,
     text: ['You present your symbol of glorious entropy. The Count’s eyes cloud. He bows low. “Master,” he says. “What is mine is yours.” He opens the bank for you himself.'],
     choices: [{ text: 'Into the bank', to: 'bank' }],
   },
@@ -2666,7 +2666,7 @@ const SECTIONS = {
       { text: 'Crawl under the front door', to: 'kitchen' },
       { text: 'Go through the cat flap', to: 'cat_flap' },
       { text: 'Climb the ivy to the open window', test: { as: ['climb'], stat: 'Str', dd: 8, skill: ['athletics'], mods: [{ if: { item: 'rope' }, dd: 6 }, { if: { item: 'climbing' }, dd: 4 }] },
-        crit: { text: 'You go up the ivy like a squirrel. In an empty magpie’s nest on the way, the size of a haycart, there is a sixpence the size of a cartwheel. You chip a corner off it.', effects: [{ gold: 15 }] },
+        crit: { text: 'You go up the ivy like a squirrel. On the way, in an empty magpie’s nest the size of a haycart, there is a sixpence the size of a cartwheel. You chip a corner off it.', effects: [{ gold: 15 }] },
         critFail: { text: 'Thirty feet up, you put your hand into a rose. It is the size of a cartwheel, and so are its thorns.' },
         pass: 'bedroom', fail: 'ivy_fall' },
     ],
@@ -2953,7 +2953,7 @@ const SECTIONS = {
       { text: 'Throw your voice out of the window, like a lost lamb', cast: 'voice', pass: 'mother_out', fail: 'mother_finds' },
       { text: 'Hide under the dresser', test: { as: ['stalk'], stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'In the dust under the dresser lies one of Mother’s earrings, lost forty years ago. It’s gold.', effects: [{ gold: 20 }] },
-        critFail: { text: 'You dive under the dresser, which is where Mother keeps the broom.' },
+        critFail: { text: 'You dive under the dresser, which is where Mother keeps the broom, and so it’s the first place she looks.' },
         pass: 'mother_sits', fail: 'mother_finds' },
       { text: 'Cast Shroud and hide in the darkness', cast: 'shroud', pass: 'mother_sits', fail: 'mother_finds', critFail: 'mother_glow' },
       { text: 'Run for the gap under the door', test: { stat: 'Dex', dd: 12, save: true },
@@ -3093,7 +3093,7 @@ const SECTIONS = {
   start: {
     text: (c, visits) => visits > 1 ? ['You fall back across the square to where Lord Grimsby is standing, at a safe distance, with his handkerchief. “Well?” he says. “They’re still there. I can see them. I can smell them, which is saying something.”'] : [
       'Lord Grimsby receives you in the town square of Middle Whelping, holding a scented handkerchief to his nose, which does nothing for anyone else’s. Behind him squats a wooden pyramid thirty feet high, bristling with arrow slits and painted with slogans: WE SHALL NOT BE MOVED. FAIR RENTS NOW. GRIMSBY IS A SMELL.',
-      '“Kobolds,” says Lord Grimsby. “Arrived on Tuesday. Squatting on my square. Three hundred gold to get them out, I don’t care how.” He hands you a formal eviction notice. It is spelled wrong.',
+      '“Kobolds,” says Lord Grimsby. “They arrived on Tuesday, and they’re squatting on my square. Three hundred gold to get them out. I don’t care how.” He hands you a formal eviction notice. It is spelled wrong.',
     ],
     choices: [
       { text: 'Ask him why the kobolds are here', test: { stat: 'Cha', dd: 8, skill: ['social'] },
@@ -3107,7 +3107,7 @@ const SECTIONS = {
   },
   grimsby_talks: {
     on: [{ flag: 'knowsWarren' }],
-    text: ['Grimsby waves a hand. “Oh, they lived in a warren under Grimsby Common. I filled it in. I’m building a hunting lodge. Perfectly legal. Practically.”'],
+    text: ['Grimsby waves a hand. “Oh, they used to live in a warren under Grimsby Common. I had it filled in. I’m building a hunting lodge there. It’s perfectly legal. Practically.”'],
     choices: [{ text: 'Walk up to the pyramid', to: 'pyramid' }, { text: 'Ask around the square', to: 'square' }],
   },
   grimsby_huffs: {
@@ -3345,7 +3345,7 @@ const SECTIONS = {
   },
   warren_offer: {
     on: [{ flag: 'councilDone' }, { flag: 'kobsHome' }],
-    text: ['You tell Grandmother Snik you know where her warren is, and you have a shovel. She looks at the shovel for a long time. “Grimsby filled it in with a cart,” she says. “It took him a week.” “Thirty kobolds and a shovel,” you say. “One night.” She raps the table with her ladle. “Dig,” she says. In five minutes the council hall is empty, and thirty kobolds are trooping out to Grimsby Common with their buckets. Snik pats your hand on her way past. “Take something from upstairs,” she says. “Not the jar.”'],
+    text: ['You tell Grandmother Snik you know where her warren is, and you have a shovel. She looks at the shovel for a long time. “Grimsby filled it in with a cart,” she says. “It took him a week.” “Thirty kobolds and a shovel could do it in a night,” you say. She raps the table with her ladle. “Dig,” she says. In five minutes the council hall is empty, and thirty kobolds are trooping out to Grimsby Common with their buckets. Snik pats your hand on her way past. “Take something from upstairs,” she says. “Not the jar.”'],
     choices: [{ text: 'Climb up to the top floor', to: 'apex' }],
   },
   snik_angry: {
@@ -3420,7 +3420,7 @@ const SECTIONS = {
   },
   grimsby_wiped: {
     on: [{ flag: 'knowsWarren' }],
-    text: ['Your god scorns you, and wipes the last day’s worries from Lord Grimsby’s mind. He beams at you, relaxed. “Kobolds? Oh, they lived in a warren under Grimsby Common. I filled it in. I’m building a hunting lodge. Lovely day, isn’t it?”'],
+    text: ['Your god scorns you, and wipes the last day’s worries from Lord Grimsby’s mind. He beams at you, relaxed. “Kobolds? Oh, they used to live in a warren under Grimsby Common. I had it filled in. I’m building a hunting lodge there. Lovely day, isn’t it?”'],
     choices: [{ text: 'Walk up to the pyramid', to: 'pyramid' }, { text: 'Ask around the square', to: 'square' }],
   },
   pariah_climb: {
@@ -3953,7 +3953,7 @@ const toad = { name: 'Burst toad', lvl: 1, range: 'engaged', feats: ['burst'], n
 const SECTIONS = {
   start: {
     text: [
-      'Sir Bertram Gristle receives you in the parlour of his crumbling manor, in full armour, which takes him most of the morning to put on. “Old Croaker,” he wheezes. “Toad farmer. Menace. Fires toads at the village from a cannon. Exploding toads. I shall slay him. One last quest. You shall be my squire.”',
+      'Sir Bertram Gristle receives you in the parlour of his crumbling manor, in full armour, which takes him most of the morning to put on. “Old Croaker,” he wheezes. “Toad farmer, and a menace. He fires toads at the village from a cannon. Exploding toads. I shall slay him. One last quest, and you shall be my squire.”',
       'On your way out, his nephew Percival catches your sleeve. “The Royal Pension Office pays five hundred gold to the family of any knight who dies in glorious battle,” he murmurs. “Dies of old age, we get nothing. See that he dies gloriously, and three hundred of it is yours.” Then Sir Gristle calls you back. “And squire,” he says, “if I come home alive, I shall pay you three hundred gold just to see Percival’s face.”',
     ],
     choices: [
@@ -4431,7 +4431,7 @@ const SECTIONS = {
   },
   bruno_beaten: {
     on: [{ flag: 'bruno' }],
-    text: ['Bruno’s arm goes down with a crash that shakes the tent. He looks at it, then at you, with deep respect. “Free entry,” he says. “And a tip. The ape hates the smell of onions. Never stand downwind of the ape.”'],
+    text: ['Bruno’s arm goes down with a crash that shakes the tent. He looks at it, then at you, with deep respect. “Free entry,” he says. “And a tip, for nothing. Never stand downwind of the ape.”'],
     choices: [{ text: 'Go into the big top', to: 'big_top' }],
   },
   bruno_fight: {
@@ -4705,7 +4705,7 @@ const SECTIONS = {
     text: (c) => [
       c.flags.egg
         ? 'Lady Vellum takes the invisible egg with trembling hands and puts it in a glass case, where it sits in pride of place, looking exactly like an empty glass case.'
-        : 'Lady Vellum is not pleased to see you empty-handed. “Next time,” she says, “bring me nothing I can’t see.”',
+        : 'Lady Vellum is not pleased to see you empty-handed. “I asked for something I couldn’t see,” she says. “Not nothing at all.”',
       c.flags.apeSold ? 'Far overhead, a silent green light crosses the stars. Somewhere up there, an invisible ape is having the time of its life.' : '',
       `You leave Upper Gloaming with ${c.flags.homeGold ? `${c.flags.homeGold} gold` : 'nothing but the clothes you stand up in'}.`,
     ].filter(Boolean),
@@ -4772,7 +4772,7 @@ const cube = { name: 'Transdimensional murdercube', lvl: 8, hp: 40, range: 'shor
 const SECTIONS = {
   start: {
     text: [
-      'The Dean of the University of Lesser Wisdom is a tiny, frightened man who hasn’t slept in six weeks. “It’s in the Great Hall,” he whispers. “It hovers. It asks. Nobody understands the question. Twelve students, two porters and the professor of logic, who should have known better.” He presses a purse into your hand. “Fifty now. Five hundred if you solve it.”',
+      'The Dean of the University of Lesser Wisdom is a tiny, frightened man who hasn’t slept in six weeks. “It’s in the Great Hall,” he whispers. “It hovers there and asks a question, and nobody understands the question. It’s killed twelve students, two porters and the professor of logic, who should have known better.” He presses a purse into your hand. “Fifty now. Five hundred if you solve it.”',
       'The campus is deserted. A tower with a telescope, an alchemy laboratory, a library chained shut, and the Bursar’s office all stand around a quad, and in the middle of it all, the Great Hall hums.',
     ],
     on: [{ gold: 50 }], onceOnly: true,
@@ -5096,7 +5096,7 @@ const SECTIONS = {
       'The Tumbledown Inn is the last building before Blackmire Moor, and Lord Grimsby is its only guest. He’s wrapped in three coats and a scarf with his family crest on it, and he still hasn’t bathed.',
       REUNION(c),
       '“Four hundred gold,” he says, “to see me to Grimsby Hall by midnight. Once I’m over the threshold, the hall is legally mine, and the tenants can’t touch me. If I’m not there by midnight, it’s theirs, and so am I.”',
-      'The innkeeper, polishing a glass, adds: “Sword goes straight through ’em. Chaplain does blessings in the back, mind. Twenty gold.”',
+      'The innkeeper, polishing a glass, adds: “Swords go straight through ’em. The chaplain does blessings in the back, mind. Twenty gold.”',
     ].filter(Boolean),
     choices: [
       { text: 'Have the chaplain bless your weapon (20GP)', to: 'blessed', if: { gold: 20 }, show: { notFlag: 'blessedWeapon' } },
@@ -5439,7 +5439,7 @@ const SECTIONS = {
     choices: [
       { text: 'Climb down and up the other side', test: { as: ['climb'], stat: 'Str', dd: 6, skill: ['athletics'] },
         crit: { text: 'You climb down and up the gorge without stopping, and halfway down you find an old adventurer’s pack on a ledge. He won’t be needing it, wherever he is.', effects: [{ gold: 30 }] },
-        critFail: { text: 'You climb down the gorge very carefully, holding on to a bush, which turns out to be the only thing holding up the bush.' },
+        critFail: { text: 'You climb down the gorge very carefully, holding on to a bush, and discover that the bush was only staying up because you were holding on to it.' },
         pass: 'cave', fail: 'fall', if: { item: 'climbing' } },
       { text: 'Lasso the far post with your rope and swing across', test: { as: ['lasso'], stat: 'Dex', dd: 10, skill: ['athletics'] },
         crit: { text: 'You lasso the post and swing across the gorge like a hero in a ballad, and land in a perfect crouch. Nobody sees it. That is always the way.' },
@@ -5990,7 +5990,7 @@ const SECTIONS = {
       { text: 'Go round to the cellar door', to: 'cellar' },
       { text: 'Climb the ivy to the east wing', test: { as: ['climb'], stat: 'Str', dd: 6, skill: ['athletics'], mods: [{ if: { item: 'climbing' }, dd: 4 }] },
         crit: { text: 'You go up the ivy like a burglar in a ballad. In a gutter on the way, you find a gold cufflink, which must have come off some young lord who once climbed down it in a hurry.', effects: [{ gold: 8 }] },
-        critFail: { text: 'You climb the ivy with great confidence, and find out halfway that it is mostly a very old wasps’ nest, holding hands.' },
+        critFail: { text: 'You climb the ivy with great confidence, and find out halfway up that it is mostly a very old wasps’ nest, with a few leaves on the outside for show.' },
         pass: 'bathroom', fail: 'ivy_fall' },
     ],
   },
@@ -6277,7 +6277,7 @@ const SECTIONS = {
   start: {
     text: [
       'Honest Sid takes bets from a box at the back of the grandstand at Muckmarket racecourse. He wears a checked suit you could play draughts on. “The Duchess,” he says, “is the favourite. Everybody’s backed her. If she wins, I pay out a little. If she loses, I pay out nothing at all, and everybody is very upset with me.” He leans closer. “You’d think I’d want her to lose. But I’ve backed her myself. Heavily. Make sure she wins, and there’s 150 in it for you.”',
-      '“There’s one other runner worth worrying about.” He jerks a thumb at the paddock. “Late entry. Neville. Twenty to one. Nobody’s ever raced one before. Keep an eye on him.”',
+      '“There’s one other runner worth worrying about.” He jerks a thumb at the paddock. “Late entry, name of Neville, at twenty to one. He’s a reverse centaur. Nobody’s ever raced one before, so nobody knows how fast they are. Keep an eye on him.”',
     ],
     choices: [
       { text: 'Take the job', to: 'paddock', effects: [{ flag: 'sidJob' }] },
@@ -6438,7 +6438,7 @@ const SECTIONS = {
     ],
   },
   sid_shrugs: {
-    text: ['“Nobody could have known,” you say. “A reverse centaur. It’s never been done.” Sid thinks about it, and sighs, and waves the large men away. “No fee,” he says. “But no broken legs either. Call it even.”'],
+    text: ['“Nobody could have known,” you say. “He’s a reverse centaur. It’s never been done before.” Sid thinks about it, and sighs, and waves the large men away. “No fee,” he says. “But no broken legs either. Call it even.”'],
     choices: [{ text: 'Leave while it’s even', to: 'payout' }],
   },
   heavies: {
@@ -7058,7 +7058,7 @@ const SECTIONS = {
   },
   herald: {
     on: [{ flag: 'knowsDunstan' }],
-    text: ['A broken lance on blue: Sir Dunstan Fairweather, champion of this very tourney forty years ago. “Fell off his horse in the last joust he ever rode,” says a knight with more scars than teeth, “and never got back on. The horse ran off. Dunstan’s in the almshouse down the village now. Ninety. Can’t walk. Still asks after his horse.”'],
+    text: ['A broken lance on blue: Sir Dunstan Fairweather, champion of this very tourney forty years ago. “Fell off his horse in the last joust he ever rode,” says a knight with more scars than teeth, “and never got back on. The horse ran off. Dunstan’s in the almshouse down in the village now. He’s ninety, and he can’t walk, but he still asks after his horse.”'],
     choices: [{ text: 'Go to the almshouse', to: 'almshouse' }, { text: 'Back to the tents', to: 'tents' }],
   },
   almshouse: {
@@ -7570,7 +7570,7 @@ const SECTIONS = {
     ].filter(Boolean),
     choices: [
       { text: 'Chase the villagers off', test: { stat: 'Cha', dd: 8, skill: ['social', 'bruteforce'], profs: ['Bodyguard', 'Pit fighter'], why: 'you know how to clear a room' },
-        crit: { text: 'You chase them off so effectively that they leave their picnic behind: bread, cheese and a jug of cider, for the custard afterwards. You have some. It would be rude not to.', effects: [{ heal: 'd6' }] },
+        crit: { text: 'You chase them off so effectively that they leave their picnic behind: bread, cheese and a jug of cider, brought to keep them going until the custard. You have some. It would be rude not to.', effects: [{ heal: 'd6' }] },
         critFail: { text: 'You run at the villagers, waving your arms, and slip on a banana skin, which the golem takes very personally.' },
         pass: 'villagers_gone', fail: 'villagers_angry', show: { notFlag: 'villagersGone' } },
       { text: 'Talk to the golem', test: { stat: 'Cha', dd: 6, skill: ['social', 'languages'], profs: ['Missionary', 'Cleric'], why: 'you know how to calm the frightened' },
@@ -8133,8 +8133,8 @@ const SECTIONS = {
         pass: 'sabotaged', fail: 'snare_fight', if: { item: 'glue' }, effects: [{ lose: 'glue' }] },
       { text: 'Cast Invisibility on yourself, and wreck his gear while he’s looking right at it', cast: 'invisibility', pass: 'sabotaged', fail: 'snare_fight', show: { notFlag: 'snareFixed' } },
       { text: 'Tell him the council has cancelled the job', test: { stat: 'Cha', dd: 10, skill: ['lying'] },
-        crit: { text: 'You wave the laundry list with such authority that Captain Snare not only believes you, he pays you the cancellation fee on the spot, to pass on to the council. You won’t.', effects: [{ gold: 30 }] },
-        critFail: { text: 'You wave the letter at him, and he takes it, and reads it out loud. It says: two shirts, one apron, a pair of drawers.' },
+        crit: { text: 'You wave a piece of paper from your pocket, which is a laundry list, with such authority that Captain Snare not only believes you, he pays you the cancellation fee on the spot, to pass on to the council. You won’t.', effects: [{ gold: 30 }] },
+        critFail: { text: 'You wave a piece of paper from your pocket at him, and he takes it, and reads it out loud. It is a laundry list: two shirts, one apron, a pair of drawers.' },
         pass: 'snare_leaves', fail: 'snare_fight' },
       { text: 'Back to the square', to: 'square' },
     ],
@@ -8189,7 +8189,7 @@ const SECTIONS = {
       { text: 'Walk it into the net', to: 'netted' },
       { text: 'Change your mind, and lead it round', test: { stat: 'Wis', dd: 8, skill: ['survival'] },
         crit: { text: 'You lead the baby round so smartly that Captain Snare is left standing by his net, holding the rope, with nothing in it.' },
-        critFail: { text: 'You change your mind, and lead the baby round the net. The baby changes its mind as well, and goes back to the net, which is interesting.' },
+        critFail: { text: 'You change your mind, and lead the baby round the net. The baby changes its mind as well, and goes back to the net, which is the most interesting thing it has seen all day.' },
         pass: 'mother_up', fail: 'snare_fight_road' },
     ],
   },
@@ -8464,13 +8464,13 @@ const META = {
 
 const hound = { name: 'Witchfinder’s hound', lvl: 4, hp: 12, range: 'engaged', note: 'Lean, grey and trained to sniff out herbs' };
 const gall = { name: 'Righteous Gall', lvl: 6, hp: 22, range: 'engaged', note: 'Witchfinder General; iron pricker and a very loud voice' };
-const constable = { name: 'Gall’s man', lvl: 4, hp: 12, range: 'engaged', note: 'Paid by the witch; cudgel; not very bright' };
+const constable = { name: 'Gall’s man', lvl: 4, hp: 12, range: 'engaged', note: 'Paid per witch, like his master; cudgel; not very bright' };
 
 const SECTIONS = {
   start: {
     text: [
-      'Tansy, Old Nan’s granddaughter, finds you at the Puddlecombe inn. She is fourteen and has walked all night. She puts a purse on the table: her savings, and a jar of her grandmother’s cough sweets. “He says she curdled the milk,” she says. “She didn’t. She hasn’t been out of her chair since spring. But he’s got everybody frightened. Dawn. The millpond. Please.”',
-      'Out of the window, by torchlight, men are building a ducking stool on the end of the mill jetty. A tall man in black with a hat like a coal scuttle supervises. Righteous Gall. He is paid by the witch.',
+      'Tansy, Old Nan’s granddaughter, finds you at the Puddlecombe inn. She is fourteen and has walked all night. She puts a purse on the table: her savings, and a jar of her grandmother’s cough sweets. “He says she curdled the milk,” she says. “She didn’t. She hasn’t been out of her chair since spring. But he’s got everybody frightened. They’re ducking her at dawn, in the millpond. Please.”',
+      'Out of the window, by torchlight, men are building a ducking stool on the end of the mill jetty. A tall man in black with a hat like a coal scuttle supervises. Righteous Gall. He is paid for every witch he finds.',
     ],
     on: [{ item: 'sweets', msg: 'Tansy gives you a jar of Old Nan’s cough sweets. They smell of liquorice and something stronger.' }], onceOnly: true,
     choices: [
@@ -8974,7 +8974,7 @@ const SECTIONS = {
   },
   cloned: {
     on: [{ flag: 'struckOut' }],
-    text: ['A copy of you appears beside you, a little vaguer around the eyes, and launches into an argument with the Auditor-General about whether a turnip is income. He is drawn in at once; it is a very stupid argument. While they shout, you walk round behind him, find your name in the Great Ledger and remove it. Three minutes later, your copy dissolves mid-sentence. He keeps arguing with the chair.'],
+    text: ['A copy of you appears beside you, a little vaguer around the eyes, and launches into an argument with the Auditor-General about whether a turnip is income. He is drawn in at once; it is a very stupid argument. While they shout, you walk round behind him, find your name in the Great Ledger and remove it. Three minutes later, your copy dissolves mid-sentence. The Auditor-General goes on arguing with the empty chair.'],
     choices: [{ text: 'Leave', to: 'free' }],
   },
   auditor_confesses: {
@@ -9043,7 +9043,7 @@ const SECTIONS = {
         critFail: { text: 'You get a spike into a gargoyle’s knee, and it keeps walking, and so, because you’re still holding the spike, do you.' },
         pass: 'jammed', fail: 'gargoyle_fight', if: { item: 'spikes' }, show: { notFlag: 'gargoylesGone' }, effects: [{ lose: 'spikes' }] },
       { text: 'Pour glue in their joints', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
-        crit: { text: 'You jam both gargoyles in one pass, and they lock up facing each other, mid-snarl, like an argument nobody will ever win.' },
+        crit: { text: 'You glue both gargoyles in one pass, and they set solid facing each other, mid-snarl, like an argument nobody will ever win.' },
         critFail: { text: 'You pour the glue into a gargoyle’s joint as it passes, and it takes a step, and you are now stuck to its leg.' },
         pass: 'jammed', fail: 'gargoyle_fight', if: { item: 'glue' }, show: { notFlag: 'gargoylesGone' }, effects: [{ lose: 'glue' }] },
       { text: 'Fight them', to: 'gargoyle_fight', show: { notFlag: 'gargoylesGone' } },
@@ -9240,7 +9240,7 @@ const SECTIONS = {
   },
   ezra_zombie_scorn: {
     dark: 'crypt',
-    text: ['Your god scorns you. Instead of life, Ezra Tock gets the other thing.'],
+    text: ['Your god scorns you. Instead of coming back to life, Ezra Tock comes back the other way: dead, and waiting for orders.'],
     choices: [{ text: 'Watch', to: 'ezra_zombie' }],
   },
   ezra_lives_scorn: {
@@ -9886,7 +9886,7 @@ const SECTIONS = {
       { text: 'Cast Vivify on him, and ease that heart of his', cast: 'vivify', pass: 'mortimer_eased', fail: 'mortimer_fight', critFail: 'mortimer_afflicted' },
       { text: 'Cast Wipe on him, so he forgets what frightened him', cast: 'wipe', pass: 'mortimer_wiped', fail: 'mortimer_fight', critFail: 'mortimer_confesses' },
       { text: 'Check his heart with your healer’s kit, and tell him the truth about it', test: { stat: 'Wis', dd: 6, skill: ['medicine'], profs: ['Bodyguard', 'Alchemist'], why: 'you know your way round a patient' },
-        crit: { text: 'You listen to his heart, and tell him the truth: it has years left in it, but not the bad kind. He cries, and holds your hand, and the scythe goes slack.' },
+        crit: { text: 'You listen to his heart, and tell him the truth: it has years left in it, and good ones. He cries, and holds your hand, and the scythe goes slack.' },
         critFail: { text: 'You listen to his heart for a long time, with a long face, and say “Hmm.” You were thinking about lunch.' },
         pass: 'mortimer_talks', fail: 'mortimer_fight', if: { item: 'healerskit' } },
       { text: 'Take it from him', to: 'mortimer_fight' },
@@ -10011,7 +10011,7 @@ const SECTIONS = {
       'Highmore Spire no longer has a top. It goes up through the clouds and doesn’t come back. Every so often, something comes down out of the cloud: a wardrobe, a chaise longue, a portrait of Lord Longshanks forty feet high, which flattens a cow.',
       'Lord Shortshanks, the Lord’s younger brother, is six foot four, and has never let his brother forget it. He stands at the foot of the Spire with his hands behind his back.',
       REUNION(c),
-      '“The giants have him,” he says. “Five hundred gold to bring him down. Alive. Mostly alive. He’s family.”',
+      '“The giants have him,” he says. “Five hundred gold to bring him down alive. Mostly alive will do. He’s family.”',
     ].filter(Boolean),
     choices: [{ text: 'Start climbing', to: 'climb' }],
   },
@@ -10168,7 +10168,7 @@ const SECTIONS = {
     text: ['Lord Nimbus looks down at you from ninety feet up, rubbing his eyes. “ANOTHER TINY,” he says, delighted, and reaches for you.'],
     choices: [
       { text: 'Tell him you’ve come to buy Lord Longshanks', test: { stat: 'Cha', dd: 10, skill: ['social', 'lying'], profs: ['Envoy'], why: 'you can deal with anybody' },
-        crit: { text: 'You make such a good offer that Lord Nimbus haggles you down, which no customer has ever done to a giant, and he’s so pleased that he throws in Lord Longshanks’s little hat.' },
+        crit: { text: 'You haggle so well that the price comes down to nothing, and Lord Nimbus throws in Lord Longshanks’s little hat as well.' },
         critFail: { text: 'You tell him you’ve come to buy Lord Longshanks. He asks how much you are.' },
         pass: 'bought', fail: 'giant_fight' },
       { text: 'Cast Tongues on yourself, and haggle with him in Cloud Giant', cast: 'tongues', pass: 'bought', fail: 'giant_fight', critFail: 'giant_silent' },
@@ -10740,7 +10740,7 @@ const SECTIONS = {
     ],
   },
   told: {
-    text: ['The landlord puts the glass down. “Home to his mother’s,” he says. “Wartleby. Same as always, when it goes wrong. Last cottage, crooked chimney.” He picks the glass up again. “It goes wrong a lot.”'],
+    text: ['The landlord puts the glass down. “He’s gone home to his mother’s, in Wartleby,” he says. “Same as always, when it goes wrong. Last cottage, with the crooked chimney.” He picks the glass up again. “It goes wrong a lot.”'],
     choices: [{ text: 'Go to Wartleby', to: 'cottage' }],
   },
   scried: {

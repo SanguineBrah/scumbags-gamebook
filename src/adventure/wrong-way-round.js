@@ -13,7 +13,7 @@ export const SECTIONS = {
   start: {
     text: [
       'Honest Sid takes bets from a box at the back of the grandstand at Muckmarket racecourse. He wears a checked suit you could play draughts on. “The Duchess,” he says, “is the favourite. Everybody’s backed her. If she wins, I pay out a little. If she loses, I pay out nothing at all, and everybody is very upset with me.” He leans closer. “You’d think I’d want her to lose. But I’ve backed her myself. Heavily. Make sure she wins, and there’s 150 in it for you.”',
-      '“There’s one other runner worth worrying about.” He jerks a thumb at the paddock. “Late entry. Neville. Twenty to one. Nobody’s ever raced one before. Keep an eye on him.”',
+      '“There’s one other runner worth worrying about.” He jerks a thumb at the paddock. “Late entry, name of Neville, at twenty to one. He’s a reverse centaur. Nobody’s ever raced one before, so nobody knows how fast they are. Keep an eye on him.”',
     ],
     choices: [
       { text: 'Take the job', to: 'paddock', effects: [{ flag: 'sidJob' }] },
@@ -174,7 +174,7 @@ export const SECTIONS = {
     ],
   },
   sid_shrugs: {
-    text: ['“Nobody could have known,” you say. “A reverse centaur. It’s never been done.” Sid thinks about it, and sighs, and waves the large men away. “No fee,” he says. “But no broken legs either. Call it even.”'],
+    text: ['“Nobody could have known,” you say. “He’s a reverse centaur. It’s never been done before.” Sid thinks about it, and sighs, and waves the large men away. “No fee,” he says. “But no broken legs either. Call it even.”'],
     choices: [{ text: 'Leave while it’s even', to: 'payout' }],
   },
   heavies: {

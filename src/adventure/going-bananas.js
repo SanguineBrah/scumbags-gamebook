@@ -73,7 +73,7 @@ export const SECTIONS = {
     ].filter(Boolean),
     choices: [
       { text: 'Chase the villagers off', test: { stat: 'Cha', dd: 8, skill: ['social', 'bruteforce'], profs: ['Bodyguard', 'Pit fighter'], why: 'you know how to clear a room' },
-        crit: { text: 'You chase them off so effectively that they leave their picnic behind: bread, cheese and a jug of cider, for the custard afterwards. You have some. It would be rude not to.', effects: [{ heal: 'd6' }] },
+        crit: { text: 'You chase them off so effectively that they leave their picnic behind: bread, cheese and a jug of cider, brought to keep them going until the custard. You have some. It would be rude not to.', effects: [{ heal: 'd6' }] },
         critFail: { text: 'You run at the villagers, waving your arms, and slip on a banana skin, which the golem takes very personally.' },
         pass: 'villagers_gone', fail: 'villagers_angry', show: { notFlag: 'villagersGone' } },
       { text: 'Talk to the golem', test: { stat: 'Cha', dd: 6, skill: ['social', 'languages'], profs: ['Missionary', 'Cleric'], why: 'you know how to calm the frightened' },

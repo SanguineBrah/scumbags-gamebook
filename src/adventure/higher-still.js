@@ -23,7 +23,7 @@ export const SECTIONS = {
       'Highmore Spire no longer has a top. It goes up through the clouds and doesn’t come back. Every so often, something comes down out of the cloud: a wardrobe, a chaise longue, a portrait of Lord Longshanks forty feet high, which flattens a cow.',
       'Lord Shortshanks, the Lord’s younger brother, is six foot four, and has never let his brother forget it. He stands at the foot of the Spire with his hands behind his back.',
       REUNION(c),
-      '“The giants have him,” he says. “Five hundred gold to bring him down. Alive. Mostly alive. He’s family.”',
+      '“The giants have him,” he says. “Five hundred gold to bring him down alive. Mostly alive will do. He’s family.”',
     ].filter(Boolean),
     choices: [{ text: 'Start climbing', to: 'climb' }],
   },
@@ -180,7 +180,7 @@ export const SECTIONS = {
     text: ['Lord Nimbus looks down at you from ninety feet up, rubbing his eyes. “ANOTHER TINY,” he says, delighted, and reaches for you.'],
     choices: [
       { text: 'Tell him you’ve come to buy Lord Longshanks', test: { stat: 'Cha', dd: 10, skill: ['social', 'lying'], profs: ['Envoy'], why: 'you can deal with anybody' },
-        crit: { text: 'You make such a good offer that Lord Nimbus haggles you down, which no customer has ever done to a giant, and he’s so pleased that he throws in Lord Longshanks’s little hat.' },
+        crit: { text: 'You haggle so well that the price comes down to nothing, and Lord Nimbus throws in Lord Longshanks’s little hat as well.' },
         critFail: { text: 'You tell him you’ve come to buy Lord Longshanks. He asks how much you are.' },
         pass: 'bought', fail: 'giant_fight' },
       { text: 'Cast Tongues on yourself, and haggle with him in Cloud Giant', cast: 'tongues', pass: 'bought', fail: 'giant_fight', critFail: 'giant_silent' },

@@ -80,7 +80,7 @@ export const SECTIONS = {
     ],
   },
   told: {
-    text: ['The landlord puts the glass down. “Home to his mother’s,” he says. “Wartleby. Same as always, when it goes wrong. Last cottage, crooked chimney.” He picks the glass up again. “It goes wrong a lot.”'],
+    text: ['The landlord puts the glass down. “He’s gone home to his mother’s, in Wartleby,” he says. “Same as always, when it goes wrong. Last cottage, with the crooked chimney.” He picks the glass up again. “It goes wrong a lot.”'],
     choices: [{ text: 'Go to Wartleby', to: 'cottage' }],
   },
   scried: {

@@ -366,7 +366,7 @@ export const SECTIONS = {
     choices: [{ text: 'Open the bank', to: 'bank' }],
   },
   count_obeys: {
-    on: [{ gold: 100, msg: 'He hands you his personal winnings: 100GP. “Master.”' }], onceOnly: true,
+    on: [{ gold: 100, msg: 'He hands you his personal winnings, 100GP, with a bow. “Master.”' }], onceOnly: true,
     text: ['You present your symbol of glorious entropy. The Count’s eyes cloud. He bows low. “Master,” he says. “What is mine is yours.” He opens the bank for you himself.'],
     choices: [{ text: 'Into the bank', to: 'bank' }],
   },

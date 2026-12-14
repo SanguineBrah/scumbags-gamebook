@@ -7,13 +7,13 @@ export const META = {
 
 const hound = { name: 'Witchfinder’s hound', lvl: 4, hp: 12, range: 'engaged', note: 'Lean, grey and trained to sniff out herbs' };
 const gall = { name: 'Righteous Gall', lvl: 6, hp: 22, range: 'engaged', note: 'Witchfinder General; iron pricker and a very loud voice' };
-const constable = { name: 'Gall’s man', lvl: 4, hp: 12, range: 'engaged', note: 'Paid by the witch; cudgel; not very bright' };
+const constable = { name: 'Gall’s man', lvl: 4, hp: 12, range: 'engaged', note: 'Paid per witch, like his master; cudgel; not very bright' };
 
 export const SECTIONS = {
   start: {
     text: [
-      'Tansy, Old Nan’s granddaughter, finds you at the Puddlecombe inn. She is fourteen and has walked all night. She puts a purse on the table: her savings, and a jar of her grandmother’s cough sweets. “He says she curdled the milk,” she says. “She didn’t. She hasn’t been out of her chair since spring. But he’s got everybody frightened. Dawn. The millpond. Please.”',
-      'Out of the window, by torchlight, men are building a ducking stool on the end of the mill jetty. A tall man in black with a hat like a coal scuttle supervises. Righteous Gall. He is paid by the witch.',
+      'Tansy, Old Nan’s granddaughter, finds you at the Puddlecombe inn. She is fourteen and has walked all night. She puts a purse on the table: her savings, and a jar of her grandmother’s cough sweets. “He says she curdled the milk,” she says. “She didn’t. She hasn’t been out of her chair since spring. But he’s got everybody frightened. They’re ducking her at dawn, in the millpond. Please.”',
+      'Out of the window, by torchlight, men are building a ducking stool on the end of the mill jetty. A tall man in black with a hat like a coal scuttle supervises. Righteous Gall. He is paid for every witch he finds.',
     ],
     on: [{ item: 'sweets', msg: 'Tansy gives you a jar of Old Nan’s cough sweets. They smell of liquorice and something stronger.' }], onceOnly: true,
     choices: [

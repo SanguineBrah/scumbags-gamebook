@@ -41,7 +41,7 @@ export const SECTIONS = {
   },
   herald: {
     on: [{ flag: 'knowsDunstan' }],
-    text: ['A broken lance on blue: Sir Dunstan Fairweather, champion of this very tourney forty years ago. “Fell off his horse in the last joust he ever rode,” says a knight with more scars than teeth, “and never got back on. The horse ran off. Dunstan’s in the almshouse down the village now. Ninety. Can’t walk. Still asks after his horse.”'],
+    text: ['A broken lance on blue: Sir Dunstan Fairweather, champion of this very tourney forty years ago. “Fell off his horse in the last joust he ever rode,” says a knight with more scars than teeth, “and never got back on. The horse ran off. Dunstan’s in the almshouse down in the village now. He’s ninety, and he can’t walk, but he still asks after his horse.”'],
     choices: [{ text: 'Go to the almshouse', to: 'almshouse' }, { text: 'Back to the tents', to: 'tents' }],
   },
   almshouse: {

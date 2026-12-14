@@ -259,7 +259,7 @@ export const SECTIONS = {
   },
   soup_bad: {
     on: [{ damage: 'd4', from: 'The soup' }],
-    text: ['“Oh,” says the chef. “That was the master’s. It’s for ghosts. Should’ve said.” You spend some time in the corner.'],
+    text: ['“Oh,” says the chef. “That was the master’s. It’s for ghosts. Should’ve said.” You spend some time in the corner, being quietly and thoroughly ill.'],
     choices: [{ text: 'Stagger into the great hall', to: 'hall' }],
   },
   chef_fight: {

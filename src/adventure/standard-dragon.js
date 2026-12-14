@@ -38,7 +38,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Climb down and up the other side', test: { as: ['climb'], stat: 'Str', dd: 6, skill: ['athletics'] },
         crit: { text: 'You climb down and up the gorge without stopping, and halfway down you find an old adventurer’s pack on a ledge. He won’t be needing it, wherever he is.', effects: [{ gold: 30 }] },
-        critFail: { text: 'You climb down the gorge very carefully, holding on to a bush, which turns out to be the only thing holding up the bush.' },
+        critFail: { text: 'You climb down the gorge very carefully, holding on to a bush, and discover that the bush was only staying up because you were holding on to it.' },
         pass: 'cave', fail: 'fall', if: { item: 'climbing' } },
       { text: 'Lasso the far post with your rope and swing across', test: { as: ['lasso'], stat: 'Dex', dd: 10, skill: ['athletics'] },
         crit: { text: 'You lasso the post and swing across the gorge like a hero in a ballad, and land in a perfect crouch. Nobody sees it. That is always the way.' },

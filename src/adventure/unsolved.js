@@ -12,7 +12,7 @@ const cube = { name: 'Transdimensional murdercube', lvl: 8, hp: 40, range: 'shor
 export const SECTIONS = {
   start: {
     text: [
-      'The Dean of the University of Lesser Wisdom is a tiny, frightened man who hasn’t slept in six weeks. “It’s in the Great Hall,” he whispers. “It hovers. It asks. Nobody understands the question. Twelve students, two porters and the professor of logic, who should have known better.” He presses a purse into your hand. “Fifty now. Five hundred if you solve it.”',
+      'The Dean of the University of Lesser Wisdom is a tiny, frightened man who hasn’t slept in six weeks. “It’s in the Great Hall,” he whispers. “It hovers there and asks a question, and nobody understands the question. It’s killed twelve students, two porters and the professor of logic, who should have known better.” He presses a purse into your hand. “Fifty now. Five hundred if you solve it.”',
       'The campus is deserted. A tower with a telescope, an alchemy laboratory, a library chained shut, and the Bursar’s office all stand around a quad, and in the middle of it all, the Great Hall hums.',
     ],
     on: [{ gold: 50 }], onceOnly: true,

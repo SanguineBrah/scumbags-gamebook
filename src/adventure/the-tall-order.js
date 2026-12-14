@@ -142,7 +142,7 @@ export const SECTIONS = {
   },
   stump_friend: {
     on: [{ flag: 'stump' }],
-    text: ['“Thirty years,” says Mrs Stump, “making nine-foot cakes.” She puts down the whisk. “The hat’s in the vault till the unveiling. There’s a dumbwaiter from this kitchen straight up to it. Rope’s sound. Dumbwaiter isn’t. And watch out for Big Ned.” She doesn’t say who Big Ned is. She doesn’t have to.'],
+    text: ['“Thirty years,” says Mrs Stump, “making nine-foot cakes.” She puts down the whisk. “The hat’s in the vault till the unveiling. There’s a dumbwaiter from this kitchen straight up to it. The rope’s sound. The dumbwaiter isn’t. And watch out for Big Ned.” She doesn’t say who Big Ned is. She doesn’t have to.'],
     choices: [{ text: 'Step into the kitchen', to: 'kitchen' }],
   },
   stump_cross: {
@@ -172,7 +172,7 @@ export const SECTIONS = {
     ],
     choices: [
       { text: 'Pick some pockets', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'], mods: [{ if: STILTS, dd: 12 }] },
-        crit: { text: 'Somebody up there drops a ruby earring into your hand while you’re robbing her. You take that as a sign.', effects: [{ gold: 15 }] },
+        crit: { text: 'While you’re robbing her, a lady somewhere above you drops a ruby earring, and it lands in your open hand. You take that as a sign.', effects: [{ gold: 15 }] },
         critFail: { text: 'You tug at a purse string. It is not a purse string. It is the thing holding up a duke’s stilts.' },
         pass: 'pockets', fail: 'pocket_topple', show: { notFlag: 'pockets' } },
       { text: 'Drink from a three-foot glass', test: { stat: 'Con', dd: 6, save: true },
@@ -401,7 +401,7 @@ export const SECTIONS = {
     choices: [
       { text: 'Take the hat while he pretends to be a wardrobe', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'You take the hat so smoothly that Big Ned never notices, and you leave your own hat on the mannequin, so that nobody else does either.' },
-        critFail: { text: 'You open Big Ned like a wardrobe, because he’s told you he is one. There’s a coat hanger in there.' },
+        critFail: { text: 'You reach for Big Ned’s coat buttons as if he were a wardrobe door, since that’s what he’s pretending to be. Furniture, it turns out, has its limits.' },
         pass: 'hat', fail: 'ned_fight', show: { notFlag: 'nedGone' } },
       { text: 'Tell him the Lord says he can go home', test: { stat: 'Cha', dd: 8, skill: ['lying'] },
         crit: { text: 'You tell him so kindly that he weeps, and gives you the only thing in his pockets: his wages for the week, which he says he can’t spend because he can’t get into any shops.', effects: [{ gold: 10 }] },

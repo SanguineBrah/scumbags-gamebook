@@ -128,7 +128,7 @@ export const SECTIONS = {
       { text: 'Cast Vivify on him, and ease that heart of his', cast: 'vivify', pass: 'mortimer_eased', fail: 'mortimer_fight', critFail: 'mortimer_afflicted' },
       { text: 'Cast Wipe on him, so he forgets what frightened him', cast: 'wipe', pass: 'mortimer_wiped', fail: 'mortimer_fight', critFail: 'mortimer_confesses' },
       { text: 'Check his heart with your healer’s kit, and tell him the truth about it', test: { stat: 'Wis', dd: 6, skill: ['medicine'], profs: ['Bodyguard', 'Alchemist'], why: 'you know your way round a patient' },
-        crit: { text: 'You listen to his heart, and tell him the truth: it has years left in it, but not the bad kind. He cries, and holds your hand, and the scythe goes slack.' },
+        crit: { text: 'You listen to his heart, and tell him the truth: it has years left in it, and good ones. He cries, and holds your hand, and the scythe goes slack.' },
         critFail: { text: 'You listen to his heart for a long time, with a long face, and say “Hmm.” You were thinking about lunch.' },
         pass: 'mortimer_talks', fail: 'mortimer_fight', if: { item: 'healerskit' } },
       { text: 'Take it from him', to: 'mortimer_fight' },

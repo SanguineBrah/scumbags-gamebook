@@ -37,7 +37,7 @@ export const SECTIONS = {
         critFail: { text: 'You get a spike into a gargoyle’s knee, and it keeps walking, and so, because you’re still holding the spike, do you.' },
         pass: 'jammed', fail: 'gargoyle_fight', if: { item: 'spikes' }, show: { notFlag: 'gargoylesGone' }, effects: [{ lose: 'spikes' }] },
       { text: 'Pour glue in their joints', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
-        crit: { text: 'You jam both gargoyles in one pass, and they lock up facing each other, mid-snarl, like an argument nobody will ever win.' },
+        crit: { text: 'You glue both gargoyles in one pass, and they set solid facing each other, mid-snarl, like an argument nobody will ever win.' },
         critFail: { text: 'You pour the glue into a gargoyle’s joint as it passes, and it takes a step, and you are now stuck to its leg.' },
         pass: 'jammed', fail: 'gargoyle_fight', if: { item: 'glue' }, show: { notFlag: 'gargoylesGone' }, effects: [{ lose: 'glue' }] },
       { text: 'Fight them', to: 'gargoyle_fight', show: { notFlag: 'gargoylesGone' } },
@@ -234,7 +234,7 @@ export const SECTIONS = {
   },
   ezra_zombie_scorn: {
     dark: 'crypt',
-    text: ['Your god scorns you. Instead of life, Ezra Tock gets the other thing.'],
+    text: ['Your god scorns you. Instead of coming back to life, Ezra Tock comes back the other way: dead, and waiting for orders.'],
     choices: [{ text: 'Watch', to: 'ezra_zombie' }],
   },
   ezra_lives_scorn: {

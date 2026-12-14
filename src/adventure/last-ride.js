@@ -14,7 +14,7 @@ const toad = { name: 'Burst toad', lvl: 1, range: 'engaged', feats: ['burst'], n
 export const SECTIONS = {
   start: {
     text: [
-      'Sir Bertram Gristle receives you in the parlour of his crumbling manor, in full armour, which takes him most of the morning to put on. “Old Croaker,” he wheezes. “Toad farmer. Menace. Fires toads at the village from a cannon. Exploding toads. I shall slay him. One last quest. You shall be my squire.”',
+      'Sir Bertram Gristle receives you in the parlour of his crumbling manor, in full armour, which takes him most of the morning to put on. “Old Croaker,” he wheezes. “Toad farmer, and a menace. He fires toads at the village from a cannon. Exploding toads. I shall slay him. One last quest, and you shall be my squire.”',
       'On your way out, his nephew Percival catches your sleeve. “The Royal Pension Office pays five hundred gold to the family of any knight who dies in glorious battle,” he murmurs. “Dies of old age, we get nothing. See that he dies gloriously, and three hundred of it is yours.” Then Sir Gristle calls you back. “And squire,” he says, “if I come home alive, I shall pay you three hundred gold just to see Percival’s face.”',
     ],
     choices: [

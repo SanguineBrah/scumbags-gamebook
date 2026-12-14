@@ -25,7 +25,7 @@ export const SECTIONS = {
   start: {
     text: (c, visits) => visits > 1 ? ['You fall back across the square to where Lord Grimsby is standing, at a safe distance, with his handkerchief. “Well?” he says. “They’re still there. I can see them. I can smell them, which is saying something.”'] : [
       'Lord Grimsby receives you in the town square of Middle Whelping, holding a scented handkerchief to his nose, which does nothing for anyone else’s. Behind him squats a wooden pyramid thirty feet high, bristling with arrow slits and painted with slogans: WE SHALL NOT BE MOVED. FAIR RENTS NOW. GRIMSBY IS A SMELL.',
-      '“Kobolds,” says Lord Grimsby. “Arrived on Tuesday. Squatting on my square. Three hundred gold to get them out, I don’t care how.” He hands you a formal eviction notice. It is spelled wrong.',
+      '“Kobolds,” says Lord Grimsby. “They arrived on Tuesday, and they’re squatting on my square. Three hundred gold to get them out. I don’t care how.” He hands you a formal eviction notice. It is spelled wrong.',
     ],
     choices: [
       { text: 'Ask him why the kobolds are here', test: { stat: 'Cha', dd: 8, skill: ['social'] },
@@ -39,7 +39,7 @@ export const SECTIONS = {
   },
   grimsby_talks: {
     on: [{ flag: 'knowsWarren' }],
-    text: ['Grimsby waves a hand. “Oh, they lived in a warren under Grimsby Common. I filled it in. I’m building a hunting lodge. Perfectly legal. Practically.”'],
+    text: ['Grimsby waves a hand. “Oh, they used to live in a warren under Grimsby Common. I had it filled in. I’m building a hunting lodge there. It’s perfectly legal. Practically.”'],
     choices: [{ text: 'Walk up to the pyramid', to: 'pyramid' }, { text: 'Ask around the square', to: 'square' }],
   },
   grimsby_huffs: {
@@ -277,7 +277,7 @@ export const SECTIONS = {
   },
   warren_offer: {
     on: [{ flag: 'councilDone' }, { flag: 'kobsHome' }],
-    text: ['You tell Grandmother Snik you know where her warren is, and you have a shovel. She looks at the shovel for a long time. “Grimsby filled it in with a cart,” she says. “It took him a week.” “Thirty kobolds and a shovel,” you say. “One night.” She raps the table with her ladle. “Dig,” she says. In five minutes the council hall is empty, and thirty kobolds are trooping out to Grimsby Common with their buckets. Snik pats your hand on her way past. “Take something from upstairs,” she says. “Not the jar.”'],
+    text: ['You tell Grandmother Snik you know where her warren is, and you have a shovel. She looks at the shovel for a long time. “Grimsby filled it in with a cart,” she says. “It took him a week.” “Thirty kobolds and a shovel could do it in a night,” you say. She raps the table with her ladle. “Dig,” she says. In five minutes the council hall is empty, and thirty kobolds are trooping out to Grimsby Common with their buckets. Snik pats your hand on her way past. “Take something from upstairs,” she says. “Not the jar.”'],
     choices: [{ text: 'Climb up to the top floor', to: 'apex' }],
   },
   snik_angry: {
@@ -352,7 +352,7 @@ export const SECTIONS = {
   },
   grimsby_wiped: {
     on: [{ flag: 'knowsWarren' }],
-    text: ['Your god scorns you, and wipes the last day’s worries from Lord Grimsby’s mind. He beams at you, relaxed. “Kobolds? Oh, they lived in a warren under Grimsby Common. I filled it in. I’m building a hunting lodge. Lovely day, isn’t it?”'],
+    text: ['Your god scorns you, and wipes the last day’s worries from Lord Grimsby’s mind. He beams at you, relaxed. “Kobolds? Oh, they used to live in a warren under Grimsby Common. I had it filled in. I’m building a hunting lodge there. Lovely day, isn’t it?”'],
     choices: [{ text: 'Walk up to the pyramid', to: 'pyramid' }, { text: 'Ask around the square', to: 'square' }],
   },
   pariah_climb: {

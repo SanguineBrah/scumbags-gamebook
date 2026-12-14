@@ -67,6 +67,19 @@ library: {
 Run `npm run check` after editing. It also rejects any item, spell, profession, skill or feature
 name it doesn't recognise.
 
+## Voice
+
+British spelling, second person, deadpan. Short sentences are good; clipped ones aren't. The
+rulebook is terse because it had to fit in a 20-page A5 booklet, and the gamebook has room, so:
+
+- **Clarity first.** The reader should always know who is doing what, where they are, and what a
+  choice will actually do. If a joke depends on the reader filling in a missing step, put the step in.
+- **Choices say what you do.** "Smoke them out" is a mood; "Light a fire of damp windfalls, and
+  smoke them out" is an action.
+- **Dialogue is spoken.** Use contractions and natural rhythm. Characters can be terse when that
+  is who they are (a bouncer, a monk), but not because the narrator ran out of room.
+- **One joke at a time.** Let a punchline land before the next one starts.
+
 ## Items
 
 Before you finish a scene, go through the equipment list and ask of each item: would a player
