@@ -222,6 +222,7 @@ export const SECTIONS = {
   },
   green: {
     redirect: [{ if: { flag: 'partners' }, to: 'green_partners' }],
+    on: [{ flag: 'mobSeen' }],
     text: (c) => [
       'Midnight on Wartleby green. Snoad climbs onto the horse trough with the book open in his arms, and the torches come up the street and stop in a ring round him: ' + list(MOB(c)) + '.',
       '“I’ve asked you all here,” says Snoad, in a small voice, “to say sorry.” He licks his finger and finds the page. He takes a deep breath. He begins.',
@@ -244,6 +245,7 @@ export const SECTIONS = {
     ],
   },
   green_partners: {
+    on: [{ flag: 'mobSeen' }],
     text: (c) => [
       'Snoad leaves the Grand Undoing on the kitchen table. “Business is business,” he says, a little sadly. You walk him down to the green together.',
       `At midnight the torches come up the street and stop in a ring round you both: ${list(MOB(c))}.`,
@@ -311,8 +313,8 @@ export const SECTIONS = {
     choices: [{ text: 'Turn round', to: 'mob' }],
   },
   mob: {
-    text: (c) => [
-      `The clients close in round the horse trough with their torches: ${list(MOB(c))}.`,
+    text: (c, visits) => [
+      c.flags.mobSeen || visits > 1 ? 'The clients close in round the horse trough with their torches.' : `The clients close in round the horse trough with their torches: ${list(MOB(c))}.`,
       c.flags.bagged ? '“Him,” they say, looking at the bundle on your shoulder. “That’s him.”' : '“Him,” they say. “That’s him.” Snoad tries to hide behind you, which works about as well as all his other spells.',
       'There is a thousand gold in it, they remind you. And if you’re not going to hand him over, they have torches.',
     ],
