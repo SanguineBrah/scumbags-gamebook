@@ -147,7 +147,7 @@ export const SECTIONS = {
       { text: 'Look at its leg with your healer’s kit', to: 'leg', if: { item: 'healerskit' }, show: { notFlag: 'legFixed' } },
       { text: 'Cast Heal on its leg', cast: 'heal', pass: 'leg_healed', fail: 'lair', critFail: 'leg_harmed', show: { notFlag: 'legFixed' } },
       { text: 'Tell it about the slug, and offer a deal', to: 'deal', show: { notFlag: 'slugDead' } },
-      { text: 'Tell it you’ve dealt with its slug', to: 'thanks', show: { flag: 'slugDead' } },
+      { text: 'Tell it you’ve dealt with its slug', to: 'thanks', show: { flag: 'slugDead', notFlag: 'grateful' } },
       { text: 'Fight it', to: 'dragon_fight' },
     ],
   },

@@ -397,11 +397,13 @@ export const SECTIONS = {
   },
   baby_silent: {
     on: [{ flag: 'babySilent' }],
-    text: ['The baby’s mouth goes on working, but no sound comes out. It looks surprised, then pleased, and starts trying to make the loudest noise it can. Nothing. For five minutes, it can cry all it likes.'],
+    text: (c) => [c.flags.babyAsleep
+      ? 'The baby sleeps on, its mouth working, making no sound at all. If it wakes in the next five minutes, nobody will know.'
+      : 'The baby’s mouth goes on working, but no sound comes out. It looks surprised, then pleased, and starts trying to make the loudest noise it can. Nothing. For five minutes, it can cry all it likes.'],
     choices: [{ text: 'Sing it a lullaby while it’s quiet', test: { stat: 'Cha', dd: 6, skill: ['social'] },
       crit: { text: 'You sing so softly that the baby falls asleep with its mouth still moving, and its spell of silence wears off to the sound of a very tiny snore.', effects: [{ if: { atLeast: ['noise', 1] }, add: ['noise', -1], msg: 'Outside, the humming starts up again, a little more cheerful.', kind: 'good' }] },
       critFail: { text: 'You sing it a lullaby. It sings one back at you, silently, with great feeling, and much louder than you.' },
-      pass: 'baby_sleep', fail: 'nursery' }, { text: 'Back to the kitchen', to: 'kitchen' }],
+      pass: 'baby_sleep', fail: 'nursery', show: { notFlag: 'babyAsleep' } }, { text: 'Back to the kitchen', to: 'kitchen' }],
   },
   baby_tongues: {
     on: [NOISE(2)],

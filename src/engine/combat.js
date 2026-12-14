@@ -484,8 +484,10 @@ export function act(g, f, a) {
     }
     case 'block': c.blocking = true; note(f, `You raise your ${c.shield.name.toLowerCase()}.`); break;
     case 'flee': {
-      note(f, 'You run. Everyone in reach takes a parting swing.');
-      for (const x of f.monsters) if (alive(x) && !x.unaware && (x.range !== 'engaged' || f.distance === 0) && !f.over) monsterAttack(g, f, x);
+      // (gamebook) Anything in reach swings at you as you go, unless it is losing its turn anyway (pacified, stunned, dancing).
+      const swingers = f.monsters.filter((x) => alive(x) && !x.unaware && !(x.stunned > 0) && (x.range !== 'engaged' || f.distance === 0));
+      note(f, swingers.length ? 'You run. Everyone in reach takes a parting swing.' : 'You run. Nobody is in any state to stop you.');
+      for (const x of swingers) if (!f.over) monsterAttack(g, f, x);
       if (!f.over) { f.over = true; f.fled = true; }
       return finish(g, f);
     }

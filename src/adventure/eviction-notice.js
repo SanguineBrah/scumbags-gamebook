@@ -340,7 +340,7 @@ export const SECTIONS = {
   grimsby_confesses: {
     on: [{ flag: 'heardDeed' }, { flag: 'knowsWarren' }],
     text: ['Lord Grimsby stops in the middle of the square, handkerchief raised, and relives his most recent sins where everybody can see them: filling in the kobolds’ warren, raising the rents, and, twelve years ago, taking the deed to the square out of the town hall “for framing” and hiding it in his carriage, under the scented handkerchiefs. The crowd turns to look at the carriage. So does Grimsby.'],
-    choices: [{ text: 'Get to the carriage before he does', to: 'deed' }, { text: 'Walk up to the pyramid', to: 'pyramid' }],
+    choices: [{ text: 'Get to the carriage before he does', to: 'deed', show: { notFlag: 'deed' } }, { text: 'Walk up to the pyramid', to: 'pyramid' }],
   },
   grimsby_wiped: {
     on: [{ flag: 'knowsWarren' }],

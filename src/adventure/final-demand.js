@@ -124,10 +124,10 @@ export const SECTIONS = {
       dt(c, 'vaneServes') ? `At the desk, by the light of one candle, sits Usurer Vane, counting${dt(c, 'ledgerBurnt') ? ' on his fingers, since there is nothing else left to count' : ''}. He looks up and bows. “Master,” he whispers. “I have kept everything in order.”`
         : dt(c, 'vaneTurned') ? `At the desk, by the light of one candle, sits Usurer Vane, counting${dt(c, 'ledgerBurnt') ? ' on his fingers' : ''}. He sees your face, and the memory of a holy symbol, and slides behind his chair. He doesn’t leave. It’s his vault.`
           : 'The desk in the middle is empty. Usurer Vane closed his books a long time ago.',
-      dt(c, 'ledgerBurnt') ? 'Where his ledger was, there is a little heap of ash.' : 'His ledger lies open on the desk: every debt in the kingdom, in his spidery hand.',
+      dt(c, 'ledgerBurnt') ? 'Where his ledger was, there is a little heap of ash.' : c.flags.crownDebt ? 'His ledger lies open on the desk, two pages lighter.' : 'His ledger lies open on the desk: every debt in the kingdom, in his spidery hand.',
     ].filter(Boolean),
     choices: [
-      { text: 'Look up the Crown in the ledger', to: 'crown', show: { notPast: ['death-and-taxes', 'ledgerBurnt'] } },
+      { text: 'Look up the Crown in the ledger', to: 'crown', show: { notPast: ['death-and-taxes', 'ledgerBurnt'], notFlag: 'crownDebt' } },
       { text: 'Ask Vane what he would do', to: 'vane_advice', show: { past: ['death-and-taxes', 'vaneServes'] } },
       { text: 'Back up the stairs', to: 'house' },
     ],

@@ -119,7 +119,9 @@ export const SECTIONS = {
   },
   demands: {
     on: [{ flag: 'knowsDeposits' }],
-    text: ['The mob stops. The skeleton in the gibbet clears what’s left of its throat. “We want,” it says, “our deposits back. And an apology. In writing.” Grimsby, behind you, makes a noise like a cat being sat on.'],
+    text: (c, visits) => visits > 1
+      ? ['The mob stops again. “Our deposits,” says the skeleton in the gibbet, wearily. “And the apology. In writing. We did say.” Grimsby, behind you, pretends not to have heard.']
+      : ['The mob stops. The skeleton in the gibbet clears what’s left of its throat. “We want,” it says, “our deposits back. And an apology. In writing.” Grimsby, behind you, makes a noise like a cat being sat on.'],
     choices: [
       { text: 'Write out the apology and receipts, and make Grimsby sign', to: 'apology', if: { item: 'quill' } },
       { text: 'Persuade Grimsby to apologise out loud', test: { stat: 'Cha', dd: 12, skill: ['social', 'lying'] },

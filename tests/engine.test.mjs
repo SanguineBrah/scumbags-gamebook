@@ -308,3 +308,14 @@ test('a profession that justifies a kind of test is skilled at every test of tha
   for (const ch of climbs) assert.equal(g.testSkilled(ch.test), true, ch.text);
   assert.match(g.describeTest(climbs[0]), /skilled \(woodcutters climb for a living\)/);
 });
+
+test('a pacified or stunned monster takes no parting swing when you run', () => {
+  const sd = buildAdventure('standard-dragon');
+  for (let seed = 1; seed <= 20; seed++) {
+    const g = new Game(sd, seed); g.begin(make(seed)); g.goto('slug_burn');
+    for (const m of g.fight.monsters) { m.stunned = 3; m.stunWhy = 'pacified'; }
+    g.fight.distance = 0; const hp = g.c.hp;
+    g.fightAct(g.fightActions().find((a) => a.id === 'flee'));
+    assert.equal(g.c.hp, hp); assert.equal(g.fight.fled, true);
+  }
+});

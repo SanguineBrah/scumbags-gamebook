@@ -74,7 +74,7 @@ export const SECTIONS = {
         pass: 'golem_talk', fail: 'golem_panics', show: { notFlag: 'golemTrusts' } },
       { text: 'Offer it the shelter of your tent', to: 'golem_talk', if: { item: 'tent' }, show: { notFlag: 'golemTrusts' } },
       { text: 'Cast Tongues on the golem, so it can say what it wants', cast: 'tongues', pass: 'golem_speaks', fail: 'golem_panics', critFail: 'golem_silent', show: { notFlag: 'golemTrusts' } },
-      { text: 'Cast Command on it: “Come with me”', cast: 'command', pass: 'golem_commanded', fail: 'golem_panics' },
+      { text: 'Cast Command on it: “Come with me”', cast: 'command', pass: 'golem_commanded', fail: 'golem_panics', show: { notFlag: 'golemTrusts' } },
       { text: 'Lead it to the Duke’s hothouse, over the hill', to: 'road', show: { flag: 'golemTrusts' } },
       { text: 'Cast Famine, and let the locusts make it look thoroughly unappetising', cast: 'famine', pass: 'famine', fail: 'golem_panics', critFail: 'custard', show: { notFlag: 'villagersGone' } },
       { text: 'Attack it', to: 'golem_fight' },

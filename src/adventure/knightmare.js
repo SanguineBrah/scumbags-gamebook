@@ -76,8 +76,10 @@ export const SECTIONS = {
   },
   stable: {
     text: (c) => [
-      'In the stables, the black horse stands in the end stall in its armour. It never takes it off. It turns its head to look at you through the eye-holes of its chanfron, and dips its head, politely.',
-      c.flags.armourOff ? 'Its armour hangs on the wall, and it looks smaller and older without it.' : 'Its armour is held on by forty-year-old straps and rust.',
+      c.flags.armourOff
+        ? 'In the stables, the black horse stands in the end stall. Its armour hangs on the wall, and it looks smaller and older without it. It turns its head to look at you, and dips it, politely.'
+        : 'In the stables, the black horse stands in the end stall in its armour. It never takes it off. It turns its head to look at you through the eye-holes of its chanfron, and dips its head, politely.',
+      c.flags.armourOff ? '' : 'Its armour is held on by forty-year-old straps and rust.',
     ],
     choices: [
       { text: 'Give it your rations', to: 'oats', if: { item: 'rations' }, show: { notFlag: 'fed' } },

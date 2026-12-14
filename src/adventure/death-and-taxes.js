@@ -437,12 +437,13 @@ export const SECTIONS = {
     choices: [{ text: 'Leave the library', to: 'hall' }],
   },
   gallery: {
-    text: (c) => c.flags.knightGone
-      ? ['The gallery is quiet. The portraits of debtors look down at you, and the empty plinth at the end looks down at nothing.']
+    text: (c, visits) => c.flags.knightGone
+      ? [`The gallery is quiet. The portraits of debtors look down at you, and the empty plinth at the end looks down at nothing.${c.flags.purse ? '' : ' The fat purse still hangs on the wall behind it.'}`]
       : c.flags.knightAngry ? ['Sir Reginald Overdraft is back on his plinth, guarding the gallery. His visor follows you with a long, rusty squeal. “Breach of contract,” he says. “Noted.”']
       : [
         `Portraits of debtors line the gallery, each labelled with what they owed and what Vane took instead. At the far end, on a plinth marked COLLATERAL, stands a knight in full armour, rusted solid. ${c.flags.purse ? 'The hook on the wall behind him, where the purse hung, is empty.' : 'A fat purse hangs on the wall behind him.'}`,
-        'The visor squeaks open. “Sir Reginald Overdraft,” says a hollow voice. “Pledged against a loan of twenty gold, in the year of the wet harvest. I am to guard this gallery until the debt is paid.” He has been standing there for forty-one years.',
+        visits > 1 ? 'Sir Reginald Overdraft’s visor turns to follow you, squeaking. He doesn’t introduce himself again. Forty-one years have taught him to save his breath.'
+          : 'The visor squeaks open. “Sir Reginald Overdraft,” says a hollow voice. “Pledged against a loan of twenty gold, in the year of the wet harvest. I am to guard this gallery until the debt is paid.” He has been standing there for forty-one years.',
       ],
     choices: [
       { text: 'Pay off his debt', to: 'knight_paid', if: { gold: 20 }, effects: [{ gold: -20 }], show: { notFlag: 'knightGone' } },

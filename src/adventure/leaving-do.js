@@ -115,7 +115,7 @@ export const SECTIONS = {
     ],
   },
   clap: {
-    text: (c) => [c.flags.oath ? 'You clap. Morbidius picks up his mug again. It doesn’t matter. He’s signed the card.' : 'You clap. Morbidius picks up his mug again, and never puts it down again for the rest of the night.'],
+    text: (c) => [c.flags.oath ? 'You clap. Morbidius picks up his mug again. It doesn’t matter. He’s signed the card.' : 'You clap. Morbidius picks up his mug again, and doesn’t put it down for the rest of the night.'],
     choices: [{ text: 'Back to the kitchen', to: 'kitchen_end' }],
   },
   kitchen_end: {

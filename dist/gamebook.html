@@ -164,7 +164,7 @@
   .banner { text-align: center; font-family: var(--display); font-size: 2rem; margin: 1.4rem 0 .4rem; }
   .banner.dead { color: var(--blood); }
 </style>
-<meta name="build" content="b4903cfd5ba5">
+<meta name="build" content="03665957724a">
 </head>
 <body>
 <div id="app"></div>
@@ -1286,12 +1286,13 @@ const SECTIONS = {
     choices: [{ text: 'Leave the library', to: 'hall' }],
   },
   gallery: {
-    text: (c) => c.flags.knightGone
-      ? ['The gallery is quiet. The portraits of debtors look down at you, and the empty plinth at the end looks down at nothing.']
+    text: (c, visits) => c.flags.knightGone
+      ? [`The gallery is quiet. The portraits of debtors look down at you, and the empty plinth at the end looks down at nothing.${c.flags.purse ? '' : ' The fat purse still hangs on the wall behind it.'}`]
       : c.flags.knightAngry ? ['Sir Reginald Overdraft is back on his plinth, guarding the gallery. His visor follows you with a long, rusty squeal. “Breach of contract,” he says. “Noted.”']
       : [
         `Portraits of debtors line the gallery, each labelled with what they owed and what Vane took instead. At the far end, on a plinth marked COLLATERAL, stands a knight in full armour, rusted solid. ${c.flags.purse ? 'The hook on the wall behind him, where the purse hung, is empty.' : 'A fat purse hangs on the wall behind him.'}`,
-        'The visor squeaks open. “Sir Reginald Overdraft,” says a hollow voice. “Pledged against a loan of twenty gold, in the year of the wet harvest. I am to guard this gallery until the debt is paid.” He has been standing there for forty-one years.',
+        visits > 1 ? 'Sir Reginald Overdraft’s visor turns to follow you, squeaking. He doesn’t introduce himself again. Forty-one years have taught him to save his breath.'
+          : 'The visor squeaks open. “Sir Reginald Overdraft,” says a hollow voice. “Pledged against a loan of twenty gold, in the year of the wet harvest. I am to guard this gallery until the debt is paid.” He has been standing there for forty-one years.',
       ],
     choices: [
       { text: 'Pay off his debt', to: 'knight_paid', if: { gold: 20 }, effects: [{ gold: -20 }], show: { notFlag: 'knightGone' } },
@@ -2232,7 +2233,7 @@ const SECTIONS = {
   floor: {
     text: (c) => [
       'The gaming floor is a crypt lined with coffins stood on end, each one a booth. Candles drip onto green baize. Pale gamblers lose quietly at the tables. Every so often one of them trips over nothing at all and doesn’t get up for a while.',
-      'There is a dice table, a great brass wheel, a card table run by a crab in a bow tie, a bar, and a cashier’s cage. A door marked STAFF ONLY stands in the corner, and a velvet rope guards a stair going down.',
+      'There is a dice table, a great brass wheel, a Liar’s Dice table run by a crab in a bow tie, a bar, and a cashier’s cage. A door marked STAFF ONLY stands in the corner, and a velvet rope guards a stair going down.',
       HOUR(c),
       (c.flags.hour || 0) >= 4 ? 'The croupiers are covering the tables for the day. Nobody is taking any more bets.' : '',
     ].filter(Boolean),
@@ -2327,7 +2328,7 @@ const SECTIONS = {
   },
   crab_table: {
     text: (c) => c.flags.pinchDown
-      ? ['The card table is empty. Somebody has put a lemon where the croupier used to be.']
+      ? ['The Liar’s Dice table is empty. Somebody has put a lemon where the croupier used to be.']
       : c.flags.pinchAngry ? ['Mr Pinch is back behind his table, and he clacks a claw at you as you come near. He won’t deal you in again.']
       : ['The Liar’s Dice table is run by Mr Pinch, a croupier-crab the size of an armchair, in a bow tie. He deals with one claw and takes your money with the other. You each roll under a cup and bid on what’s underneath. The trick is lying, and not blinking.'],
     choices: [
@@ -3027,11 +3028,13 @@ const SECTIONS = {
   },
   baby_silent: {
     on: [{ flag: 'babySilent' }],
-    text: ['The baby’s mouth goes on working, but no sound comes out. It looks surprised, then pleased, and starts trying to make the loudest noise it can. Nothing. For five minutes, it can cry all it likes.'],
+    text: (c) => [c.flags.babyAsleep
+      ? 'The baby sleeps on, its mouth working, making no sound at all. If it wakes in the next five minutes, nobody will know.'
+      : 'The baby’s mouth goes on working, but no sound comes out. It looks surprised, then pleased, and starts trying to make the loudest noise it can. Nothing. For five minutes, it can cry all it likes.'],
     choices: [{ text: 'Sing it a lullaby while it’s quiet', test: { stat: 'Cha', dd: 6, skill: ['social'] },
       crit: { text: 'You sing so softly that the baby falls asleep with its mouth still moving, and its spell of silence wears off to the sound of a very tiny snore.', effects: [{ if: { atLeast: ['noise', 1] }, add: ['noise', -1], msg: 'Outside, the humming starts up again, a little more cheerful.', kind: 'good' }] },
       critFail: { text: 'You sing it a lullaby. It sings one back at you, silently, with great feeling, and much louder than you.' },
-      pass: 'baby_sleep', fail: 'nursery' }, { text: 'Back to the kitchen', to: 'kitchen' }],
+      pass: 'baby_sleep', fail: 'nursery', show: { notFlag: 'babyAsleep' } }, { text: 'Back to the kitchen', to: 'kitchen' }],
   },
   baby_tongues: {
     on: [NOISE(2)],
@@ -3398,7 +3401,7 @@ const SECTIONS = {
   grimsby_confesses: {
     on: [{ flag: 'heardDeed' }, { flag: 'knowsWarren' }],
     text: ['Lord Grimsby stops in the middle of the square, handkerchief raised, and relives his most recent sins where everybody can see them: filling in the kobolds’ warren, raising the rents, and, twelve years ago, taking the deed to the square out of the town hall “for framing” and hiding it in his carriage, under the scented handkerchiefs. The crowd turns to look at the carriage. So does Grimsby.'],
-    choices: [{ text: 'Get to the carriage before he does', to: 'deed' }, { text: 'Walk up to the pyramid', to: 'pyramid' }],
+    choices: [{ text: 'Get to the carriage before he does', to: 'deed', show: { notFlag: 'deed' } }, { text: 'Walk up to the pyramid', to: 'pyramid' }],
   },
   grimsby_wiped: {
     on: [{ flag: 'knowsWarren' }],
@@ -4013,7 +4016,9 @@ const SECTIONS = {
   },
   fen_edge: {
     text: (c) => [
-      'Muckle Fen is a grey-green nothing of reeds, mud and standing water. Somewhere out there, a cannon goes WHUMP, and a toad sails overhead, croaking, and explodes in a field. On a hummock in the middle of the fen stands a farmhouse with a cannon on the roof.',
+      c.flags.spiked
+        ? 'Muckle Fen is a grey-green nothing of reeds, mud and standing water, and it is quiet now. On a hummock in the middle of the fen stands a farmhouse with a useless cannon on the roof.'
+        : 'Muckle Fen is a grey-green nothing of reeds, mud and standing water. Somewhere out there, a cannon goes WHUMP, and a toad sails overhead, croaking, and explodes in a field. On a hummock in the middle of the fen stands a farmhouse with a cannon on the roof.',
       c.flags.propped ? 'Sir Gristle sways in the saddle beside you, looking, from a distance, almost alive.' : 'Sir Gristle draws his sword with a noise like a kettle. “Charge!” he says, and nobody moves, including the horse.',
       'There’s a causeway, half sunk; a flat-bottomed punt tied to a stake; and a lot of mud.',
     ],
@@ -4116,34 +4121,37 @@ const SECTIONS = {
   },
   farm_yard: {
     text: (c) => [
-      'Old Croaker comes out onto the roof beside his cannon: a long, thin man in waders with a pipe and a face like a sad frog. “Go away,” he says. “I’m busy. The toads have to go somewhere.”',
+      c.flags.spiked
+        ? 'Old Croaker is still sitting on the roof beside his useless cannon, with a crate of toads ticking at his feet. “You again,” he says.'
+        : 'Old Croaker comes out onto the roof beside his cannon: a long, thin man in waders with a pipe and a face like a sad frog. “Go away,” he says. “I’m busy. The toads have to go somewhere.”',
       c.flags.dead || c.flags.propped ? '' : 'Sir Gristle draws himself up. “You have been firing exploding toads at the village of Lower Muckle for a month,” he says. “Prepare to die.”',
     ].filter(Boolean),
     choices: [
-      { text: 'Ask him why he fires toads at the village', test: { stat: 'Cha', dd: 6, skill: ['social'] },
+      { text: 'Hear him out', to: 'croaker_story', show: { flag: 'story' } },
+      { text: 'Ask him why he fires toads at the village', show: { notFlag: 'story' }, test: { stat: 'Cha', dd: 6, skill: ['social'] },
         crit: { text: 'You ask so kindly that Croaker comes down, and puts the kettle on, and gives you a slice of fruit cake that has nothing to do with toads.', effects: [{ heal: 'd6' }] },
         critFail: { text: 'You ask him why he fires toads at the village, and a toad, fired at the village, lands on your head.' },
         pass: 'croaker_story', fail: 'cannon_fight' },
       { text: 'Climb up and spike his cannon with an iron spike', test: { as: ['climb'], stat: 'Dex', dd: 8, skill: ['athletics', 'skulduggery'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You spike the cannon with one blow, and the second one goes through the toad crate next to it and lets all the duds out.' },
         critFail: { text: 'You climb up, set the spike in the touch-hole and swing, and hit Croaker’s pipe instead, which goes off like a firework.' },
-        pass: 'spiked', fail: 'cannon_fight', if: { item: 'spikes' } },
+        pass: 'spiked', fail: 'cannon_fight', if: { item: 'spikes' }, show: { notFlag: 'spiked' } },
       { text: 'Glue up the cannon’s touch-hole', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'You glue the touch-hole, and the fuse, and the matches, and Croaker’s hand to his pipe.' },
         critFail: { text: 'You glue the touch-hole beautifully. You also glue yourself to the cannon, which is turning.' },
-        pass: 'spiked', fail: 'cannon_fight', if: { item: 'glue' }, effects: [{ lose: 'glue' }, { flag: 'gluedCannon' }] },
-      { text: 'Dazzle him with your hand mirror', to: 'dazzled', if: { item: 'mirror' } },
-      { text: 'Cast Chosen on yourself, and walk up to the cannon through the toads', cast: 'chosen', pass: 'chosen_walk', fail: 'cannon_fight', critFail: 'pariah_walk' },
-      { text: 'Cast Humble on the cannon', cast: 'humble', pass: 'cannon_shrunk', fail: 'cannon_fight', critFail: 'cannon_grown' },
-      { text: 'Cast Telekinesis, and turn the cannon round to face the fen', cast: 'telekinesis', pass: 'cannon_turned', fail: 'cannon_fight' },
-      { text: 'Let Sir Gristle challenge him to single combat', to: 'duel', show: { notFlag: 'dead' } },
-      { text: 'Send Sir Gristle, tied to Thunder, charging at the farmhouse', to: 'glory_charge', show: { flag: 'propped' } },
+        pass: 'spiked', fail: 'cannon_fight', if: { item: 'glue' }, effects: [{ lose: 'glue' }, { flag: 'gluedCannon' }], show: { notFlag: 'spiked' } },
+      { text: 'Dazzle him with your hand mirror', to: 'dazzled', if: { item: 'mirror' }, show: { notFlag: 'spiked' } },
+      { text: 'Cast Chosen on yourself, and walk up to the cannon through the toads', cast: 'chosen', pass: 'chosen_walk', fail: 'cannon_fight', critFail: 'pariah_walk', show: { notFlag: 'spiked' } },
+      { text: 'Cast Humble on the cannon', cast: 'humble', pass: 'cannon_shrunk', fail: 'cannon_fight', critFail: 'cannon_grown', show: { notFlag: 'spiked' } },
+      { text: 'Cast Telekinesis, and turn the cannon round to face the fen', cast: 'telekinesis', pass: 'cannon_turned', fail: 'cannon_fight', show: { notFlag: 'spiked' } },
+      { text: 'Let Sir Gristle challenge him to single combat', to: 'duel', show: { none: [{ flag: 'dead' }, { flag: 'spiked' }] } },
+      { text: 'Send Sir Gristle, tied to Thunder, charging at the farmhouse', to: 'glory_charge', show: { flag: 'propped', notFlag: 'spiked' } },
       { text: 'Attack', to: 'cannon_fight' },
     ],
   },
   croaker_story: {
     on: [{ flag: 'story' }],
-    text: (c) => [`Old Croaker sighs. “The toads breed in the fen. Thousands of ’em. If I don’t get rid of them, they go off on their own, in the night, in people’s cellars. So I fire them at the village pond, where they go off harmlessly. Mostly. That’s my job. Nobody thanks me.” ${c.flags.dead
+    text: (c, visits) => visits > 1 ? ['Croaker goes over it all again: the fen, the toads, the cellars, forty years of nobody saying thank you. He doesn’t mind telling it twice. Nobody has ever listened once.'] : [`Old Croaker sighs. “The toads breed in the fen. Thousands of ’em. If I don’t get rid of them, they go off on their own, in the night, in people’s cellars. So I fire them at the village pond, where they go off harmlessly. Mostly. That’s my job. Nobody thanks me.” ${c.flags.dead
       ? 'He looks at the knight tied to the horse. “Least of all him. He’s the one who hired me, forty years ago.” He squints. “Is he… all right?”'
       : 'He looks at Sir Gristle. “Least of all him. He’s the one who hired me, forty years ago.”'}`],
     choices: [
@@ -4235,17 +4243,27 @@ const SECTIONS = {
     choices: [{ text: 'Take him home', to: 'pension_office' }],
   },
   cannon_fight: {
+    redirect: [{ if: { flag: 'spiked' }, to: 'croaker_fight' }],
     text: ['Croaker swings the cannon round and lights the fuse. A toad the size of a cat comes whistling down at you, glowing and ticking.'],
     fight: { outdoors: true,
       monsters: [{ name: 'Old Croaker', lvl: 4, range: 'long', onHit: { stat: 'Dex', dd: 6, label: 'dodge the blast', text: 'The toad goes off at your feet.', effect: 'damage', amount: '2d6' }, note: 'Eccentric; launches burst toads from a cannon (on hit, d6 Dex save or 2d6 more)' }, toad],
       distance: 3, win: 'croaker_beaten', flee: { to: 'fen_edge', label: 'Retreat into the reeds' },
       special: [{ label: 'Douse his fuse with your bucket', if: { item: 'bucket' }, flag: 'doused', text: 'You hurl a bucket of fen water at the roof. The fuse goes out with a hiss, and so does Croaker’s will to fight.', win: true }],
     },
+  },  croaker_fight: {
+    text: ['Croaker can’t fire his cannon any more, so he climbs down off the roof with a crate of toads, and starts throwing them at you by hand. It turns out he has a very good arm.'],
+    fight: { outdoors: true,
+      monsters: [{ name: 'Old Croaker', lvl: 4, range: 'short', onHit: { stat: 'Dex', dd: 6, label: 'dodge the blast', text: 'The toad goes off at your feet.', effect: 'damage', amount: 'd6' }, note: 'Eccentric; throws burst toads by hand (on hit, d6 Dex save or d6 more)' }, toad],
+      distance: 2, win: 'croaker_beaten', flee: { to: 'fen_edge', label: 'Retreat into the reeds' },
+    },
   },
+
   croaker_beaten: {
     on: [{ gold: 120, msg: 'In his oven: a cash box with 120GP of toad-disposal fees.' }], onceOnly: true,
     text: (c) => [
-      'Croaker surrenders, sitting on his roof with his pipe out. “Fine,” he says. “Take the cannon. See how you like the toads.”',
+      c.flags.spiked
+        ? 'Croaker surrenders, sitting on his crate of toads with his pipe out. “Fine,” he says. “You deal with the toads, then. See how you like it.”'
+        : 'Croaker surrenders, sitting on his roof with his pipe out. “Fine,” he says. “Take the cannon. See how you like the toads.”',
       c.flags.dead ? '' : 'Sir Gristle claims the victory, loudly, and is carried home a hero, which mostly involves being helped back onto Thunder.',
     ].filter(Boolean),
     choices: [{ text: 'Go home', to: 'pension_office' }],
@@ -4920,7 +4938,7 @@ const SECTIONS = {
     ],
     choices: [
       { text: 'Look at it in your hand mirror', to: 'mirror', if: { item: 'mirror' }, show: { notFlag: 'mirrorClue' } },
-      { text: 'Climb up and look at it from above, as the astronomer said', to: 'above', if: { flag: 'starClue', flagText: 'the astronomer’s clue' }, show: { notFlag: 'above' } },
+      { text: 'Climb up and look at it from above', to: 'above', if: { flag: 'starClue', flagText: 'the astronomer’s clue' }, show: { notFlag: 'above' } },
       { text: 'Cast True sight, and see it as it really is', cast: 'truesight', pass: 'cube_seen', fail: 'hall', show: { notFlag: 'cubeSeen' } },
       { text: 'Cast Freeze time, and walk round it while it stands still', cast: 'freeze', pass: 'cube_frozen', fail: 'hall', show: { notFlag: 'cubeFrozen' } },
       { text: 'Cast Petition, and ask your god how it turns', cast: 'petition', pass: 'cube_petition', fail: 'hall', critFail: 'cube_intervention', show: { notFlag: 'cubePetition' } },
@@ -5135,7 +5153,9 @@ const SECTIONS = {
   },
   demands: {
     on: [{ flag: 'knowsDeposits' }],
-    text: ['The mob stops. The skeleton in the gibbet clears what’s left of its throat. “We want,” it says, “our deposits back. And an apology. In writing.” Grimsby, behind you, makes a noise like a cat being sat on.'],
+    text: (c, visits) => visits > 1
+      ? ['The mob stops again. “Our deposits,” says the skeleton in the gibbet, wearily. “And the apology. In writing. We did say.” Grimsby, behind you, pretends not to have heard.']
+      : ['The mob stops. The skeleton in the gibbet clears what’s left of its throat. “We want,” it says, “our deposits back. And an apology. In writing.” Grimsby, behind you, makes a noise like a cat being sat on.'],
     choices: [
       { text: 'Write out the apology and receipts, and make Grimsby sign', to: 'apology', if: { item: 'quill' } },
       { text: 'Persuade Grimsby to apologise out loud', test: { stat: 'Cha', dd: 12, skill: ['social', 'lying'] },
@@ -5488,7 +5508,7 @@ const SECTIONS = {
       { text: 'Look at its leg with your healer’s kit', to: 'leg', if: { item: 'healerskit' }, show: { notFlag: 'legFixed' } },
       { text: 'Cast Heal on its leg', cast: 'heal', pass: 'leg_healed', fail: 'lair', critFail: 'leg_harmed', show: { notFlag: 'legFixed' } },
       { text: 'Tell it about the slug, and offer a deal', to: 'deal', show: { notFlag: 'slugDead' } },
-      { text: 'Tell it you’ve dealt with its slug', to: 'thanks', show: { flag: 'slugDead' } },
+      { text: 'Tell it you’ve dealt with its slug', to: 'thanks', show: { flag: 'slugDead', notFlag: 'grateful' } },
       { text: 'Fight it', to: 'dragon_fight' },
     ],
   },
@@ -5921,7 +5941,8 @@ const SECTIONS = {
       c.flags.footmenDown
         ? 'The great hall of Mudlark Manor is empty now, apart from the smell, which is never empty.'
         : c.flags.footmenClean ? 'The footmen hover in the great hall with towels over their arms, waiting their turn for the bath.'
-        : c.flags.footmenGone ? 'The footmen lean on their stain in the great hall, and pay you no attention at all.'
+        : c.flags.footmenAway ? 'The great hall is empty. From the drawing room comes the sound of two footmen waiting for the Dowager, and wondering where she is.'
+        : c.flags.footmenGone ? 'The footmen are back to leaning on their stain on the wall, and pay you no attention at all.'
         : 'Two footmen open the front door, one each, and the smell comes out to meet you like a dog. The great hall is hung with tapestries of the Mudlarks through the ages, all of them muddy. The footmen are muddy too. “His Lordship,” says one, “does not receive bathers.”',
       'Stairs lead to the east wing, a door to the cellar, and a corridor to a back door, beyond which you can hear grunting.',
     ],
@@ -6133,7 +6154,7 @@ const SECTIONS = {
     ],
   },
   footmen_called: {
-    on: [{ flag: 'footmenGone' }],
+    on: [{ flag: 'footmenGone' }, { flag: 'footmenAway' }],
     text: ['“FOOTMEN!” bellows a voice from the far end of the hall, which sounds a great deal like the Dowager, if the Dowager had a cold. The footmen jump, straighten their wigs, and trot off to the drawing room. They’ll be there a while. Nobody has been in the drawing room for years.'],
     choices: [{ text: 'Into the hall', to: 'hall' }],
   },
@@ -6704,8 +6725,8 @@ const SECTIONS = {
     on: [{ flag: 'inside' }],
     text: (c) => [
       'The cloister is a square of grass with a gravel path round it. Monks in grey glide along the path without a crunch, which takes years of practice. Doors lead to the refectory, the scriptorium, the bell tower, and a heavy oak door marked CELLAR with a sign on it: A HAND SIGNAL IS REQUIRED.',
-      c.flags.novice ? 'In your grey habit, nobody looks at you twice.' : 'Nobody has seen you yet.',
-      (c.flags.noise || 0) ? 'Every monk in the cloister is very carefully not looking at you. They are listening.' : '',
+      c.flags.novice ? 'In your grey habit, nobody looks at you twice.' : (c.flags.noise || 0) ? 'Nobody has seen you yet, but they have heard you.' : 'Nobody has seen you yet.',
+      (c.flags.noise || 0) ? 'Every monk in the cloister has stopped gliding, and is listening, very carefully, without looking round.' : '',
     ].filter(Boolean),
     choices: [
       { text: 'Go to the refectory', to: 'refectory', show: { notFlag: 'refectoryDone' } },
@@ -6990,8 +7011,10 @@ const SECTIONS = {
   },
   stable: {
     text: (c) => [
-      'In the stables, the black horse stands in the end stall in its armour. It never takes it off. It turns its head to look at you through the eye-holes of its chanfron, and dips its head, politely.',
-      c.flags.armourOff ? 'Its armour hangs on the wall, and it looks smaller and older without it.' : 'Its armour is held on by forty-year-old straps and rust.',
+      c.flags.armourOff
+        ? 'In the stables, the black horse stands in the end stall. Its armour hangs on the wall, and it looks smaller and older without it. It turns its head to look at you, and dips it, politely.'
+        : 'In the stables, the black horse stands in the end stall in its armour. It never takes it off. It turns its head to look at you through the eye-holes of its chanfron, and dips its head, politely.',
+      c.flags.armourOff ? '' : 'Its armour is held on by forty-year-old straps and rust.',
     ],
     choices: [
       { text: 'Give it your rations', to: 'oats', if: { item: 'rations' }, show: { notFlag: 'fed' } },
@@ -7464,7 +7487,7 @@ const SECTIONS = {
         pass: 'golem_talk', fail: 'golem_panics', show: { notFlag: 'golemTrusts' } },
       { text: 'Offer it the shelter of your tent', to: 'golem_talk', if: { item: 'tent' }, show: { notFlag: 'golemTrusts' } },
       { text: 'Cast Tongues on the golem, so it can say what it wants', cast: 'tongues', pass: 'golem_speaks', fail: 'golem_panics', critFail: 'golem_silent', show: { notFlag: 'golemTrusts' } },
-      { text: 'Cast Command on it: “Come with me”', cast: 'command', pass: 'golem_commanded', fail: 'golem_panics' },
+      { text: 'Cast Command on it: “Come with me”', cast: 'command', pass: 'golem_commanded', fail: 'golem_panics', show: { notFlag: 'golemTrusts' } },
       { text: 'Lead it to the Duke’s hothouse, over the hill', to: 'road', show: { flag: 'golemTrusts' } },
       { text: 'Cast Famine, and let the locusts make it look thoroughly unappetising', cast: 'famine', pass: 'famine', fail: 'golem_panics', critFail: 'custard', show: { notFlag: 'villagersGone' } },
       { text: 'Attack it', to: 'golem_fight' },
@@ -7734,7 +7757,7 @@ const SECTIONS = {
       { text: 'Offer them something better to do', test: { stat: 'Cha', dd: 8, skill: ['lying', 'social'], profs: ['Envoy'], why: 'you know what bored people want' },
         crit: { text: 'You make honest work sound so dishonest that they are hooked at once, and Spike asks if you are hiring, and what the pay is like, and whether there’s a hat.' },
         critFail: { text: 'You offer them something better to do, and start listing your ideas. The first one is homework.' },
-        pass: 'better_offer', fail: 'gang_fight' },
+        pass: 'better_offer', fail: 'gang_fight', show: { notFlag: 'offered' } },
       { text: 'Throw your voice so it sounds like the Headmistress outside', cast: 'voice', pass: 'surrender', fail: 'gang_fight' },
       { text: 'Cast Choreomania on them, and march them out while they dance', cast: 'choreomania', pass: 'danced', fail: 'gang_fight' },
       { text: 'Cast Embolden on yourself, and loom over them like a headmistress', cast: 'embolden', pass: 'loomed', fail: 'gang_fight', critFail: 'humbled_self' },
@@ -8153,7 +8176,7 @@ const SECTIONS = {
         : c.flags.polluted ? 'The Great Bath is a Roman pool the size of a ballroom, full to the brim with black oil. The blob lies on the tiles beside it, coughing, a great quivering heap the size of a haycart.'
         : c.flags.drained ? 'The Great Bath is a Roman pool the size of a ballroom, with stone steps and pillars. It is empty of water now, and the blob lies on the tiles at the bottom, a great quivering heap the size of a haycart, shrinking.'
         : c.flags.salted ? 'The Great Bath is a Roman pool the size of a ballroom, steaming. The water is cloudy with salt, and the blob is in trouble: a milky, shrinking lump at the deep end.'
-        : `The Great Bath is a Roman pool the size of a ballroom, steaming, with stone steps and pillars. The water is perfectly clear, and perfectly still. At the bottom, among the tiles, lie three wedding rings, ${c.flags.tiaraTaken ? '' : 'a tiara, '}${c.flags.whitlow ? 'and a set of false teeth' : 'a set of false teeth and a pair of boots'}. They are not at the bottom. They are floating, very slowly, three feet up, inside something you can’t see.`,
+        : `The Great Bath is a Roman pool the size of a ballroom, steaming, with stone steps and pillars. The water is perfectly clear, and perfectly still. At the bottom, among the tiles, lie ${[['three wedding rings'], c.flags.tiaraTaken ? [] : ['a tiara'], ['a set of false teeth'], c.flags.whitlow ? [] : ['a pair of boots']].flat().reduce((s, x, i, xs) => (i === 0 ? x : i === xs.length - 1 ? `${s} and ${x}` : `${s}, ${x}`), '')}. They are not at the bottom. They are floating, very slowly, three feet up, inside something you can’t see.`,
     ].filter(Boolean),
     choices: [
       { text: 'Go to the pump room, to see about draining it', to: 'pump_room', show: { none: [{ flag: 'drained' }, { flag: 'dropped' }, { flag: 'salted' }, { flag: 'polluted' }, { flag: 'blobGone' }] } },
@@ -8173,20 +8196,20 @@ const SECTIONS = {
     ],
   },
   pump_room: {
-    text: ['The pump room is full of pipes, wheels and a great brass valve marked DRAIN, rusted solid. Beside it, a notice: IN CASE OF EMERGENCY, OPEN SLOWLY. In the corner, an elderly pump-man is asleep in a deckchair.'],
+    text: (c) => ['The pump room is full of pipes, wheels and a great brass valve marked DRAIN, rusted solid. Beside it, a notice: IN CASE OF EMERGENCY, OPEN SLOWLY.', c.flags.knowsSalt ? 'In the corner, the elderly pump-man sits up in his deckchair, watching you work with great interest.' : 'In the corner, an elderly pump-man is asleep in a deckchair.'],
     choices: [
-      { text: 'Wake the pump-man with your smelling salts', to: 'pumpman', if: { item: 'salts' } },
+      { text: 'Wake the pump-man with your smelling salts', to: 'pumpman', if: { item: 'salts' }, show: { notFlag: 'knowsSalt' } },
       { text: 'Wake the pump-man', test: { stat: 'Cha', dd: 6, skill: ['social'] },
         crit: { text: 'You wake him so gently that he thinks you are his daughter, and gives you the toffee he keeps for her. It’s still good. Toffee is.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You shake the pump-man by the shoulder. He sits up, swings, and hits you with his ear trumpet without opening his eyes.', effects: [{ damage: 1, from: 'The ear trumpet' }] },
-        pass: 'pumpman', fail: 'pumpman_snores' },
+        pass: 'pumpman', fail: 'pumpman_snores', show: { notFlag: 'knowsSalt' } },
       { text: 'Lever the valve open with your pry bar', test: { stat: 'Str', dd: 8, skill: ['bruteforce'] },
         crit: { text: 'The valve flies open, and two thousand years of Roman bathwater goes roaring away, and a moment later a handful of Roman gold comes spinning up out of the pipe and into your hand.', effects: [{ gold: 25 }] },
         critFail: { text: 'You lever the valve with everything you have, and the pry bar bends, and you discover that brass, in the end, is stronger than you.' },
         pass: 'drain', fail: 'valve_stuck', if: { item: 'prybar' } },
       { text: 'Oil the valve with your flask of oil, then turn it', to: 'drain', if: { item: 'oil' }, effects: [{ lose: 'oil' }] },
       { text: 'Heave on the wheel', test: { stat: 'Str', dd: 12, skill: ['bruteforce'] },
-        crit: { text: 'You heave on the wheel and it spins like a top, and the pump-man, waking at the noise, salutes you as if you were the Emperor.' },
+        crit: { text: 'You heave on the wheel and it spins like a top, and the pump-man sits bolt upright in his deckchair and salutes you as if you were the Emperor.' },
         critFail: { text: 'You heave on the wheel until your face goes purple. The notice beside it says OPEN SLOWLY. You are, but not in the way it means.' },
         pass: 'drain', fail: 'valve_stuck' },
       { text: 'Back to the Great Bath', to: 'great_bath' },
@@ -9027,7 +9050,7 @@ const SECTIONS = {
       { text: 'Cast Telekinesis, and work the broken tooth out of the fourth wheel from here', cast: 'telekinesis', pass: 'fixed_tk', fail: 'bishop_fight', show: { flag: 'readTomb' } },
       { text: 'Cast True sight, and see what’s really wrong with him', cast: 'truesight', pass: 'clock_seen', fail: 'clock_room', show: { notFlag: 'readTomb' } },
       { text: 'Cast Petition, and ask your god what’s wrong with him', cast: 'petition', pass: 'clock_answer', fail: 'clock_room', critFail: 'intervened', show: { notFlag: 'readTomb' } },
-      { text: 'Cast Confession on His Mechanical Grace', cast: 'confession', pass: 'bishop_confesses', fail: 'bishop_fight', critFail: 'bishop_wiped' },
+      { text: 'Cast Confession on His Mechanical Grace', cast: 'confession', pass: 'bishop_confesses', fail: 'bishop_fight', critFail: 'bishop_wiped', show: { notFlag: 'readTomb' } },
       { text: 'Oil the works with your flask of oil', to: 'oiled', if: { item: 'oil' }, show: { flag: 'readTomb' } },
       { text: 'Wind it down with Ezra Tock’s key', test: { stat: 'Dex', dd: 6, skill: ['athletics'] },
         crit: { text: 'You get the key in and turn it, and the bishop slows, and stops, and says, very quietly, “Thank you.”' },
@@ -9036,7 +9059,7 @@ const SECTIONS = {
       { text: 'Kneel and confess, and hope it listens', test: { stat: 'Cha', dd: 10, skill: ['social'], profs: ['Cleric', 'Missionary'], why: 'you know the words' },
         crit: { text: 'You confess so thoroughly that the bishop has to stop you halfway and write some of it down, for its records.' },
         critFail: { text: 'You kneel and confess. You confess the wrong things, in the wrong order, starting with some things the bishop is not licensed to hear.' },
-        pass: 'confession', fail: 'bishop_fight' },
+        pass: 'confession', fail: 'bishop_fight', show: { notFlag: 'confessed' } },
       { text: 'Jam the gears with an iron spike', to: 'spiked', if: { item: 'spikes' } },
       { text: 'Fight it', to: 'bishop_fight' },
     ],
@@ -9290,7 +9313,7 @@ const SECTIONS = {
     ],
   },
   clap: {
-    text: (c) => [c.flags.oath ? 'You clap. Morbidius picks up his mug again. It doesn’t matter. He’s signed the card.' : 'You clap. Morbidius picks up his mug again, and never puts it down again for the rest of the night.'],
+    text: (c) => [c.flags.oath ? 'You clap. Morbidius picks up his mug again. It doesn’t matter. He’s signed the card.' : 'You clap. Morbidius picks up his mug again, and doesn’t put it down for the rest of the night.'],
     choices: [{ text: 'Back to the kitchen', to: 'kitchen_end' }],
   },
   kitchen_end: {
@@ -10245,10 +10268,10 @@ const SECTIONS = {
       dt(c, 'vaneServes') ? `At the desk, by the light of one candle, sits Usurer Vane, counting${dt(c, 'ledgerBurnt') ? ' on his fingers, since there is nothing else left to count' : ''}. He looks up and bows. “Master,” he whispers. “I have kept everything in order.”`
         : dt(c, 'vaneTurned') ? `At the desk, by the light of one candle, sits Usurer Vane, counting${dt(c, 'ledgerBurnt') ? ' on his fingers' : ''}. He sees your face, and the memory of a holy symbol, and slides behind his chair. He doesn’t leave. It’s his vault.`
           : 'The desk in the middle is empty. Usurer Vane closed his books a long time ago.',
-      dt(c, 'ledgerBurnt') ? 'Where his ledger was, there is a little heap of ash.' : 'His ledger lies open on the desk: every debt in the kingdom, in his spidery hand.',
+      dt(c, 'ledgerBurnt') ? 'Where his ledger was, there is a little heap of ash.' : c.flags.crownDebt ? 'His ledger lies open on the desk, two pages lighter.' : 'His ledger lies open on the desk: every debt in the kingdom, in his spidery hand.',
     ].filter(Boolean),
     choices: [
-      { text: 'Look up the Crown in the ledger', to: 'crown', show: { notPast: ['death-and-taxes', 'ledgerBurnt'] } },
+      { text: 'Look up the Crown in the ledger', to: 'crown', show: { notPast: ['death-and-taxes', 'ledgerBurnt'], notFlag: 'crownDebt' } },
       { text: 'Ask Vane what he would do', to: 'vane_advice', show: { past: ['death-and-taxes', 'vaneServes'] } },
       { text: 'Back up the stairs', to: 'house' },
     ],
@@ -11143,7 +11166,7 @@ class Game {
 
   section(key = this.at) { return this.adv.sections[key]; }
   /** A section's text. Text functions get the character and how many times this section has been visited (1 = first time). */
-  text(key = this.at) { const t = this.section(key).text || []; return typeof t === 'function' ? t(this.c, this.visits[key] || 1) : t; }
+  text(key = this.at) { const t = this.section(key).text || []; return (typeof t === 'function' ? t(this.c, this.visits[key] || 1) : t).filter(Boolean); }
   number(key = this.at) { return this.adv.numbers[key]; }
 
   begin(character) { this.c = character; character.flags.startGold = character.gold; this.goto(this.adv.start); }
@@ -12063,8 +12086,10 @@ function act(g, f, a) {
     }
     case 'block': c.blocking = true; note(f, `You raise your ${c.shield.name.toLowerCase()}.`); break;
     case 'flee': {
-      note(f, 'You run. Everyone in reach takes a parting swing.');
-      for (const x of f.monsters) if (alive(x) && !x.unaware && (x.range !== 'engaged' || f.distance === 0) && !f.over) monsterAttack(g, f, x);
+      // (gamebook) Anything in reach swings at you as you go, unless it is losing its turn anyway (pacified, stunned, dancing).
+      const swingers = f.monsters.filter((x) => alive(x) && !x.unaware && !(x.stunned > 0) && (x.range !== 'engaged' || f.distance === 0));
+      note(f, swingers.length ? 'You run. Everyone in reach takes a parting swing.' : 'You run. Nobody is in any state to stop you.');
+      for (const x of swingers) if (!f.over) monsterAttack(g, f, x);
       if (!f.over) { f.over = true; f.fled = true; }
       return finish(g, f);
     }

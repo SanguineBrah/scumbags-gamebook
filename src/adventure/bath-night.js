@@ -36,7 +36,8 @@ export const SECTIONS = {
       c.flags.footmenDown
         ? 'The great hall of Mudlark Manor is empty now, apart from the smell, which is never empty.'
         : c.flags.footmenClean ? 'The footmen hover in the great hall with towels over their arms, waiting their turn for the bath.'
-        : c.flags.footmenGone ? 'The footmen lean on their stain in the great hall, and pay you no attention at all.'
+        : c.flags.footmenAway ? 'The great hall is empty. From the drawing room comes the sound of two footmen waiting for the Dowager, and wondering where she is.'
+        : c.flags.footmenGone ? 'The footmen are back to leaning on their stain on the wall, and pay you no attention at all.'
         : 'Two footmen open the front door, one each, and the smell comes out to meet you like a dog. The great hall is hung with tapestries of the Mudlarks through the ages, all of them muddy. The footmen are muddy too. “His Lordship,” says one, “does not receive bathers.”',
       'Stairs lead to the east wing, a door to the cellar, and a corridor to a back door, beyond which you can hear grunting.',
     ],
@@ -248,7 +249,7 @@ export const SECTIONS = {
     ],
   },
   footmen_called: {
-    on: [{ flag: 'footmenGone' }],
+    on: [{ flag: 'footmenGone' }, { flag: 'footmenAway' }],
     text: ['“FOOTMEN!” bellows a voice from the far end of the hall, which sounds a great deal like the Dowager, if the Dowager had a cold. The footmen jump, straighten their wigs, and trot off to the drawing room. They’ll be there a while. Nobody has been in the drawing room for years.'],
     choices: [{ text: 'Into the hall', to: 'hall' }],
   },

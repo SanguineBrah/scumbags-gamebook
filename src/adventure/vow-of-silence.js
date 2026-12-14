@@ -70,8 +70,8 @@ export const SECTIONS = {
     on: [{ flag: 'inside' }],
     text: (c) => [
       'The cloister is a square of grass with a gravel path round it. Monks in grey glide along the path without a crunch, which takes years of practice. Doors lead to the refectory, the scriptorium, the bell tower, and a heavy oak door marked CELLAR with a sign on it: A HAND SIGNAL IS REQUIRED.',
-      c.flags.novice ? 'In your grey habit, nobody looks at you twice.' : 'Nobody has seen you yet.',
-      (c.flags.noise || 0) ? 'Every monk in the cloister is very carefully not looking at you. They are listening.' : '',
+      c.flags.novice ? 'In your grey habit, nobody looks at you twice.' : (c.flags.noise || 0) ? 'Nobody has seen you yet, but they have heard you.' : 'Nobody has seen you yet.',
+      (c.flags.noise || 0) ? 'Every monk in the cloister has stopped gliding, and is listening, very carefully, without looking round.' : '',
     ].filter(Boolean),
     choices: [
       { text: 'Go to the refectory', to: 'refectory', show: { notFlag: 'refectoryDone' } },

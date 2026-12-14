@@ -112,7 +112,7 @@ export const SECTIONS = {
       { text: 'Offer them something better to do', test: { stat: 'Cha', dd: 8, skill: ['lying', 'social'], profs: ['Envoy'], why: 'you know what bored people want' },
         crit: { text: 'You make honest work sound so dishonest that they are hooked at once, and Spike asks if you are hiring, and what the pay is like, and whether there’s a hat.' },
         critFail: { text: 'You offer them something better to do, and start listing your ideas. The first one is homework.' },
-        pass: 'better_offer', fail: 'gang_fight' },
+        pass: 'better_offer', fail: 'gang_fight', show: { notFlag: 'offered' } },
       { text: 'Throw your voice so it sounds like the Headmistress outside', cast: 'voice', pass: 'surrender', fail: 'gang_fight' },
       { text: 'Cast Choreomania on them, and march them out while they dance', cast: 'choreomania', pass: 'danced', fail: 'gang_fight' },
       { text: 'Cast Embolden on yourself, and loom over them like a headmistress', cast: 'embolden', pass: 'loomed', fail: 'gang_fight', critFail: 'humbled_self' },

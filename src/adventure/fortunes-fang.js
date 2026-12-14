@@ -60,7 +60,7 @@ export const SECTIONS = {
   floor: {
     text: (c) => [
       'The gaming floor is a crypt lined with coffins stood on end, each one a booth. Candles drip onto green baize. Pale gamblers lose quietly at the tables. Every so often one of them trips over nothing at all and doesn’t get up for a while.',
-      'There is a dice table, a great brass wheel, a card table run by a crab in a bow tie, a bar, and a cashier’s cage. A door marked STAFF ONLY stands in the corner, and a velvet rope guards a stair going down.',
+      'There is a dice table, a great brass wheel, a Liar’s Dice table run by a crab in a bow tie, a bar, and a cashier’s cage. A door marked STAFF ONLY stands in the corner, and a velvet rope guards a stair going down.',
       HOUR(c),
       (c.flags.hour || 0) >= 4 ? 'The croupiers are covering the tables for the day. Nobody is taking any more bets.' : '',
     ].filter(Boolean),
@@ -155,7 +155,7 @@ export const SECTIONS = {
   },
   crab_table: {
     text: (c) => c.flags.pinchDown
-      ? ['The card table is empty. Somebody has put a lemon where the croupier used to be.']
+      ? ['The Liar’s Dice table is empty. Somebody has put a lemon where the croupier used to be.']
       : c.flags.pinchAngry ? ['Mr Pinch is back behind his table, and he clacks a claw at you as you come near. He won’t deal you in again.']
       : ['The Liar’s Dice table is run by Mr Pinch, a croupier-crab the size of an armchair, in a bow tie. He deals with one claw and takes your money with the other. You each roll under a cup and bid on what’s underneath. The trick is lying, and not blinking.'],
     choices: [

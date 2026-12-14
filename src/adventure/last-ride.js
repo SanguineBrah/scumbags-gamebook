@@ -92,7 +92,9 @@ export const SECTIONS = {
   },
   fen_edge: {
     text: (c) => [
-      'Muckle Fen is a grey-green nothing of reeds, mud and standing water. Somewhere out there, a cannon goes WHUMP, and a toad sails overhead, croaking, and explodes in a field. On a hummock in the middle of the fen stands a farmhouse with a cannon on the roof.',
+      c.flags.spiked
+        ? 'Muckle Fen is a grey-green nothing of reeds, mud and standing water, and it is quiet now. On a hummock in the middle of the fen stands a farmhouse with a useless cannon on the roof.'
+        : 'Muckle Fen is a grey-green nothing of reeds, mud and standing water. Somewhere out there, a cannon goes WHUMP, and a toad sails overhead, croaking, and explodes in a field. On a hummock in the middle of the fen stands a farmhouse with a cannon on the roof.',
       c.flags.propped ? 'Sir Gristle sways in the saddle beside you, looking, from a distance, almost alive.' : 'Sir Gristle draws his sword with a noise like a kettle. “Charge!” he says, and nobody moves, including the horse.',
       'There’s a causeway, half sunk; a flat-bottomed punt tied to a stake; and a lot of mud.',
     ],
@@ -195,34 +197,37 @@ export const SECTIONS = {
   },
   farm_yard: {
     text: (c) => [
-      'Old Croaker comes out onto the roof beside his cannon: a long, thin man in waders with a pipe and a face like a sad frog. “Go away,” he says. “I’m busy. The toads have to go somewhere.”',
+      c.flags.spiked
+        ? 'Old Croaker is still sitting on the roof beside his useless cannon, with a crate of toads ticking at his feet. “You again,” he says.'
+        : 'Old Croaker comes out onto the roof beside his cannon: a long, thin man in waders with a pipe and a face like a sad frog. “Go away,” he says. “I’m busy. The toads have to go somewhere.”',
       c.flags.dead || c.flags.propped ? '' : 'Sir Gristle draws himself up. “You have been firing exploding toads at the village of Lower Muckle for a month,” he says. “Prepare to die.”',
     ].filter(Boolean),
     choices: [
-      { text: 'Ask him why he fires toads at the village', test: { stat: 'Cha', dd: 6, skill: ['social'] },
+      { text: 'Hear him out', to: 'croaker_story', show: { flag: 'story' } },
+      { text: 'Ask him why he fires toads at the village', show: { notFlag: 'story' }, test: { stat: 'Cha', dd: 6, skill: ['social'] },
         crit: { text: 'You ask so kindly that Croaker comes down, and puts the kettle on, and gives you a slice of fruit cake that has nothing to do with toads.', effects: [{ heal: 'd6' }] },
         critFail: { text: 'You ask him why he fires toads at the village, and a toad, fired at the village, lands on your head.' },
         pass: 'croaker_story', fail: 'cannon_fight' },
       { text: 'Climb up and spike his cannon with an iron spike', test: { as: ['climb'], stat: 'Dex', dd: 8, skill: ['athletics', 'skulduggery'], mods: [{ if: { anyItem: ['rope', 'climbing'] }, dd: 4 }] },
         crit: { text: 'You spike the cannon with one blow, and the second one goes through the toad crate next to it and lets all the duds out.' },
         critFail: { text: 'You climb up, set the spike in the touch-hole and swing, and hit Croaker’s pipe instead, which goes off like a firework.' },
-        pass: 'spiked', fail: 'cannon_fight', if: { item: 'spikes' } },
+        pass: 'spiked', fail: 'cannon_fight', if: { item: 'spikes' }, show: { notFlag: 'spiked' } },
       { text: 'Glue up the cannon’s touch-hole', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'You glue the touch-hole, and the fuse, and the matches, and Croaker’s hand to his pipe.' },
         critFail: { text: 'You glue the touch-hole beautifully. You also glue yourself to the cannon, which is turning.' },
-        pass: 'spiked', fail: 'cannon_fight', if: { item: 'glue' }, effects: [{ lose: 'glue' }, { flag: 'gluedCannon' }] },
-      { text: 'Dazzle him with your hand mirror', to: 'dazzled', if: { item: 'mirror' } },
-      { text: 'Cast Chosen on yourself, and walk up to the cannon through the toads', cast: 'chosen', pass: 'chosen_walk', fail: 'cannon_fight', critFail: 'pariah_walk' },
-      { text: 'Cast Humble on the cannon', cast: 'humble', pass: 'cannon_shrunk', fail: 'cannon_fight', critFail: 'cannon_grown' },
-      { text: 'Cast Telekinesis, and turn the cannon round to face the fen', cast: 'telekinesis', pass: 'cannon_turned', fail: 'cannon_fight' },
-      { text: 'Let Sir Gristle challenge him to single combat', to: 'duel', show: { notFlag: 'dead' } },
-      { text: 'Send Sir Gristle, tied to Thunder, charging at the farmhouse', to: 'glory_charge', show: { flag: 'propped' } },
+        pass: 'spiked', fail: 'cannon_fight', if: { item: 'glue' }, effects: [{ lose: 'glue' }, { flag: 'gluedCannon' }], show: { notFlag: 'spiked' } },
+      { text: 'Dazzle him with your hand mirror', to: 'dazzled', if: { item: 'mirror' }, show: { notFlag: 'spiked' } },
+      { text: 'Cast Chosen on yourself, and walk up to the cannon through the toads', cast: 'chosen', pass: 'chosen_walk', fail: 'cannon_fight', critFail: 'pariah_walk', show: { notFlag: 'spiked' } },
+      { text: 'Cast Humble on the cannon', cast: 'humble', pass: 'cannon_shrunk', fail: 'cannon_fight', critFail: 'cannon_grown', show: { notFlag: 'spiked' } },
+      { text: 'Cast Telekinesis, and turn the cannon round to face the fen', cast: 'telekinesis', pass: 'cannon_turned', fail: 'cannon_fight', show: { notFlag: 'spiked' } },
+      { text: 'Let Sir Gristle challenge him to single combat', to: 'duel', show: { none: [{ flag: 'dead' }, { flag: 'spiked' }] } },
+      { text: 'Send Sir Gristle, tied to Thunder, charging at the farmhouse', to: 'glory_charge', show: { flag: 'propped', notFlag: 'spiked' } },
       { text: 'Attack', to: 'cannon_fight' },
     ],
   },
   croaker_story: {
     on: [{ flag: 'story' }],
-    text: (c) => [`Old Croaker sighs. “The toads breed in the fen. Thousands of ’em. If I don’t get rid of them, they go off on their own, in the night, in people’s cellars. So I fire them at the village pond, where they go off harmlessly. Mostly. That’s my job. Nobody thanks me.” ${c.flags.dead
+    text: (c, visits) => visits > 1 ? ['Croaker goes over it all again: the fen, the toads, the cellars, forty years of nobody saying thank you. He doesn’t mind telling it twice. Nobody has ever listened once.'] : [`Old Croaker sighs. “The toads breed in the fen. Thousands of ’em. If I don’t get rid of them, they go off on their own, in the night, in people’s cellars. So I fire them at the village pond, where they go off harmlessly. Mostly. That’s my job. Nobody thanks me.” ${c.flags.dead
       ? 'He looks at the knight tied to the horse. “Least of all him. He’s the one who hired me, forty years ago.” He squints. “Is he… all right?”'
       : 'He looks at Sir Gristle. “Least of all him. He’s the one who hired me, forty years ago.”'}`],
     choices: [
@@ -314,17 +319,27 @@ export const SECTIONS = {
     choices: [{ text: 'Take him home', to: 'pension_office' }],
   },
   cannon_fight: {
+    redirect: [{ if: { flag: 'spiked' }, to: 'croaker_fight' }],
     text: ['Croaker swings the cannon round and lights the fuse. A toad the size of a cat comes whistling down at you, glowing and ticking.'],
     fight: { outdoors: true,
       monsters: [{ name: 'Old Croaker', lvl: 4, range: 'long', onHit: { stat: 'Dex', dd: 6, label: 'dodge the blast', text: 'The toad goes off at your feet.', effect: 'damage', amount: '2d6' }, note: 'Eccentric; launches burst toads from a cannon (on hit, d6 Dex save or 2d6 more)' }, toad],
       distance: 3, win: 'croaker_beaten', flee: { to: 'fen_edge', label: 'Retreat into the reeds' },
       special: [{ label: 'Douse his fuse with your bucket', if: { item: 'bucket' }, flag: 'doused', text: 'You hurl a bucket of fen water at the roof. The fuse goes out with a hiss, and so does Croaker’s will to fight.', win: true }],
     },
+  },  croaker_fight: {
+    text: ['Croaker can’t fire his cannon any more, so he climbs down off the roof with a crate of toads, and starts throwing them at you by hand. It turns out he has a very good arm.'],
+    fight: { outdoors: true,
+      monsters: [{ name: 'Old Croaker', lvl: 4, range: 'short', onHit: { stat: 'Dex', dd: 6, label: 'dodge the blast', text: 'The toad goes off at your feet.', effect: 'damage', amount: 'd6' }, note: 'Eccentric; throws burst toads by hand (on hit, d6 Dex save or d6 more)' }, toad],
+      distance: 2, win: 'croaker_beaten', flee: { to: 'fen_edge', label: 'Retreat into the reeds' },
+    },
   },
+
   croaker_beaten: {
     on: [{ gold: 120, msg: 'In his oven: a cash box with 120GP of toad-disposal fees.' }], onceOnly: true,
     text: (c) => [
-      'Croaker surrenders, sitting on his roof with his pipe out. “Fine,” he says. “Take the cannon. See how you like the toads.”',
+      c.flags.spiked
+        ? 'Croaker surrenders, sitting on his crate of toads with his pipe out. “Fine,” he says. “You deal with the toads, then. See how you like it.”'
+        : 'Croaker surrenders, sitting on his roof with his pipe out. “Fine,” he says. “Take the cannon. See how you like the toads.”',
       c.flags.dead ? '' : 'Sir Gristle claims the victory, loudly, and is carried home a hero, which mostly involves being helped back onto Thunder.',
     ].filter(Boolean),
     choices: [{ text: 'Go home', to: 'pension_office' }],

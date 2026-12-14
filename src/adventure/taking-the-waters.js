@@ -23,7 +23,7 @@ export const SECTIONS = {
         : c.flags.polluted ? 'The Great Bath is a Roman pool the size of a ballroom, full to the brim with black oil. The blob lies on the tiles beside it, coughing, a great quivering heap the size of a haycart.'
         : c.flags.drained ? 'The Great Bath is a Roman pool the size of a ballroom, with stone steps and pillars. It is empty of water now, and the blob lies on the tiles at the bottom, a great quivering heap the size of a haycart, shrinking.'
         : c.flags.salted ? 'The Great Bath is a Roman pool the size of a ballroom, steaming. The water is cloudy with salt, and the blob is in trouble: a milky, shrinking lump at the deep end.'
-        : `The Great Bath is a Roman pool the size of a ballroom, steaming, with stone steps and pillars. The water is perfectly clear, and perfectly still. At the bottom, among the tiles, lie three wedding rings, ${c.flags.tiaraTaken ? '' : 'a tiara, '}${c.flags.whitlow ? 'and a set of false teeth' : 'a set of false teeth and a pair of boots'}. They are not at the bottom. They are floating, very slowly, three feet up, inside something you can’t see.`,
+        : `The Great Bath is a Roman pool the size of a ballroom, steaming, with stone steps and pillars. The water is perfectly clear, and perfectly still. At the bottom, among the tiles, lie ${[['three wedding rings'], c.flags.tiaraTaken ? [] : ['a tiara'], ['a set of false teeth'], c.flags.whitlow ? [] : ['a pair of boots']].flat().reduce((s, x, i, xs) => (i === 0 ? x : i === xs.length - 1 ? `${s} and ${x}` : `${s}, ${x}`), '')}. They are not at the bottom. They are floating, very slowly, three feet up, inside something you can’t see.`,
     ].filter(Boolean),
     choices: [
       { text: 'Go to the pump room, to see about draining it', to: 'pump_room', show: { none: [{ flag: 'drained' }, { flag: 'dropped' }, { flag: 'salted' }, { flag: 'polluted' }, { flag: 'blobGone' }] } },
@@ -43,20 +43,20 @@ export const SECTIONS = {
     ],
   },
   pump_room: {
-    text: ['The pump room is full of pipes, wheels and a great brass valve marked DRAIN, rusted solid. Beside it, a notice: IN CASE OF EMERGENCY, OPEN SLOWLY. In the corner, an elderly pump-man is asleep in a deckchair.'],
+    text: (c) => ['The pump room is full of pipes, wheels and a great brass valve marked DRAIN, rusted solid. Beside it, a notice: IN CASE OF EMERGENCY, OPEN SLOWLY.', c.flags.knowsSalt ? 'In the corner, the elderly pump-man sits up in his deckchair, watching you work with great interest.' : 'In the corner, an elderly pump-man is asleep in a deckchair.'],
     choices: [
-      { text: 'Wake the pump-man with your smelling salts', to: 'pumpman', if: { item: 'salts' } },
+      { text: 'Wake the pump-man with your smelling salts', to: 'pumpman', if: { item: 'salts' }, show: { notFlag: 'knowsSalt' } },
       { text: 'Wake the pump-man', test: { stat: 'Cha', dd: 6, skill: ['social'] },
         crit: { text: 'You wake him so gently that he thinks you are his daughter, and gives you the toffee he keeps for her. It’s still good. Toffee is.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You shake the pump-man by the shoulder. He sits up, swings, and hits you with his ear trumpet without opening his eyes.', effects: [{ damage: 1, from: 'The ear trumpet' }] },
-        pass: 'pumpman', fail: 'pumpman_snores' },
+        pass: 'pumpman', fail: 'pumpman_snores', show: { notFlag: 'knowsSalt' } },
       { text: 'Lever the valve open with your pry bar', test: { stat: 'Str', dd: 8, skill: ['bruteforce'] },
         crit: { text: 'The valve flies open, and two thousand years of Roman bathwater goes roaring away, and a moment later a handful of Roman gold comes spinning up out of the pipe and into your hand.', effects: [{ gold: 25 }] },
         critFail: { text: 'You lever the valve with everything you have, and the pry bar bends, and you discover that brass, in the end, is stronger than you.' },
         pass: 'drain', fail: 'valve_stuck', if: { item: 'prybar' } },
       { text: 'Oil the valve with your flask of oil, then turn it', to: 'drain', if: { item: 'oil' }, effects: [{ lose: 'oil' }] },
       { text: 'Heave on the wheel', test: { stat: 'Str', dd: 12, skill: ['bruteforce'] },
-        crit: { text: 'You heave on the wheel and it spins like a top, and the pump-man, waking at the noise, salutes you as if you were the Emperor.' },
+        crit: { text: 'You heave on the wheel and it spins like a top, and the pump-man sits bolt upright in his deckchair and salutes you as if you were the Emperor.' },
         critFail: { text: 'You heave on the wheel until your face goes purple. The notice beside it says OPEN SLOWLY. You are, but not in the way it means.' },
         pass: 'drain', fail: 'valve_stuck' },
       { text: 'Back to the Great Bath', to: 'great_bath' },

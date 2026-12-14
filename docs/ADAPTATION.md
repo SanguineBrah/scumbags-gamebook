@@ -23,6 +23,8 @@ The rules are the rulebook's, with these changes for a hero who adventures alone
 - **Descend minds the ceiling.** Outdoors, or under a lofty ceiling, a flying monster just flies
   back down, so it isn't offered as a target; under an ordinary ceiling it hits the ceiling. Everything
   else falls for 6d6.
+- **Parting swings.** Run from a fight and every monster in reach gets a free attack as you go.
+  A monster that is pacified, stunned or dancing is losing its turn anyway, so it doesn't swing.
 - **Running doesn't heal monsters.** Run from a fight and come back, and the monsters have the
   HP you left them on; the dead stay dead.
 - **Turn undead**, the newest rulebook rule, is a fight action and a choice in the vault.
