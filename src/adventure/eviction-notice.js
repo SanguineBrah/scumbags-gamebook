@@ -257,7 +257,7 @@ export const SECTIONS = {
       { text: 'Show her the deed to the square', to: 'deed_council', if: { item: 'deed' }, show: { notFlag: 'councilDone' } },
       { text: 'Offer them a new home: an empty counting house under Gallows Hill', test: { stat: 'Cha', dd: 8, skill: ['social', 'languages'], profs: ['Envoy'], why: 'negotiation is your trade', mods: [{ if: { flag: 'kidsLikeYou' }, dd: 4 }] },
         crit: { text: 'You make the Counting House sound so wonderful that Grandmother Snik puts a deposit down on the spot, in a sock.', effects: [{ gold: 20 }] },
-        critFail: { text: 'You get carried away describing the Counting House and mention the ghost, the mimic, the militant bureaucrat and the fishwife in the sewer, in that order.' },
+        critFail: { text: 'You get carried away describing the Counting House, and mention everything in it that ever tried to kill you, in order, with gestures.' },
         pass: 'new_home', fail: 'snik_angry', show: { notFlag: 'councilDone' } },
       { text: 'Offer to dig their old warren out again, with your shovel', to: 'warren_offer', if: { item: 'shovel' }, show: { flag: 'knowsWarren', notFlag: 'councilDone' } },
       { text: 'Read out Grimsby’s eviction notice', to: 'snik_angry', show: { notFlag: 'councilDone' } },

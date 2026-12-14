@@ -27,15 +27,16 @@ export const SECTIONS = {
   },
   gate: {
     text: (c) => [
-      c.flags.brunoAngry ? 'You’re back at the menagerie gate. Bruno stands in front of it with his arms folded, watching you, and every so often he cracks his knuckles.' : 'You’re back at the menagerie gate. The posters flap in the wind. Inside, a crowd laughs at nothing.',
+      c.flags.brunoDown ? 'You’re back at the menagerie gate. Bruno is still sitting in the sawdust by the entrance, and waves you through without getting up.' : c.flags.brunoAngry ? 'You’re back at the menagerie gate. Bruno stands in front of it with his arms folded, watching you, and every so often he cracks his knuckles.' : 'You’re back at the menagerie gate. The posters flap in the wind. Inside, a crowd laughs at nothing.',
       c.flags.visitorGone ? 'The field behind the tent is empty, apart from a scorched circle in the grass.' : 'In the field behind the tent, something silver hums.',
     ],
     choices: [
-      { text: 'Pay 5GP and go in like everyone else', to: 'big_top', if: { gold: 5 }, effects: [{ gold: -5 }] },
+      { text: 'Walk in past Bruno', to: 'big_top', show: { flag: 'brunoDown' } },
+      { text: 'Pay 5GP and go in like everyone else', to: 'big_top', if: { gold: 5 }, effects: [{ gold: -5 }], show: { notFlag: 'brunoDown' } },
       { text: 'Slip under the canvas', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'You slip under the canvas so neatly that you come up in the front row, in a reserved seat, next to the mayor, who offers you a sweet.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You slip under the canvas, and come up inside a cage. It isn’t empty. Something invisible licks your ear and sneezes.' },
-        pass: 'big_top', fail: 'strongman', show: { notFlag: 'brunoAngry' } },
+        pass: 'big_top', fail: 'strongman', show: { none: [{ flag: 'brunoAngry' }, { flag: 'brunoDown' }] } },
       { text: 'Fight Bruno for the gate', to: 'bruno_fight', show: { flag: 'brunoAngry' } },
       { text: 'Go back to the field', to: 'saucer', show: { notFlag: 'visitorGone' } },
     ],
@@ -63,6 +64,7 @@ export const SECTIONS = {
     fight: { outdoors: true, monsters: [{ name: 'Bruno', proper: true, lvl: 4, range: 'engaged', onHit: { stat: 'Str', dd: 6, label: 'stay upright', text: 'He folds you.', effect: 'prone' }, note: 'Strongman, ticket inspector, cook and vet; on hit, d6 Str save or be folded (prone)' }], win: 'bruno_down', flee: { to: 'gate', label: 'Back off' } },
   },
   bruno_down: {
+    on: [{ unflag: 'brunoAngry' }, { flag: 'brunoDown' }],
     text: ['Bruno sits down in the sawdust and decides you can go in for free.'],
     choices: [{ text: 'Go into the big top', to: 'big_top' }],
   },

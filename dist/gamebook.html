@@ -164,7 +164,7 @@
   .banner { text-align: center; font-family: var(--display); font-size: 2rem; margin: 1.4rem 0 .4rem; }
   .banner.dead { color: var(--blood); }
 </style>
-<meta name="build" content="a1d695161b94">
+<meta name="build" content="150e4914b926">
 </head>
 <body>
 <div id="app"></div>
@@ -3325,7 +3325,7 @@ const SECTIONS = {
       { text: 'Show her the deed to the square', to: 'deed_council', if: { item: 'deed' }, show: { notFlag: 'councilDone' } },
       { text: 'Offer them a new home: an empty counting house under Gallows Hill', test: { stat: 'Cha', dd: 8, skill: ['social', 'languages'], profs: ['Envoy'], why: 'negotiation is your trade', mods: [{ if: { flag: 'kidsLikeYou' }, dd: 4 }] },
         crit: { text: 'You make the Counting House sound so wonderful that Grandmother Snik puts a deposit down on the spot, in a sock.', effects: [{ gold: 20 }] },
-        critFail: { text: 'You get carried away describing the Counting House and mention the ghost, the mimic, the militant bureaucrat and the fishwife in the sewer, in that order.' },
+        critFail: { text: 'You get carried away describing the Counting House, and mention everything in it that ever tried to kill you, in order, with gestures.' },
         pass: 'new_home', fail: 'snik_angry', show: { notFlag: 'councilDone' } },
       { text: 'Offer to dig their old warren out again, with your shovel', to: 'warren_offer', if: { item: 'shovel' }, show: { flag: 'knowsWarren', notFlag: 'councilDone' } },
       { text: 'Read out Grimsby’s eviction notice', to: 'snik_angry', show: { notFlag: 'councilDone' } },
@@ -4403,15 +4403,16 @@ const SECTIONS = {
   },
   gate: {
     text: (c) => [
-      c.flags.brunoAngry ? 'You’re back at the menagerie gate. Bruno stands in front of it with his arms folded, watching you, and every so often he cracks his knuckles.' : 'You’re back at the menagerie gate. The posters flap in the wind. Inside, a crowd laughs at nothing.',
+      c.flags.brunoDown ? 'You’re back at the menagerie gate. Bruno is still sitting in the sawdust by the entrance, and waves you through without getting up.' : c.flags.brunoAngry ? 'You’re back at the menagerie gate. Bruno stands in front of it with his arms folded, watching you, and every so often he cracks his knuckles.' : 'You’re back at the menagerie gate. The posters flap in the wind. Inside, a crowd laughs at nothing.',
       c.flags.visitorGone ? 'The field behind the tent is empty, apart from a scorched circle in the grass.' : 'In the field behind the tent, something silver hums.',
     ],
     choices: [
-      { text: 'Pay 5GP and go in like everyone else', to: 'big_top', if: { gold: 5 }, effects: [{ gold: -5 }] },
+      { text: 'Walk in past Bruno', to: 'big_top', show: { flag: 'brunoDown' } },
+      { text: 'Pay 5GP and go in like everyone else', to: 'big_top', if: { gold: 5 }, effects: [{ gold: -5 }], show: { notFlag: 'brunoDown' } },
       { text: 'Slip under the canvas', test: { stat: 'Dex', dd: 8, skill: ['skulduggery'] },
         crit: { text: 'You slip under the canvas so neatly that you come up in the front row, in a reserved seat, next to the mayor, who offers you a sweet.', effects: [{ heal: 'd4' }] },
         critFail: { text: 'You slip under the canvas, and come up inside a cage. It isn’t empty. Something invisible licks your ear and sneezes.' },
-        pass: 'big_top', fail: 'strongman', show: { notFlag: 'brunoAngry' } },
+        pass: 'big_top', fail: 'strongman', show: { none: [{ flag: 'brunoAngry' }, { flag: 'brunoDown' }] } },
       { text: 'Fight Bruno for the gate', to: 'bruno_fight', show: { flag: 'brunoAngry' } },
       { text: 'Go back to the field', to: 'saucer', show: { notFlag: 'visitorGone' } },
     ],
@@ -4439,6 +4440,7 @@ const SECTIONS = {
     fight: { outdoors: true, monsters: [{ name: 'Bruno', proper: true, lvl: 4, range: 'engaged', onHit: { stat: 'Str', dd: 6, label: 'stay upright', text: 'He folds you.', effect: 'prone' }, note: 'Strongman, ticket inspector, cook and vet; on hit, d6 Str save or be folded (prone)' }], win: 'bruno_down', flee: { to: 'gate', label: 'Back off' } },
   },
   bruno_down: {
+    on: [{ unflag: 'brunoAngry' }, { flag: 'brunoDown' }],
     text: ['Bruno sits down in the sawdust and decides you can go in for free.'],
     choices: [{ text: 'Go into the big top', to: 'big_top' }],
   },
