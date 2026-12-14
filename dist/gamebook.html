@@ -164,7 +164,7 @@
   .banner { text-align: center; font-family: var(--display); font-size: 2rem; margin: 1.4rem 0 .4rem; }
   .banner.dead { color: var(--blood); }
 </style>
-<meta name="build" content="30ad44334347">
+<meta name="build" content="9878ad1611ad">
 </head>
 <body>
 <div id="app"></div>
@@ -1925,7 +1925,7 @@ const SECTIONS = {
   },
   diary: {
     on: [{ flag: 'diary' }, { item: 'diary' }],
-    text: ['You read the first page. “Dear Diary. Measured myself again today. Five foot two. Still five foot two. Why?” His brother, Lord Shortshanks, would pay well for this. So, probably, would the Lord.'],
+    text: ['You read the first page. “Dear Diary. Measured myself again today. Five foot two. Still five foot two. Why?” His brother-in-law, Lord Shortshanks, would pay well for this. So, probably, would the Lord.'],
     choices: [{ text: 'Back to the bedroom', to: 'bedroom' }],
   },
   candles: {
@@ -2109,7 +2109,7 @@ const SECTIONS = {
     choices: [{ text: 'Limp to Mother Grubb’s', to: 'grubb' }],
   },
   front_walk: {
-    text: ['You put on the Lofty Hat, which brings you to about fifteen feet, and stroll down the Grand Staircase and out through the front door. The doorman bows so low he falls over. The guests applaud. The Lord, watching from his balcony, assumes you’re his brother and is furious.'],
+    text: ['You put on the Lofty Hat, which brings you to about fifteen feet, and stroll down the Grand Staircase and out through the front door. The doorman bows so low he falls over. The guests applaud. The Lord, watching from his balcony, assumes you’re his brother-in-law and is furious.'],
     choices: [{ text: 'Stroll to Mother Grubb’s', to: 'grubb' }],
   },
   front_caught: {
@@ -9991,7 +9991,7 @@ __defs["src/adventure/higher-still.js"] = function(){
 const { pastFlag, didAdventure } = __req("src/engine/conditions.js");
 const META = {
   tier: 10, id: 'higher-still', title: 'Higher Still', levels: '9–10', final: 'down',
-  blurb: 'Lord Longshanks kept building Highmore Spire until it went through the clouds. Up there he found a castle full of cloud giants, who are very tall indeed. He has not been seen since, and the giants are throwing his furniture at the town. His brother, Lord Shortshanks, will pay 500 gold to have him brought down. The giants have a golden harp, too, if you’re going anyway.',
+  blurb: 'Lord Longshanks kept building Highmore Spire until it went through the clouds. Up there he found a castle full of cloud giants, who are very tall indeed. He has not been seen since, and the giants are throwing his furniture at the town. His brother-in-law, Lord Shortshanks, will pay 500 gold to have him brought down. The giants have a golden harp, too, if you’re going anyway.',
 };
 
 const hound = { name: 'Cloud hound', lvl: 8, hp: 24, range: 'engaged', note: 'A giant’s dog, made of grey fog and teeth (24 HP)' };
@@ -9999,8 +9999,8 @@ const nimbus = { name: 'Lord Nimbus', lvl: 10, hp: 40, range: 'engaged', dmg: '2
 
 const REUNION = (c) => {
   const p = (f) => pastFlag(c, 'tall-order', f);
-  if (p('sold_hat')) return 'Lord Shortshanks looks at you closely. “You’re the one who stole the Lofty Hat,” he says. “My brother described you very carefully. He has offered a reward for you for years.” He smiles. “I paid half of it. Best money I ever spent.”';
-  if (p('sold_diary')) return '“I bought my brother’s diary, you know,” says Lord Shortshanks. “Five foot two. I had it read out at the midwinter dinner.” He sighs. “He’s still my brother.”';
+  if (p('sold_hat')) return 'Lord Shortshanks looks at you closely. “You’re the one who stole the Lofty Hat,” he says. “My brother-in-law described you very carefully. He has offered a reward for you for years.” He smiles. “I paid half of it. Best money I ever spent.”';
+  if (p('sold_diary')) return '“I bought my brother-in-law’s diary, you know,” says Lord Shortshanks. “Five foot two. I had it read out at the midwinter dinner.” He sighs. “He’s still my wife’s brother.”';
   if (didAdventure(c, 'tall-order')) return '“You’ve been to the Spire before,” says Lord Shortshanks, looking at you shrewdly. “I can tell. You’ve got the look of somebody who’s been looked down on.”';
   return '';
 };
@@ -10009,7 +10009,7 @@ const SECTIONS = {
   start: {
     text: (c) => [
       'Highmore Spire no longer has a top. It goes up through the clouds and doesn’t come back. Every so often, something comes down out of the cloud: a wardrobe, a chaise longue, a portrait of Lord Longshanks forty feet high, which flattens a cow.',
-      'Lord Shortshanks, the Lord’s younger brother, is six foot four, and has never let his brother forget it. He stands at the foot of the Spire with his hands behind his back.',
+      'Lord Shortshanks, who married the Lord’s sister, is six foot four, and has never let his brother-in-law forget it. He stands at the foot of the Spire with his hands behind his back.',
       REUNION(c),
       '“The giants have him,” he says. “Five hundred gold to bring him down alive. Mostly alive will do. He’s family.”',
     ].filter(Boolean),
@@ -10222,7 +10222,7 @@ const SECTIONS = {
   down: {
     end: 'victory',
     on: [
-      { if: { flag: 'longshanksFree' }, gold: 500, uncapped: true, msg: 'Lord Shortshanks pays 500GP, and doesn’t let his brother forget it.' },
+      { if: { flag: 'longshanksFree' }, gold: 500, uncapped: true, msg: 'Lord Shortshanks pays 500GP, and doesn’t let his brother-in-law forget it.' },
       { sell: { item: 'harp', gold: 400, text: 'A music-loving duke buys the golden harp, sight unseen and sound very much heard' } },
     ],
     text: (c) => [

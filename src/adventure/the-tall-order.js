@@ -306,7 +306,7 @@ export const SECTIONS = {
   },
   diary: {
     on: [{ flag: 'diary' }, { item: 'diary' }],
-    text: ['You read the first page. “Dear Diary. Measured myself again today. Five foot two. Still five foot two. Why?” His brother, Lord Shortshanks, would pay well for this. So, probably, would the Lord.'],
+    text: ['You read the first page. “Dear Diary. Measured myself again today. Five foot two. Still five foot two. Why?” His brother-in-law, Lord Shortshanks, would pay well for this. So, probably, would the Lord.'],
     choices: [{ text: 'Back to the bedroom', to: 'bedroom' }],
   },
   candles: {
@@ -490,7 +490,7 @@ export const SECTIONS = {
     choices: [{ text: 'Limp to Mother Grubb’s', to: 'grubb' }],
   },
   front_walk: {
-    text: ['You put on the Lofty Hat, which brings you to about fifteen feet, and stroll down the Grand Staircase and out through the front door. The doorman bows so low he falls over. The guests applaud. The Lord, watching from his balcony, assumes you’re his brother and is furious.'],
+    text: ['You put on the Lofty Hat, which brings you to about fifteen feet, and stroll down the Grand Staircase and out through the front door. The doorman bows so low he falls over. The guests applaud. The Lord, watching from his balcony, assumes you’re his brother-in-law and is furious.'],
     choices: [{ text: 'Stroll to Mother Grubb’s', to: 'grubb' }],
   },
   front_caught: {
